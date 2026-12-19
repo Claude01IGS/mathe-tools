@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Schreibe den Quotienten als Zahlterm. Berechne dann den Wert.">
+<title>Zahlterme aus Fachwörtern</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:760px;width:100%;margin:0 auto}
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt p{margin:0 0 8px;line-height:1.5}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
+.mt button:hover{background:#e8eef6}
+.mt button:disabled{opacity:.55;cursor:default}
+.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
+.mt .sdg{text-align:right;font-size:.8em;color:#6b7280;margin:0 0 8px}
+.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
+.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
+.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
+.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
+.mt .schritt.fertig.letzte .fb{display:block}
+.mt .schritt.fertig .frage{font-weight:400;margin:0}
+.mt .antwort{color:var(--gruen);font-weight:700}
+.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
+.mt .erledigt{margin:2px 0 8px}
+.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
+.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
+.mt .schritt .frage{font-weight:600;margin-bottom:6px}
+.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
+.mt .wahl{min-width:52px}
+.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
+.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
+.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(6,minmax(44px,52px));gap:6px;margin:8px 0 2px}
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px}
+.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
+.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
+.mt .rw table{border-collapse:collapse}
+.mt .rw td{padding:1px 4px;white-space:nowrap}
+.mt .rw td.l{text-align:right}
+.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
+.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
+.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
+.mt .karte{min-width:52px;font-size:1.2em}
+</style>
+</head>
+<body>
+<div class="mt">
+<svg class="bild" viewBox="0 0 620 170" role="img" aria-hidden="true" style="font-family:inherit"><defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fa"/><stop offset="1" stop-color="#f6f9fc"/></linearGradient></defs><rect x="0" y="0" width="620" height="170" rx="12" fill="url(#himmel)"/><rect x="0" y="152" width="620" height="18" fill="#d9dee5"/><g><rect x="14" y="40" width="200" height="108" rx="6" fill="#fff" stroke="#cfd5dc"/><text x="114" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#24476b">60 Dosen</text><rect x="23" y="48" width="9" height="12" rx="2" fill="#c62828"/><rect x="35" y="48" width="9" height="12" rx="2" fill="#5fae73"/><rect x="47" y="48" width="9" height="12" rx="2" fill="#e08a00"/><rect x="59" y="48" width="9" height="12" rx="2" fill="#1565c5"/><rect x="71" y="48" width="9" height="12" rx="2" fill="#c62828"/><rect x="83" y="48" width="9" height="12" rx="2" fill="#5fae73"/><rect x="95" y="48" width="9" height="12" rx="2" fill="#e08a00"/><rect x="107" y="48" width="9" height="12" rx="2" fill="#1565c5"/><rect x="119" y="48" width="9" height="12" rx="2" fill="#c62828"/><rect x="131" y="48" width="9" height="12" rx="2" fill="#5fae73"/><rect x="143" y="48" width="9" height="12" rx="2" fill="#e08a00"/><rect x="155" y="48" width="9" height="12" rx="2" fill="#1565c5"/><rect x="167" y="48" width="9" height="12" rx="2" fill="#c62828"/><rect x="179" y="48" width="9" height="12" rx="2" fill="#5fae73"/><rect x="191" y="48" width="9" height="12" rx="2" fill="#e08a00"/><rect x="23" y="64" width="9" height="12" rx="2" fill="#1565c5"/><rect x="35" y="64" width="9" height="12" rx="2" fill="#c62828"/><rect x="47" y="64" width="9" height="12" rx="2" fill="#5fae73"/><rect x="59" y="64" width="9" height="12" rx="2" fill="#e08a00"/><rect x="71" y="64" width="9" height="12" rx="2" fill="#1565c5"/><rect x="83" y="64" width="9" height="12" rx="2" fill="#c62828"/><rect x="95" y="64" width="9" height="12" rx="2" fill="#5fae73"/><rect x="107" y="64" width="9" height="12" rx="2" fill="#e08a00"/><rect x="119" y="64" width="9" height="12" rx="2" fill="#1565c5"/><rect x="131" y="64" width="9" height="12" rx="2" fill="#c62828"/><rect x="143" y="64" width="9" height="12" rx="2" fill="#5fae73"/><rect x="155" y="64" width="9" height="12" rx="2" fill="#e08a00"/><rect x="167" y="64" width="9" height="12" rx="2" fill="#1565c5"/><rect x="179" y="64" width="9" height="12" rx="2" fill="#c62828"/><rect x="191" y="64" width="9" height="12" rx="2" fill="#5fae73"/><rect x="23" y="80" width="9" height="12" rx="2" fill="#e08a00"/><rect x="35" y="80" width="9" height="12" rx="2" fill="#1565c5"/><rect x="47" y="80" width="9" height="12" rx="2" fill="#c62828"/><rect x="59" y="80" width="9" height="12" rx="2" fill="#5fae73"/><rect x="71" y="80" width="9" height="12" rx="2" fill="#e08a00"/><rect x="83" y="80" width="9" height="12" rx="2" fill="#1565c5"/><rect x="95" y="80" width="9" height="12" rx="2" fill="#c62828"/><rect x="107" y="80" width="9" height="12" rx="2" fill="#5fae73"/><rect x="119" y="80" width="9" height="12" rx="2" fill="#e08a00"/><rect x="131" y="80" width="9" height="12" rx="2" fill="#1565c5"/><rect x="143" y="80" width="9" height="12" rx="2" fill="#c62828"/><rect x="155" y="80" width="9" height="12" rx="2" fill="#5fae73"/><rect x="167" y="80" width="9" height="12" rx="2" fill="#e08a00"/><rect x="179" y="80" width="9" height="12" rx="2" fill="#1565c5"/><rect x="191" y="80" width="9" height="12" rx="2" fill="#c62828"/><rect x="23" y="96" width="9" height="12" rx="2" fill="#5fae73"/><rect x="35" y="96" width="9" height="12" rx="2" fill="#e08a00"/><rect x="47" y="96" width="9" height="12" rx="2" fill="#1565c5"/><rect x="59" y="96" width="9" height="12" rx="2" fill="#c62828"/><rect x="71" y="96" width="9" height="12" rx="2" fill="#5fae73"/><rect x="83" y="96" width="9" height="12" rx="2" fill="#e08a00"/><rect x="95" y="96" width="9" height="12" rx="2" fill="#1565c5"/><rect x="107" y="96" width="9" height="12" rx="2" fill="#c62828"/><rect x="119" y="96" width="9" height="12" rx="2" fill="#5fae73"/><rect x="131" y="96" width="9" height="12" rx="2" fill="#e08a00"/><rect x="143" y="96" width="9" height="12" rx="2" fill="#1565c5"/><rect x="155" y="96" width="9" height="12" rx="2" fill="#c62828"/><rect x="167" y="96" width="9" height="12" rx="2" fill="#5fae73"/><rect x="179" y="96" width="9" height="12" rx="2" fill="#e08a00"/><rect x="191" y="96" width="9" height="12" rx="2" fill="#1565c5"/></g><text x="240" y="100" text-anchor="middle" font-size="26" font-weight="700" fill="#24476b">→</text><g><path d="M262.0 150 Q264.0 84 268.0 80 L363.3 80 Q367.3 84 369.3 150 Z" fill="#d8c49b" stroke="#8a6a45" stroke-width="2"/><ellipse cx="315.7" cy="81" rx="47.7" ry="5" fill="#b89d6a" stroke="#8a6a45" stroke-width="2"/><text id="sack0" x="315.7" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3d16">? Dosen</text></g><g><path d="M381.3 150 Q383.3 84 387.3 80 L482.7 80 Q486.7 84 488.7 150 Z" fill="#d8c49b" stroke="#8a6a45" stroke-width="2"/><ellipse cx="435.0" cy="81" rx="47.7" ry="5" fill="#b89d6a" stroke="#8a6a45" stroke-width="2"/><text id="sack1" x="435.0" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3d16">? Dosen</text></g><g><path d="M500.7 150 Q502.7 84 506.7 80 L602.0 80 Q606.0 84 608.0 150 Z" fill="#d8c49b" stroke="#8a6a45" stroke-width="2"/><ellipse cx="554.3" cy="81" rx="47.7" ry="5" fill="#b89d6a" stroke="#8a6a45" stroke-width="2"/><text id="sack2" x="554.3" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3d16">? Dosen</text></g><text x="435" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#24476b">3 Säcke, gleich viele</text></svg><div class="sdg">🌍 SDG 12: Nachhaltiger Konsum</div>
+<div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Summe → addieren&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Differenz → subtrahieren&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Produkt → multiplizieren&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Quotient → dividieren&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="Quotient heißt: Du dividierst." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> <br>addieren → Summe<br>subtrahieren → Differenz<br>multiplizieren → Produkt<br>dividieren → Quotient</div>Die 5b verteilt 60 Dosen gleich auf 3 Säcke. <strong>Was heißt „Quotient“?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">addieren</button><button type="button" class="wahl" data-r="0">subtrahieren</button><button type="button" class="wahl" data-r="0">multiplizieren</button><button type="button" class="wahl" data-r="1">dividieren</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Quotient aus 60 und 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Zahlterm: 60 : 3&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefQ"><div class="frage">Lege den Zahlterm: Quotient aus 60 und 3.</div><div class="term" id="term"></div><div class="leiste"><button type="button" class="karte" data-k="60">60</button><button type="button" class="karte" data-k="3">3</button><button type="button" class="karte" data-k="+">+</button><button type="button" class="karte" data-k="−">−</button><button type="button" class="karte" data-k="·">·</button><button type="button" class="karte" data-k=":">:</button><button type="button" id="termweg">⌫</button></div><div class="leiste"><button type="button" data-p="1">Prüfen</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;6 : 3&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;60 : 3&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="20" data-ok="In jedem Sack sind 20 Dosen." data-hilfe=""><div class="frage"><strong>Berechne:</strong> 60 : 3 = ?</div><div class="eingabe"><input id="e3" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
+<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div>
+<div id="loesbox"></div>
+</div>
+<script>
+(function(){
+var LOES='Quotient heißt: Du dividierst.<br>60 : 3 = 20<br>In jedem Sack sind 20 Dosen.';
+
+var $=function(i){return document.getElementById(i)};
+var STUFE=1,ZIEL=null,SPERRE=0;
+document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
+function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
+  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
+function fb(s,h){s.querySelector('.fb').innerHTML=h}
+function WEG(s){return 'Noch nicht. So '+(s.querySelector('.wahl')?'denkst':'rechnest')+' du:'+(s.dataset.weg||'')}
+window.WEG=WEG;window.fb=fb;
+function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
+[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
+function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
+document.addEventListener('click',function(e){
+  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
+  var z=e.target.closest('button[data-z]');
+  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
+    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
+  var w=e.target.closest('.wahl');
+  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
+    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
+    else{w.classList.add('falsch');fb(s,WEG(s))}return}
+  var p=e.target.closest('button[data-p]');
+  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
+    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
+    var f=s.querySelector('input'),v=norm(f.value);
+    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
+    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
+    else fb(s,WEG(s));return}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>'}
+  if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
+});
+zeige();
+
+window.NAECHSTE='t_m301_k3_v1.html';var TERM=[];function malen(){$('term').textContent=TERM.join(' ')}
+document.addEventListener('click',function(e){var k=e.target.closest('.karte');if(k&&STUFE===2&&TERM.length<3){TERM.push(k.dataset.k);malen()}if(e.target.closest('#termweg')&&STUFE===2){TERM.pop();malen()}});
+window.pruefQ=function(s){if(TERM.join('')==='60:3'){window.FN_ANTWORT='60 : 3';fb(s,'<span class="ok">Richtig!</span> Der Zahlterm ist 60 : 3.');[].forEach.call(document.querySelectorAll('.karte,#termweg'),function(x){x.disabled=true});return true}
+ if(TERM.length<3)fb(s,'<strong>Lege</strong> drei Karten: Zahl, Rechenzeichen, Zahl.');else fb(s,WEG(s));return false};
+window.nachSchritt=function(n){if(n===3){for(var i=0;i<3;i++)$('sack'+i).textContent='20 Dosen'}};
+})();
+</script>
+</body>
+</html>
