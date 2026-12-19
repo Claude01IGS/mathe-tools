@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Finde die vierte Ecke. Zähle dann die Kästchen.">
+<title>Strecken und Figuren</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:760px;width:100%;margin:0 auto}
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt p{margin:0 0 8px;line-height:1.5}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
+.mt button:hover{background:#e8eef6}
+.mt button:disabled{opacity:.55;cursor:default}
+.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
+.mt .sdg{text-align:right;font-size:.8em;color:#6b7280;margin:0 0 8px}
+.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
+.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
+.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
+.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
+.mt .schritt.fertig.letzte .fb{display:block}
+.mt .schritt.fertig .frage{font-weight:400;margin:0}
+.mt .antwort{color:var(--gruen);font-weight:700}
+.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
+.mt .erledigt{margin:2px 0 8px}
+.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
+.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
+.mt .schritt .frage{font-weight:600;margin-bottom:6px}
+.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
+.mt .wahl{min-width:52px}
+.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
+.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
+.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(6,minmax(44px,52px));gap:6px;margin:8px 0 2px}
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px}
+.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
+.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
+.mt .rw table{border-collapse:collapse}
+.mt .rw td{padding:1px 4px;white-space:nowrap}
+.mt .rw td.l{text-align:right}
+.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
+.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
+.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
+.mt .ks{width:100%;max-width:520px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
+.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px 0 8px;color:#24476b;line-height:1.6}
+.mt .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mt .chips button{min-width:48px}
+.mt .chips button.weg{opacity:.35}
+.mt table.tab{border-collapse:collapse;margin:0 0 8px;max-width:100%}
+.mt table.tab td,.mt table.tab th{border:1px solid #9aa3ad;padding:4px 7px;text-align:left}
+.mt table.tab th{background:#eef3f9;color:#24476b}
+</style>
+</head>
+<body>
+<div class="mt">
+<svg id="ks" class="ks" viewBox="0 0 340 230" role="img" aria-label="Koordinatensystem mit Rechteck"><line x1="46" y1="200" x2="46" y2="20" stroke="#cfd5dc"/><text x="46" y="218" text-anchor="middle" font-size="13" fill="#24476b">0</text><line x1="76" y1="200" x2="76" y2="20" stroke="#cfd5dc"/><text x="76" y="218" text-anchor="middle" font-size="13" fill="#24476b">1</text><line x1="106" y1="200" x2="106" y2="20" stroke="#cfd5dc"/><text x="106" y="218" text-anchor="middle" font-size="13" fill="#24476b">2</text><line x1="136" y1="200" x2="136" y2="20" stroke="#cfd5dc"/><text x="136" y="218" text-anchor="middle" font-size="13" fill="#24476b">3</text><line x1="166" y1="200" x2="166" y2="20" stroke="#cfd5dc"/><text x="166" y="218" text-anchor="middle" font-size="13" fill="#24476b">4</text><line x1="196" y1="200" x2="196" y2="20" stroke="#cfd5dc"/><text x="196" y="218" text-anchor="middle" font-size="13" fill="#24476b">5</text><line x1="226" y1="200" x2="226" y2="20" stroke="#cfd5dc"/><text x="226" y="218" text-anchor="middle" font-size="13" fill="#24476b">6</text><line x1="256" y1="200" x2="256" y2="20" stroke="#cfd5dc"/><text x="256" y="218" text-anchor="middle" font-size="13" fill="#24476b">7</text><line x1="286" y1="200" x2="286" y2="20" stroke="#cfd5dc"/><text x="286" y="218" text-anchor="middle" font-size="13" fill="#24476b">8</text><line x1="316" y1="200" x2="316" y2="20" stroke="#cfd5dc"/><text x="316" y="218" text-anchor="middle" font-size="13" fill="#24476b">9</text><line x1="46" y1="200" x2="316" y2="200" stroke="#cfd5dc"/><line x1="46" y1="170" x2="316" y2="170" stroke="#cfd5dc"/><text x="39" y="175" text-anchor="end" font-size="13" fill="#24476b">1</text><line x1="46" y1="140" x2="316" y2="140" stroke="#cfd5dc"/><text x="39" y="145" text-anchor="end" font-size="13" fill="#24476b">2</text><line x1="46" y1="110" x2="316" y2="110" stroke="#cfd5dc"/><text x="39" y="115" text-anchor="end" font-size="13" fill="#24476b">3</text><line x1="46" y1="80" x2="316" y2="80" stroke="#cfd5dc"/><text x="39" y="85" text-anchor="end" font-size="13" fill="#24476b">4</text><line x1="46" y1="50" x2="316" y2="50" stroke="#cfd5dc"/><text x="39" y="55" text-anchor="end" font-size="13" fill="#24476b">5</text><line x1="46" y1="20" x2="316" y2="20" stroke="#cfd5dc"/><text x="39" y="25" text-anchor="end" font-size="13" fill="#24476b">6</text><line x1="46" y1="200" x2="328" y2="200" stroke="#24476b" stroke-width="2.5"/><line x1="46" y1="200" x2="46" y2="8" stroke="#24476b" stroke-width="2.5"/><polygon id="recht" points="106,170 256,170 256,80 106,80" fill="#a8d5b5" fill-opacity=".5" stroke="#2e7d4f" stroke-width="2" opacity="0"/><line id="sAB" x1="106" y1="170" x2="256" y2="170" stroke="#e08a00" stroke-width="5" opacity="0"/><line id="sBC" x1="256" y1="170" x2="256" y2="80" stroke="#e08a00" stroke-width="5" opacity="0"/><g><path d="M100 164 l12 12 M112 164 l-12 12" stroke="#24476b" stroke-width="3"/><text x="114" y="162" font-size="15" font-weight="700" fill="#24476b">A</text></g><g><path d="M250 164 l12 12 M262 164 l-12 12" stroke="#24476b" stroke-width="3"/><text x="264" y="162" font-size="15" font-weight="700" fill="#24476b">B</text></g><g><path d="M250 74 l12 12 M262 74 l-12 12" stroke="#24476b" stroke-width="3"/><text x="264" y="72" font-size="15" font-weight="700" fill="#24476b">C</text></g><g id="pD" opacity="0"><path d="M100 74 l12 12 M112 74 l-12 12" stroke="#2e7d4f" stroke-width="3"/><text x="114" y="72" font-size="15" font-weight="700" fill="#2e7d4f">D</text></g><g id="marke" opacity="0"><circle r="9" fill="none" stroke="#e08a00" stroke-width="3"/><text id="markeT" x="12" y="-12" font-size="13" font-weight="700" fill="#e08a00"></text></g></svg><div class="info"><b>Spielplatz ABCD</b> (ein Rechteck)<br>A(2 | 1), B(7 | 1), C(7 | 4), D(? | ?)</div><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div>
+<div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;D liegt über A: erste Koordinate wie A → 2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;D liegt auf gleicher Höhe wie C: zweite Koordinate wie C → 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;D(2 | 4)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefD"><div class="frage"><div class="regel"><b>Regel:</b> Im Rechteck liegt D genau über A und auf gleicher Höhe wie C.</div><strong>Tippe</strong> die vierte Ecke D an.</div><div class="leiste"><button type="button" data-p="1">Prüfen</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;A(2 | 1) und B(7 | 1)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;7 − 2&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;AB ist 5 Kästchen lang.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="5" data-ok="AB ist 5 Kästchen lang." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> Ist die zweite Koordinate gleich, subtrahierst du die ersten Koordinaten.</div><strong>Seite AB:</strong> 7 − 2 = ? Kästchen</div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;B(7 | 1) und C(7 | 4)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;4 − 1&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;BC ist 3 Kästchen lang.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="3" data-ok="BC ist 3 Kästchen lang." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> Ist die erste Koordinate gleich, subtrahierst du die zweiten Koordinaten.</div><strong>Seite BC:</strong> 4 − 1 = ? Kästchen</div><div class="eingabe"><input id="e3" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
+<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div>
+<div id="loesbox"></div>
+</div>
+<script>
+(function(){
+var LOES='D liegt über A und auf gleicher Höhe wie C.<br>D(2 | 4)<br>AB: 7 − 2 = 5 Kästchen<br>BC: 4 − 1 = 3 Kästchen';
+
+var $=function(i){return document.getElementById(i)};
+var STUFE=1,ZIEL=null,SPERRE=0;
+document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
+function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
+  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
+function fb(s,h){s.querySelector('.fb').innerHTML=h}
+function WEG(s){return 'Noch nicht. So '+(s.dataset.fn?'gehst du vor':(s.querySelector('.wahl')?'denkst du':'rechnest du'))+':'+(s.dataset.weg||'')}
+window.WEG=WEG;window.fb=fb;
+function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
+[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
+function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
+document.addEventListener('click',function(e){
+  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
+  var z=e.target.closest('button[data-z]');
+  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
+    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
+  var w=e.target.closest('.wahl');
+  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
+    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
+    else{w.classList.add('falsch');fb(s,WEG(s))}return}
+  var p=e.target.closest('button[data-p]');
+  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
+    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
+    var f=s.querySelector('input'),v=norm(f.value);
+    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
+    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
+    else fb(s,WEG(s));return}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>'}
+  if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
+});
+zeige();
+
+var KS=null,GEW=null;
+function ksPunkt(e){var sv=$('ks');var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(sv.getScreenCTM().inverse());
+ var gx=Math.round((p.x-KS.x0)/KS.u),gy=Math.round((KS.y0-p.y)/KS.u);if(gx<0||gy<0||gx>KS.nx||gy>KS.ny)return;GEW=[gx,gy];
+ var m=$('marke');m.setAttribute('transform','translate('+(KS.x0+gx*KS.u)+','+(KS.y0-gy*KS.u)+')');m.setAttribute('opacity','1')}
+document.addEventListener('click',function(e){if(e.target.closest('#ks')&&KS&&KS.aktiv&&KS.aktiv(STUFE))ksPunkt(e)});
+function pruefP(s,ziel,name,nach){if(!GEW){fb(s,'<strong>Tippe</strong> zuerst einen Punkt an.');return false}
+ if(GEW[0]===ziel[0]&&GEW[1]===ziel[1]){window.FN_ANTWORT=name+'('+ziel[0]+' | '+ziel[1]+')';fb(s,'<span class="ok">Richtig!</span> '+window.FN_ANTWORT);$('marke').setAttribute('opacity','0');GEW=null;if(nach)nach();return true}
+ fb(s,WEG(s));return false}
+KS={x0:46,y0:200,u:30,nx:9,ny:6,aktiv:function(n){return n===1}};
+window.pruefD=function(s){return pruefP(s,[2,4],'D',function(){$('pD').setAttribute('opacity','1');$('recht').setAttribute('opacity','1')})};
+window.nachSchritt=function(n){if(n===2)$('sAB').setAttribute('opacity','1');if(n===3)$('sBC').setAttribute('opacity','1')};
+window.TEST_LOESEN=function(){GEW=[2,4]};
+})();
+</script>
+</body>
+</html>

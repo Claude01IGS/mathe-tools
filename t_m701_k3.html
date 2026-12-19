@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Stelle die Säulen der 5d ein. Ein Kästchen steht für 1 Kind.">
+<title>Diagramme zeichnen</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:760px;width:100%;margin:0 auto}
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt p{margin:0 0 8px;line-height:1.5}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
+.mt button:hover{background:#e8eef6}
+.mt button:disabled{opacity:.55;cursor:default}
+.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
+.mt .sdg{text-align:right;font-size:.8em;color:#6b7280;margin:0 0 8px}
+.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
+.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
+.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
+.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
+.mt .schritt.fertig.letzte .fb{display:block}
+.mt .schritt.fertig .frage{font-weight:400;margin:0}
+.mt .antwort{color:var(--gruen);font-weight:700}
+.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
+.mt .erledigt{margin:2px 0 8px}
+.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
+.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
+.mt .schritt .frage{font-weight:600;margin-bottom:6px}
+.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
+.mt .wahl{min-width:52px}
+.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
+.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
+.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(6,minmax(44px,52px));gap:6px;margin:8px 0 2px}
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px}
+.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
+.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
+.mt .rw table{border-collapse:collapse}
+.mt .rw td{padding:1px 4px;white-space:nowrap}
+.mt .rw td.l{text-align:right}
+.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
+.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
+.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
+.mt .ks{width:100%;max-width:520px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
+.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px 0 8px;color:#24476b;line-height:1.6}
+.mt .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mt .chips button{min-width:48px}
+.mt .chips button.weg{opacity:.35}
+.mt table.tab{border-collapse:collapse;margin:0 0 8px;max-width:100%}
+.mt table.tab td,.mt table.tab th{border:1px solid #9aa3ad;padding:4px 7px;text-align:left}
+.mt table.tab th{background:#eef3f9;color:#24476b}
+</style>
+</head>
+<body>
+<div class="mt">
+<table class="tab"><tr><th>So kommt die 5d</th><th>Anzahl</th></tr><tr><td>Fuß</td><td><b>4</b></td></tr><tr><td>Rad</td><td><b>10</b></td></tr><tr><td>Bus</td><td><b>6</b></td></tr><tr><td>Auto</td><td><b>2</b></td></tr></table><svg class="ks" viewBox="0 0 420 220" role="img" aria-label="leeres Säulendiagramm der 5d"><line x1="70" y1="196" x2="400" y2="196" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="200" text-anchor="end" font-size="12" fill="#24476b">0</text><line x1="70" y1="179" x2="400" y2="179" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="183" text-anchor="end" font-size="12" fill="#24476b">1</text><line x1="70" y1="162" x2="400" y2="162" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="166" text-anchor="end" font-size="12" fill="#24476b">2</text><line x1="70" y1="145" x2="400" y2="145" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="149" text-anchor="end" font-size="12" fill="#24476b">3</text><line x1="70" y1="128" x2="400" y2="128" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="132" text-anchor="end" font-size="12" fill="#24476b">4</text><line x1="70" y1="111" x2="400" y2="111" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="115" text-anchor="end" font-size="12" fill="#24476b">5</text><line x1="70" y1="94" x2="400" y2="94" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="98" text-anchor="end" font-size="12" fill="#24476b">6</text><line x1="70" y1="77" x2="400" y2="77" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="81" text-anchor="end" font-size="12" fill="#24476b">7</text><line x1="70" y1="60" x2="400" y2="60" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="64" text-anchor="end" font-size="12" fill="#24476b">8</text><line x1="70" y1="43" x2="400" y2="43" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="47" text-anchor="end" font-size="12" fill="#24476b">9</text><line x1="70" y1="26" x2="400" y2="26" stroke="#e1e6ec"/><text class="az" opacity="0" x="64" y="30" text-anchor="end" font-size="12" fill="#24476b">10</text><line x1="70" y1="196" x2="410" y2="196" stroke="#24476b" stroke-width="2.5"/><line x1="70" y1="196" x2="70" y2="14" stroke="#24476b" stroke-width="2.5"/><rect id="s0" x="94" y="196" width="46" height="0" fill="#9cc3ec"/><text x="117" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#24476b">Fuß</text><rect id="s1" x="172" y="196" width="46" height="0" fill="#9cc3ec"/><text x="195" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#24476b">Rad</text><rect id="s2" x="250" y="196" width="46" height="0" fill="#9cc3ec"/><text x="273" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#24476b">Bus</text><rect id="s3" x="328" y="196" width="46" height="0" fill="#9cc3ec"/><text x="351" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#24476b">Auto</text></svg><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div>
+<div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Größte Zahl in der Tabelle: 10&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Die Achse geht bis 10.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="Die größte Zahl ist 10. Die Achse geht bis 10." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> Die Achse geht bis zur größten Zahl in der Tabelle.</div><strong>Bis wohin muss die Achse gehen?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">bis 4</button><button type="button" class="wahl" data-r="0">bis 6</button><button type="button" class="wahl" data-r="1">bis 10</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Fuß: 4 Kästchen hoch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Rad: 10 Kästchen hoch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Bus: 6 Kästchen hoch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Auto: 2 Kästchen hoch&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefSaeulen"><div class="frage"><div class="regel"><b>Regel:</b> Ein Kästchen steht für 1 Kind.</div><strong>Stelle</strong> jede Säule so hoch ein, wie die Tabelle sagt.</div><div class="chips"><span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-right:6px"><b>Fuß <span id="hz0">0</span></b><button type="button" data-sl="0" data-d="1">+</button><button type="button" data-sl="0" data-d="-1">−</button></span><span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-right:6px"><b>Rad <span id="hz1">0</span></b><button type="button" data-sl="1" data-d="1">+</button><button type="button" data-sl="1" data-d="-1">−</button></span><span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-right:6px"><b>Bus <span id="hz2">0</span></b><button type="button" data-sl="2" data-d="1">+</button><button type="button" data-sl="2" data-d="-1">−</button></span><span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-right:6px"><b>Auto <span id="hz3">0</span></b><button type="button" data-sl="3" data-d="1">+</button><button type="button" data-sl="3" data-d="-1">−</button></span></div><div class="leiste"><button type="button" data-p="1">Prüfen</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Die Rad-Säule ist am höchsten.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="Die Rad-Säule ist am höchsten. Die meisten Kinder fahren Rad." data-hilfe=""><div class="frage"><strong>Welches Verkehrsmittel nutzen die meisten Kinder?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">Fuß</button><button type="button" class="wahl" data-r="1">Rad</button><button type="button" class="wahl" data-r="0">Bus</button><button type="button" class="wahl" data-r="0">Auto</button></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
+<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div>
+<div id="loesbox"></div>
+</div>
+<script>
+(function(){
+var LOES='Achse von 0 bis 10, ein Kästchen für 1 Kind.<br>Säulen: Fuß 4, Rad 10, Bus 6, Auto 2<br>Die Rad-Säule ist am höchsten.<br>Die meisten Kinder fahren Rad.';
+
+var $=function(i){return document.getElementById(i)};
+var STUFE=1,ZIEL=null,SPERRE=0;
+document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
+function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
+  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
+function fb(s,h){s.querySelector('.fb').innerHTML=h}
+function WEG(s){return 'Noch nicht. So '+(s.dataset.fn?'gehst du vor':(s.querySelector('.wahl')?'denkst du':'rechnest du'))+':'+(s.dataset.weg||'')}
+window.WEG=WEG;window.fb=fb;
+function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
+[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
+function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
+document.addEventListener('click',function(e){
+  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
+  var z=e.target.closest('button[data-z]');
+  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
+    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
+  var w=e.target.closest('.wahl');
+  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
+    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
+    else{w.classList.add('falsch');fb(s,WEG(s))}return}
+  var p=e.target.closest('button[data-p]');
+  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
+    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
+    var f=s.querySelector('input'),v=norm(f.value);
+    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
+    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
+    else fb(s,WEG(s));return}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>'}
+  if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
+});
+zeige();
+
+var H=[0,0,0,0],SOLL=[4,10,6,2];
+function mal(){for(var i=0;i<4;i++){$('hz'+i).textContent=H[i];var r=$('s'+i);r.setAttribute('height',H[i]*17);r.setAttribute('y',196-H[i]*17)}}
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-sl]');if(!b||STUFE!==2)return;var i=+b.dataset.sl;H[i]=Math.max(0,Math.min(10,H[i]+(+b.dataset.d)));mal()});
+window.pruefSaeulen=function(s){if(H.join()==='0,0,0,0'){fb(s,'<strong>Tippe</strong> zuerst auf +.');return false}
+ if(H.join()===SOLL.join()){window.FN_ANTWORT='Fuß 4, Rad 10, Bus 6, Auto 2';fb(s,'<span class="ok">Richtig!</span> Alle Säulen stimmen.');[].forEach.call(document.querySelectorAll('button[data-sl]'),function(x){x.disabled=true});return true}
+ var N=['Fuß','Rad','Bus','Auto'],t=[];for(var i=0;i<4;i++)if(H[i]!==SOLL[i])t.push(N[i]+' stimmt noch nicht. Die Tabelle sagt '+SOLL[i]+'.');
+ fb(s,'Noch nicht. So gehst du vor:<div class="rw">'+t.join('<br>')+'</div>');return false};
+window.nachSchritt=function(n){if(n===1)[].forEach.call(document.querySelectorAll('.az'),function(t){t.setAttribute('opacity','1')})};
+window.TEST_LOESEN=function(){H=SOLL.slice();mal()};
+})();
+</script>
+</body>
+</html>
