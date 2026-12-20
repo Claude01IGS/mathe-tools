@@ -53,7 +53,7 @@ body{padding:6px !important;box-sizing:border-box}
    LINKS die Schritte mit Ziffernblock (4 Tasten pro Reihe), RECHTS die Rechnung und darunter die Lösung – alles auf einen Blick, nichts zum Wischen.
    Schmal (Handy): untereinander. Bild nie breiter als der Rahmen (max-width; Safari rechnete mit max-height sonst zu breit). */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.mt svg.bild{max-height:190px;max-width:100%}
+.mt svg.bild{width:100%;height:auto;max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
 @media (min-width:560px){
 .mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
 .mt.zwei>*{min-width:0}
@@ -72,7 +72,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </head>
 <body>
 <div class="mt zwei">
-<div class="oben"><svg class="bild" viewBox="0 0 620 160" role="img" aria-hidden="true" style="font-family:inherit"><defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fa"/><stop offset="1" stop-color="#f6f9fc"/></linearGradient></defs><rect x="0" y="0" width="620" height="160" rx="12" fill="url(#himmel)"/>
+<div class="oben"><svg class="bild" viewBox="0 0 620 160" role="img" aria-hidden="true" style="aspect-ratio:620/160;font-family:inherit"><defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fa"/><stop offset="1" stop-color="#f6f9fc"/></linearGradient></defs><rect x="0" y="0" width="620" height="160" rx="12" fill="url(#himmel)"/>
 
 <text x="42" y="16" text-anchor="middle" font-size="13" fill="#111">Haus</text>
 <text x="294" y="16" text-anchor="middle" font-size="13" fill="#111">Brücke</text>
