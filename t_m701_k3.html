@@ -136,25 +136,6 @@ window.nachSchritt=function(n){if(n===1)[].forEach.call(document.querySelectorAl
 window.TEST_LOESEN=function(){H=SOLL.slice();mal()};
 })();
 </script>
-<!-- Selbstschutz (20.12.2026, Fachprüfung iPad): ist rechts etwas abgeschnitten, wird das Tool genau so breit wie der sichtbare Teil -->
-<script>
-/* Schutz gegen "Dokument breiter als Rahmen" (iOS/WKWebView). Tut nichts, wenn nichts abgeschnitten ist. */
-(function(){
-  var mt=document.querySelector('.mt');
-  if(!mt||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var r=e.boundingClientRect,v=e.intersectionRect;
-      if(!e.isIntersecting||v.width<50)return;
-      if(r.right-v.right>3){              /* rechts abgeschnitten */
-        mt.style.maxWidth=Math.floor(v.right-r.left)+'px';
-        mt.style.marginLeft='0';mt.style.marginRight='0';
-      }
-    });
-  },{threshold:[0,0.01,0.1,0.25,0.5,0.75,0.99,1]});
-  io.observe(mt);
-  window.addEventListener('resize',function(){mt.style.maxWidth='';mt.style.marginLeft='';mt.style.marginRight='';io.unobserve(mt);io.observe(mt)});
-})();
-</script>
+
 </body>
 </html>
