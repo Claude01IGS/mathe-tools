@@ -26,6 +26,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .antwort{color:var(--gruen);font-weight:700}
 .mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
 .mt .erledigt{margin:2px 0 8px}
+.mt .knoepfe{margin:0 0 8px}
+.mt .knoepfe button{font-size:.8em;min-height:38px;padding:3px 10px}   /* 20.12.2026 15:04 (Lehrkraft): direkt unter Prüfen, etwas kleiner */
 .mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
 .mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
 .mt .schritt .frage{font-weight:600;margin-bottom:6px}
@@ -39,6 +41,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
 .mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
 .mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .fb:empty{min-height:0;margin:0}
+.mt .schritte .schritt{margin-bottom:6px}
 .mt .ok{color:var(--gruen);font-weight:700}
 .mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
 .mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
@@ -101,8 +105,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </svg></div><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div></div>
 <div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;420 m + 260 m&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;600 m + 80 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;680 m&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="680" data-ok="Noah ist am Supermarkt." data-hilfe=""><div class="frage"><strong>Addiere</strong> die ersten beiden Teilstrecken: 420 m + 260 m = ? m</div><div class="eingabe"><input id="e1" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;680 m + 20 m&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;700 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;700 m + 160 m&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;860 m&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="860" data-ok="Der Weg ist 860 m lang." data-hilfe=""><div class="frage"><strong>Addiere</strong> die dritte Teilstrecke: 680 m + 180 m = ? m</div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
-<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;1 km&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;1 000 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;860 m &amp;lt; 1 000 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Der Weg ist kürzer als 1 km.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="860 m sind weniger als 1 000 m." data-hilfe=""><div class="frage">Ist der Weg <strong>kürzer oder länger</strong> als 1 km?</div><div class="wahlen"><button type="button" class="wahl" data-r="1">kürzer</button><button type="button" class="wahl" data-r="0">länger</button></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
-<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;1 km&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;1 000 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;860 m &amp;lt; 1 000 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Der Weg ist kürzer als 1 km.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="860 m sind weniger als 1 000 m." data-hilfe=""><div class="frage">Ist der Weg <strong>kürzer oder länger</strong> als 1 km?</div><div class="wahlen"><button type="button" class="wahl" data-r="1">kürzer</button><button type="button" class="wahl" data-r="0">länger</button></div><div class="fb" aria-live="polite"></div></div></div><div class="leiste knoepfe"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div><div class="erledigt" id="erledigt"></div></div>
 <div class="seite"><div class="bandkopf">1-km-Band: Ein Kästchen sind 100 m.</div><div class="band" id="band"></div><div class="skala"><span style="left:0%">0 m</span><span style="left:20%">200 m</span><span style="left:40%">400 m</span><span style="left:60%">600 m</span><span style="left:80%">800 m</span><span style="left:100%">1 km</span></div><div id="loesbox"></div></div>
 </div>
 <script>

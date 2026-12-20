@@ -26,6 +26,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .antwort{color:var(--gruen);font-weight:700}
 .mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
 .mt .erledigt{margin:2px 0 8px}
+.mt .knoepfe{margin:0 0 8px}
+.mt .knoepfe button{font-size:.8em;min-height:38px;padding:3px 10px}   /* 20.12.2026 15:04 (Lehrkraft): direkt unter Prüfen, etwas kleiner */
 .mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
 .mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
 .mt .schritt .frage{font-weight:600;margin-bottom:6px}
@@ -39,6 +41,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
 .mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
 .mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .fb:empty{min-height:0;margin:0}
+.mt .schritte .schritt{margin-bottom:6px}
 .mt .ok{color:var(--gruen);font-weight:700}
 .mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
 .mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
@@ -62,8 +66,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mt.zwei>.seite{grid-column:2;grid-row:2}
 }
 @media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
-.mt .ks{width:100%;max-width:520px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
-.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px 0 8px;color:#24476b;line-height:1.6}
+.mt .ks{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
+.mt .oben{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:16px}
+.mt .oben>*{flex:1 1 100%;min-width:0}
+.mt .oben>.ks:has(+.info),.mt .oben>.tab+.ks{flex:0 1 330px;margin:0 0 2px;order:1}
+.mt .oben>.ks+.info{flex:1 1 180px;margin:0;order:2}
+.mt .oben>table.tab:has(+.ks){flex:0 1 auto;order:2;margin:0}
+.mt .oben>.sdg{order:3}
+.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px auto 8px;max-width:420px;color:#24476b;line-height:1.6}
 .mt .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .mt .chips button{min-width:48px}
 .mt .chips button.weg{opacity:.35}
@@ -80,8 +90,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Stelle den Zirkel auf r = 4 cm ein.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefZirkel"><div class="frage"><strong>Schiebe</strong> den Regler, bis der Zirkel 4 cm offen ist. <strong>Tippe</strong> dann auf Drehen.</div><input type="range" class="regler" id="oeff" min="1" max="6" step="1" value="2" aria-label="Zirkel öffnen"><div class="leiste"><button type="button" data-p="1">Drehen</button></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MA = 3 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;3 cm ist kleiner als 4 cm.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;A liegt im Kreis.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MA = 3 cm ist kleiner als r = 4 cm. A liegt im Kreis." data-hilfe=""><div class="frage"><strong>Wo liegt A?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="1">im Kreis</button><button type="button" class="wahl" data-r="0">auf der Kreislinie</button><button type="button" class="wahl" data-r="0">außerhalb</button></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="4" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MB = 4 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;4 cm ist genau der Radius.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;B liegt auf der Kreislinie.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MB = 4 cm ist genau r. B liegt auf der Kreislinie." data-hilfe=""><div class="frage"><strong>Wo liegt B?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">im Kreis</button><button type="button" class="wahl" data-r="1">auf der Kreislinie</button><button type="button" class="wahl" data-r="0">außerhalb</button></div><div class="fb" aria-live="polite"></div></div>
-<div class="schritt" data-n="5" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MC = 5 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;5 cm ist größer als 4 cm.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;C liegt außerhalb des Kreises.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MC = 5 cm ist größer als r = 4 cm. C liegt außerhalb." data-hilfe=""><div class="frage"><strong>Wo liegt C?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">im Kreis</button><button type="button" class="wahl" data-r="0">auf der Kreislinie</button><button type="button" class="wahl" data-r="1">außerhalb</button></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
-<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div></div>
+<div class="schritt" data-n="5" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MC = 5 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;5 cm ist größer als 4 cm.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;C liegt außerhalb des Kreises.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MC = 5 cm ist größer als r = 4 cm. C liegt außerhalb." data-hilfe=""><div class="frage"><strong>Wo liegt C?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">im Kreis</button><button type="button" class="wahl" data-r="0">auf der Kreislinie</button><button type="button" class="wahl" data-r="1">außerhalb</button></div><div class="fb" aria-live="polite"></div></div></div><div class="leiste knoepfe"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div><div class="erledigt" id="erledigt"></div></div>
 <div class="seite"><div id="loesbox"></div></div>
 </div>
 <script>

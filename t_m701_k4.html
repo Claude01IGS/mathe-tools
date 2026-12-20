@@ -26,6 +26,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .antwort{color:var(--gruen);font-weight:700}
 .mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
 .mt .erledigt{margin:2px 0 8px}
+.mt .knoepfe{margin:0 0 8px}
+.mt .knoepfe button{font-size:.8em;min-height:38px;padding:3px 10px}   /* 20.12.2026 15:04 (Lehrkraft): direkt unter Prüfen, etwas kleiner */
 .mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
 .mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
 .mt .schritt .frage{font-weight:600;margin-bottom:6px}
@@ -39,6 +41,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
 .mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
 .mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .fb:empty{min-height:0;margin:0}
+.mt .schritte .schritt{margin-bottom:6px}
 .mt .ok{color:var(--gruen);font-weight:700}
 .mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
 .mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
@@ -62,8 +66,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mt.zwei>.seite{grid-column:2;grid-row:2}
 }
 @media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
-.mt .ks{width:100%;max-width:520px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
-.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px 0 8px;color:#24476b;line-height:1.6}
+.mt .ks{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
+.mt .oben{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:16px}
+.mt .oben>*{flex:1 1 100%;min-width:0}
+.mt .oben>.ks:has(+.info),.mt .oben>.tab+.ks{flex:0 1 330px;margin:0 0 2px;order:1}
+.mt .oben>.ks+.info{flex:1 1 180px;margin:0;order:2}
+.mt .oben>table.tab:has(+.ks){flex:0 1 auto;order:2;margin:0}
+.mt .oben>.sdg{order:3}
+.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px auto 8px;max-width:420px;color:#24476b;line-height:1.6}
 .mt .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .mt .chips button{min-width:48px}
 .mt .chips button.weg{opacity:.35}
@@ -78,8 +88,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Suche immer den kleinsten Wert, der noch übrig ist.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefRang"><div class="frage"><div class="regel"><b>Regel:</b> Rangliste: Suche immer den kleinsten Wert, der noch übrig ist.</div><strong>Tippe</strong> die Wegzeiten an, die kleinste zuerst.</div><div class="chips"><button type="button" class="chip" data-w="12">12</button><button type="button" class="chip" data-w="7">7</button><button type="button" class="chip" data-w="25">25</button><button type="button" class="chip" data-w="15">15</button><button type="button" class="chip" data-w="9">9</button><button type="button" class="chip" data-w="18">18</button><button type="button" class="chip" data-w="7">7</button><button type="button" class="chip" data-w="30">30</button><button type="button" class="chip" data-w="11">11</button><button type="button" class="chip" data-w="14">14</button></div><div class="leiste"><button type="button" data-p="1">Prüfen</button></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Minimum: erster Wert der Rangliste&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Das sind 7 min.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="7" data-ok="Das Minimum ist 7 min." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> Minimum: der kleinste Wert<br>Maximum: der größte Wert<br>Spannweite: Maximum − Minimum</div><strong>Minimum:</strong> ? min</div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Maximum: letzter Wert der Rangliste&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Das sind 30 min.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="30" data-ok="Das Maximum ist 30 min." data-hilfe=""><div class="frage"><strong>Maximum:</strong> ? min</div><div class="eingabe"><input id="e3" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
-<div class="schritt" data-n="4" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;30 min − 7 min&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;23 min&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="23" data-ok="Die Spannweite ist 23 min." data-hilfe=""><div class="frage"><strong>Spannweite:</strong> 30 min − 7 min = ? min</div><div class="eingabe"><input id="e4" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
-<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div></div>
+<div class="schritt" data-n="4" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;30 min − 7 min&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;23 min&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="23" data-ok="Die Spannweite ist 23 min." data-hilfe=""><div class="frage"><strong>Spannweite:</strong> 30 min − 7 min = ? min</div><div class="eingabe"><input id="e4" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div></div><div class="leiste knoepfe"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div><div class="erledigt" id="erledigt"></div></div>
 <div class="seite"><div class="tab" style="font-size:1.15em;font-weight:700;color:#24476b;min-height:1.6em;margin:0 0 8px" id="rang">Rangliste: </div><div id="loesbox"></div></div>
 </div>
 <script>
