@@ -16,7 +16,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt button:hover{background:#e8eef6}
 .mt button:disabled{opacity:.55;cursor:default}
 .mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
-.mt .sdg{text-align:right;font-size:.8em;color:#6b7280;margin:0 0 8px}
+.mt .sdg{text-align:left;font-size:.8em;color:#6b7280;margin:0 0 8px}   /* 20.12.2026 (Lehrkraft 12:24): SDG links */
 .mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
 .mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
 .mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
@@ -113,7 +113,13 @@ document.addEventListener('click',function(e){
     if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
     if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
     else fb(s,WEG(s));return}
-  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>'}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>';
+    // 20.12.2026 (Lehrkraft 12:25): die Lösung auch IN der Rechnung/im Bild zeigen – alle offenen Schritte füllen, das Neue rot
+    if(window.nachSchritt&&!window.LOES_GEZEIGT){window.LOES_GEZEIGT=1;var alt={},el=[].slice.call(document.querySelectorAll('.oben [id],.seite [id]'));
+      el.forEach(function(x){alt[x.id]=x.textContent});
+      var max=0;[].forEach.call(document.querySelectorAll('.schritt[data-n]'),function(x){max=Math.max(max,+x.dataset.n)});
+      for(var n=STUFE;n<=max;n++){try{nachSchritt(n)}catch(err){}}
+      el.forEach(function(x){if(x.id!=='loesbox'&&x.textContent!==alt[x.id]){if(x.namespaceURI==='http://www.w3.org/2000/svg')x.setAttribute('fill','#c62828');else x.style.color='#c62828'}})}}
   if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
 });
 zeige();
@@ -132,6 +138,26 @@ window.nachSchritt=function(n){
  if(n===8){setz(5,2,'−');setz(5,3,'2');setz(5,4,'0');linie(5,2,4)}
  if(n===9){setz(6,4,'0');[].forEach.call(document.querySelectorAll('.tag'),function(t){t.textContent='294'})}
 };
+})();
+</script>
+<!-- Selbstschutz (20.12.2026, Fachprüfung iPad): ist rechts etwas abgeschnitten, wird das Tool genau so breit wie der sichtbare Teil -->
+<script>
+/* Schutz gegen "Dokument breiter als Rahmen" (iOS/WKWebView). Tut nichts, wenn nichts abgeschnitten ist. */
+(function(){
+  var mt=document.querySelector('.mt');
+  if(!mt||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var r=e.boundingClientRect,v=e.intersectionRect;
+      if(!e.isIntersecting||v.width<50)return;
+      if(r.right-v.right>3){              /* rechts abgeschnitten */
+        mt.style.maxWidth=Math.floor(v.right-r.left)+'px';
+        mt.style.marginLeft='0';mt.style.marginRight='0';
+      }
+    });
+  },{threshold:[0,0.01,0.1,0.25,0.5,0.75,0.99,1]});
+  io.observe(mt);
+  window.addEventListener('resize',function(){mt.style.maxWidth='';mt.style.marginLeft='';mt.style.marginRight='';io.unobserve(mt);io.observe(mt)});
 })();
 </script>
 </body>
