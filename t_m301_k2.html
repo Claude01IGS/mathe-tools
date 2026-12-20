@@ -36,8 +36,8 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
 .mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
-.mt .ziffern{display:grid;grid-template-columns:repeat(6,minmax(44px,52px));gap:6px;margin:8px 0 2px}
-.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(6,minmax(0,52px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
 .mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
 .mt .ok{color:var(--gruen);font-weight:700}
 .mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
@@ -54,6 +54,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt svg.bild{max-height:190px}
 @media (min-width:600px){
 .mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+.mt.zwei>*{min-width:0}
 .mt.zwei>.oben{grid-column:1/-1}
 .mt.zwei>.links{grid-column:1;grid-row:2}
 .mt.zwei>.rechts{grid-column:2;grid-row:2}
