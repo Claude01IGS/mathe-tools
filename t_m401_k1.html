@@ -53,7 +53,7 @@ body{padding:6px !important;box-sizing:border-box}
    LINKS die Schritte mit Ziffernblock (4 Tasten pro Reihe), RECHTS die Rechnung und darunter die Lösung – alles auf einen Blick, nichts zum Wischen.
    Schmal (Handy): untereinander. Bild nie breiter als der Rahmen (max-width; Safari rechnete mit max-height sonst zu breit). */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.mt svg.bild{width:100%;height:auto;max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
+.mt svg.bild{max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
 @media (min-width:560px){
 .mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
 .mt.zwei>*{min-width:0}
@@ -72,7 +72,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </head>
 <body>
 <div class="mt zwei">
-<div class="oben"><svg class="bild" viewBox="0 0 620 160" role="img" aria-hidden="true" style="aspect-ratio:620/160;font-family:inherit"><defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fa"/><stop offset="1" stop-color="#f6f9fc"/></linearGradient></defs><rect x="0" y="0" width="620" height="160" rx="12" fill="url(#himmel)"/>
+<div class="oben"><div class="bildhuelle" style="position:relative;width:100%;height:0;padding-bottom:25.806%;margin:0 0 2px;overflow:hidden"><svg class="bild" viewBox="0 0 620 160" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit"><defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fa"/><stop offset="1" stop-color="#f6f9fc"/></linearGradient></defs><rect x="0" y="0" width="620" height="160" rx="12" fill="url(#himmel)"/>
 
 <text x="42" y="16" text-anchor="middle" font-size="13" fill="#111">Haus</text>
 <text x="294" y="16" text-anchor="middle" font-size="13" fill="#111">Brücke</text>
@@ -98,7 +98,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <text x="30" y="58" font-size="13" font-weight="600" fill="#111">Noah</text>
  </g>
 </g>
-</svg><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div></div>
+</svg></div><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div></div>
 <div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;420 m + 260 m&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;600 m + 80 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;680 m&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="680" data-ok="Noah ist am Supermarkt." data-hilfe=""><div class="frage"><strong>Addiere</strong> die ersten beiden Teilstrecken: 420 m + 260 m = ? m</div><div class="eingabe"><input id="e1" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;680 m + 20 m&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;700 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;700 m + 160 m&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;860 m&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="860" data-ok="Der Weg ist 860 m lang." data-hilfe=""><div class="frage"><strong>Addiere</strong> die dritte Teilstrecke: 680 m + 180 m = ? m</div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="6" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
 <div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;1 km&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;1 000 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;860 m &amp;lt; 1 000 m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Der Weg ist kürzer als 1 km.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="860 m sind weniger als 1 000 m." data-hilfe=""><div class="frage">Ist der Weg <strong>kürzer oder länger</strong> als 1 km?</div><div class="wahlen"><button type="button" class="wahl" data-r="1">kürzer</button><button type="button" class="wahl" data-r="0">länger</button></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
