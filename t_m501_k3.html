@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Der Zirkel braucht den Radius. Halbiere zuerst den Durchmesser.">
+<title>Kreise mit dem Zirkel</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:600px;width:100%;margin:0;contain:inline-size}   /* 20.12.2026 MT8: iPad rechnete die Seite im Fenster so breit wie der Inhalt (760+12=772 px > Fenster 685 px) – Breite nur noch vom Fenster */
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt p{margin:0 0 8px;line-height:1.5}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
+.mt button:hover{background:#e8eef6}
+.mt button:disabled{opacity:.55;cursor:default}
+.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
+.mt .sdg{text-align:left;font-size:.8em;color:#6b7280;margin:0 0 8px}   /* 20.12.2026 (Lehrkraft 12:24): SDG links */
+.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
+.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
+.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
+.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
+.mt .schritt.fertig.letzte .fb{display:block}
+.mt .schritt.fertig .frage{font-weight:400;margin:0}
+.mt .antwort{color:var(--gruen);font-weight:700}
+.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
+.mt .erledigt{margin:2px 0 8px}
+.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
+.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
+.mt .schritt .frage{font-weight:600;margin-bottom:6px}
+.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
+.mt .wahl{min-width:52px}
+.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
+.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
+.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
+.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
+.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
+.mt .rw table{border-collapse:collapse}
+.mt .rw td{padding:1px 4px;white-space:nowrap}
+.mt .rw td.l{text-align:right}
+.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
+.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
+.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
+/* Lehrkraft 20.12.2026, 09:50/11:36: am iPad (breit) oben das Bild über die ganze Breite, darunter
+   LINKS die Schritte mit Ziffernblock (4 Tasten pro Reihe), RECHTS die Rechnung und darunter die Lösung – alles auf einen Blick, nichts zum Wischen.
+   Schmal (Handy): untereinander. Bild nie breiter als der Rahmen (max-width; Safari rechnete mit max-height sonst zu breit). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mt svg.bild{max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
+@media (min-width:560px){
+.mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+.mt.zwei>*{min-width:0}
+.mt.zwei>.oben{grid-column:1/-1}
+.mt.zwei>.arbeit{grid-column:1;grid-row:2}
+.mt.zwei>.seite{grid-column:2;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
+.mt .ks{width:100%;max-width:520px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
+.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px 0 8px;color:#24476b;line-height:1.6}
+.mt .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mt .chips button{min-width:48px}
+.mt .chips button.weg{opacity:.35}
+.mt table.tab{border-collapse:collapse;margin:0 0 8px;max-width:100%}
+.mt table.tab td,.mt table.tab th{border:1px solid #9aa3ad;padding:4px 7px;text-align:left}
+.mt table.tab th{background:#eef3f9;color:#24476b}
+.mt .regler{width:100%;margin:6px 0 8px;accent-color:#24476b}
+</style>
+</head>
+<body>
+<div class="mt zwei">
+<div class="oben"><svg id="ks" class="ks" viewBox="0 0 340 260" role="img" aria-label="Mittelpunkt M und drei Punkte A, B, C"><rect x="0" y="0" width="340" height="260" rx="12" fill="#f6f9fc"/><circle id="kreis" cx="170" cy="130" r="100" fill="#a8d5b5" fill-opacity=".35" stroke="#2e7d4f" stroke-width="3" opacity="0"/><g id="zirkel"><line id="zArm" x1="170" y1="130" y2="130" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/><circle id="zStift" cy="130" r="5" fill="#e08a00"/><text id="zText" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#24476b"></text></g><g><path d="M89 124 l12 12 M101 124 l-12 12" stroke="#24476b" stroke-width="3"/><text x="103" y="122" font-size="15" font-weight="700" fill="#24476b">A</text></g><g><path d="M164 24 l12 12 M176 24 l-12 12" stroke="#24476b" stroke-width="3"/><text x="178" y="22" font-size="15" font-weight="700" fill="#24476b">B</text></g><g><path d="M239 224 l12 12 M251 224 l-12 12" stroke="#24476b" stroke-width="3"/><text x="253" y="222" font-size="15" font-weight="700" fill="#24476b">C</text></g><g><path d="M164 124 l12 12 M176 124 l-12 12" stroke="#c62828" stroke-width="3"/></g><text x="150" y="154" font-size="15" font-weight="700" fill="#c62828">M</text></svg><div class="info"><b>Spielkreis</b> mit d = 8 cm<br>MA = 3 cm · MB = 4 cm · MC = 5 cm</div><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div></div>
+<div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Der Radius ist halb so lang wie der Durchmesser.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;r&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;d : 2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;8 cm : 2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;4 cm&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="4" data-ok="Der Radius ist 4 cm." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> Der Radius r ist halb so lang wie der Durchmesser d.</div><strong>r = 8 cm : 2 = ? cm</strong></div><div class="eingabe"><input id="e1" readonly inputmode="none" data-max="2" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Stelle den Zirkel auf r = 4 cm ein.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefZirkel"><div class="frage"><strong>Schiebe</strong> den Regler, bis der Zirkel 4 cm offen ist. <strong>Tippe</strong> dann auf Drehen.</div><input type="range" class="regler" id="oeff" min="1" max="6" step="1" value="2" aria-label="Zirkel öffnen"><div class="leiste"><button type="button" data-p="1">Drehen</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MA = 3 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;3 cm ist kleiner als 4 cm.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;A liegt im Kreis.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MA = 3 cm ist kleiner als r = 4 cm. A liegt im Kreis." data-hilfe=""><div class="frage"><strong>Wo liegt A?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="1">im Kreis</button><button type="button" class="wahl" data-r="0">auf der Kreislinie</button><button type="button" class="wahl" data-r="0">außerhalb</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="4" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MB = 4 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;4 cm ist genau der Radius.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;B liegt auf der Kreislinie.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MB = 4 cm ist genau r. B liegt auf der Kreislinie." data-hilfe=""><div class="frage"><strong>Wo liegt B?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">im Kreis</button><button type="button" class="wahl" data-r="1">auf der Kreislinie</button><button type="button" class="wahl" data-r="0">außerhalb</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="5" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;MC = 5 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;5 cm ist größer als 4 cm.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;C liegt außerhalb des Kreises.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="MC = 5 cm ist größer als r = 4 cm. C liegt außerhalb." data-hilfe=""><div class="frage"><strong>Wo liegt C?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="0">im Kreis</button><button type="button" class="wahl" data-r="0">auf der Kreislinie</button><button type="button" class="wahl" data-r="1">außerhalb</button></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
+<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div></div>
+<div class="seite"><div id="loesbox"></div></div>
+</div>
+<script>
+(function(){
+var LOES='r = 8 cm : 2 = 4 cm<br>Öffne den Zirkel auf 4 cm.<br>Stich in M ein. Drehe.<br>A: 3 cm &lt; 4 cm → im Kreis<br>B: 4 cm = r → auf der Kreislinie<br>C: 5 cm &gt; 4 cm → außerhalb';
+
+var $=function(i){return document.getElementById(i)};
+var STUFE=1,ZIEL=null,SPERRE=0;
+document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
+function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
+  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
+function fb(s,h){s.querySelector('.fb').innerHTML=h}
+function WEG(s){return 'Noch nicht. So '+(s.dataset.fn?'gehst du vor':(s.querySelector('.wahl')?'denkst du':'rechnest du'))+':'+(s.dataset.weg||'')}
+window.WEG=WEG;window.fb=fb;
+function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
+[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
+function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
+document.addEventListener('click',function(e){
+  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
+  var z=e.target.closest('button[data-z]');
+  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
+    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
+  var w=e.target.closest('.wahl');
+  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
+    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
+    else{w.classList.add('falsch');fb(s,WEG(s))}return}
+  var p=e.target.closest('button[data-p]');
+  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
+    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
+    var f=s.querySelector('input'),v=norm(f.value);
+    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
+    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
+    else fb(s,WEG(s));return}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>';
+    // 20.12.2026 (Lehrkraft 12:25): die Lösung auch IN der Rechnung/im Bild zeigen – alle offenen Schritte füllen, das Neue rot
+    if(window.nachSchritt&&!window.LOES_GEZEIGT){window.LOES_GEZEIGT=1;var alt={},el=[].slice.call(document.querySelectorAll('.oben [id],.seite [id]'));
+      el.forEach(function(x){alt[x.id]=x.textContent});
+      var max=0;[].forEach.call(document.querySelectorAll('.schritt[data-n]'),function(x){max=Math.max(max,+x.dataset.n)});
+      for(var n=STUFE;n<=max;n++){try{nachSchritt(n)}catch(err){}}
+      el.forEach(function(x){if(x.id!=='loesbox'&&x.textContent!==alt[x.id]){if(x.namespaceURI==='http://www.w3.org/2000/svg')x.setAttribute('fill','#c62828');else x.style.color='#c62828'}})}}
+  if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
+});
+zeige();
+
+var MX=170,MY=130,CM=25;
+function oeffne(r){var x=MX+r*CM;$('zArm').setAttribute('x2',x);$('zStift').setAttribute('cx',x);var t=$('zText');t.setAttribute('x',MX+r*CM/2);t.textContent=r+' cm'}
+oeffne(2);$('oeff').addEventListener('input',function(){oeffne(+this.value)});
+window.pruefZirkel=function(s){var r=+$('oeff').value;if(r===4){window.FN_ANTWORT='r = 4 cm';fb(s,'<span class="ok">Richtig!</span> Der Kreis hat den Radius 4 cm.');$('kreis').setAttribute('opacity','1');$('oeff').disabled=true;return true}
+ fb(s,'Noch nicht. So gehst du vor:<div class="rw">Dein Zirkel ist '+r+' cm weit offen.<br>'+(r<4?'Öffne ihn weiter.':'Schließe ihn etwas.')+'<br>Der Radius ist 4 cm.</div>');return false};
+window.nachSchritt=function(n){if(n===2){$('oeff').value=4;oeffne(4);$('kreis').setAttribute('opacity','1')}};
+window.TEST_LOESEN=function(){$('oeff').value=4;oeffne(4)};
+})();
+</script>
+
+</body>
+</html>

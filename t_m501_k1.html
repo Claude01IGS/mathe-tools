@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Schiebe das Geodreieck. Die lange Kante muss genau durch P gehen.">
+<title>Senkrechte zu g durch P</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:600px;width:100%;margin:0;contain:inline-size}   /* 20.12.2026 MT8: iPad rechnete die Seite im Fenster so breit wie der Inhalt (760+12=772 px > Fenster 685 px) – Breite nur noch vom Fenster */
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt p{margin:0 0 8px;line-height:1.5}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
+.mt button:hover{background:#e8eef6}
+.mt button:disabled{opacity:.55;cursor:default}
+.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
+.mt .sdg{text-align:left;font-size:.8em;color:#6b7280;margin:0 0 8px}   /* 20.12.2026 (Lehrkraft 12:24): SDG links */
+.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
+.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
+.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
+.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
+.mt .schritt.fertig.letzte .fb{display:block}
+.mt .schritt.fertig .frage{font-weight:400;margin:0}
+.mt .antwort{color:var(--gruen);font-weight:700}
+.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
+.mt .erledigt{margin:2px 0 8px}
+.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
+.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
+.mt .schritt .frage{font-weight:600;margin-bottom:6px}
+.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
+.mt .wahl{min-width:52px}
+.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
+.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
+.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
+.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
+.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
+.mt .rw table{border-collapse:collapse}
+.mt .rw td{padding:1px 4px;white-space:nowrap}
+.mt .rw td.l{text-align:right}
+.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
+.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
+.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
+/* Lehrkraft 20.12.2026, 09:50/11:36: am iPad (breit) oben das Bild über die ganze Breite, darunter
+   LINKS die Schritte mit Ziffernblock (4 Tasten pro Reihe), RECHTS die Rechnung und darunter die Lösung – alles auf einen Blick, nichts zum Wischen.
+   Schmal (Handy): untereinander. Bild nie breiter als der Rahmen (max-width; Safari rechnete mit max-height sonst zu breit). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mt svg.bild{max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
+@media (min-width:560px){
+.mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+.mt.zwei>*{min-width:0}
+.mt.zwei>.oben{grid-column:1/-1}
+.mt.zwei>.arbeit{grid-column:1;grid-row:2}
+.mt.zwei>.seite{grid-column:2;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
+.mt .ks{width:100%;max-width:520px;height:auto;display:block;margin:0 auto 2px;touch-action:manipulation;font-family:inherit}
+.mt .info{border:1px solid #9fb3cc;border-radius:10px;padding:6px 12px;margin:4px 0 8px;color:#24476b;line-height:1.6}
+.mt .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mt .chips button{min-width:48px}
+.mt .chips button.weg{opacity:.35}
+.mt table.tab{border-collapse:collapse;margin:0 0 8px;max-width:100%}
+.mt table.tab td,.mt table.tab th{border:1px solid #9aa3ad;padding:4px 7px;text-align:left}
+.mt table.tab th{background:#eef3f9;color:#24476b}
+.mt .regler{width:100%;margin:6px 0 8px;accent-color:#24476b}
+</style>
+</head>
+<body>
+<div class="mt zwei">
+<div class="oben"><svg id="ks" class="ks" viewBox="0 0 340 260" role="img" aria-label="Gerade g, Punkt P und ein Geodreieck"><rect x="0" y="0" width="340" height="260" rx="12" fill="#f6f9fc"/><line x1="10" y1="150" x2="330" y2="150" stroke="#24476b" stroke-width="3"/><text x="16" y="142" font-size="15" font-weight="700" fill="#24476b">g</text><g id="geo"><polygon id="geoD" fill="#cfe6f5" fill-opacity=".75" stroke="#2b6c99" stroke-width="2"/><line id="geoM" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/></g><g id="hLinie" opacity="0"><line x1="190" y1="12" x2="190" y2="250" stroke="#2e7d4f" stroke-width="3"/><text x="198" y="28" font-size="15" font-weight="700" fill="#2e7d4f">h</text><path d="M190 150 v-14 h14" fill="none" stroke="#2e7d4f" stroke-width="2"/></g><g><path d="M184 64 l12 12 M196 64 l-12 12" stroke="#24476b" stroke-width="3"/></g><text x="164" y="64" font-size="15" font-weight="700" fill="#24476b">P</text></svg><div class="sdg">🌍 SDG 11: Nachhaltige Städte</div></div>
+<div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Die Mittellinie bleibt auf g.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe, bis die lange Kante genau durch P geht.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefLage"><div class="frage"><div class="regel"><b>Regel:</b> Die Mittellinie (rot) liegt auf g.</div><strong>Schiebe</strong> das Geodreieck, bis die lange Kante durch P geht.</div><input type="range" class="regler" id="schieb" min="40" max="230" step="10" value="70" aria-label="Geodreieck schieben"><div class="leiste"><button type="button" data-p="1">Prüfen</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Senkrecht heißt: Der Winkel ist ein rechter Winkel.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Ein rechter Winkel hat 90°.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="90" data-ok="Der Winkel ist ein rechter Winkel: 90°." data-hilfe=""><div class="frage"><div class="regel"><b>Regel:</b> h ist senkrecht zu g.</div><strong>Der Winkel zwischen g und h ist ? °.</strong></div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="3" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;g und h treffen sich im rechten Winkel.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Das schreibst du so: g ⊥ h&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="g ⊥ h heißt: g ist senkrecht zu h." data-hilfe=""><div class="frage"><strong>Wie schreibst du das?</strong></div><div class="wahlen"><button type="button" class="wahl" data-r="1">g ⊥ h</button><button type="button" class="wahl" data-r="0">g ∥ h</button></div><div class="fb" aria-live="polite"></div></div></div><div class="erledigt" id="erledigt"></div>
+<div class="leiste"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div></div>
+<div class="seite"><div id="loesbox"></div></div>
+</div>
+<script>
+(function(){
+var LOES='Lege die Mittellinie auf g.<br>Schiebe, bis die lange Kante durch P geht.<br>Zeichne h an der langen Kante.<br>Winkel zwischen g und h: 90°<br>g ⊥ h';
+
+var $=function(i){return document.getElementById(i)};
+var STUFE=1,ZIEL=null,SPERRE=0;
+document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
+function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
+  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
+function fb(s,h){s.querySelector('.fb').innerHTML=h}
+function WEG(s){return 'Noch nicht. So '+(s.dataset.fn?'gehst du vor':(s.querySelector('.wahl')?'denkst du':'rechnest du'))+':'+(s.dataset.weg||'')}
+window.WEG=WEG;window.fb=fb;
+function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
+[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
+function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
+document.addEventListener('click',function(e){
+  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
+  var z=e.target.closest('button[data-z]');
+  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
+    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
+  var w=e.target.closest('.wahl');
+  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
+    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
+    else{w.classList.add('falsch');fb(s,WEG(s))}return}
+  var p=e.target.closest('button[data-p]');
+  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
+    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
+    var f=s.querySelector('input'),v=norm(f.value);
+    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
+    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
+    else fb(s,WEG(s));return}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>';
+    // 20.12.2026 (Lehrkraft 12:25): die Lösung auch IN der Rechnung/im Bild zeigen – alle offenen Schritte füllen, das Neue rot
+    if(window.nachSchritt&&!window.LOES_GEZEIGT){window.LOES_GEZEIGT=1;var alt={},el=[].slice.call(document.querySelectorAll('.oben [id],.seite [id]'));
+      el.forEach(function(x){alt[x.id]=x.textContent});
+      var max=0;[].forEach.call(document.querySelectorAll('.schritt[data-n]'),function(x){max=Math.max(max,+x.dataset.n)});
+      for(var n=STUFE;n<=max;n++){try{nachSchritt(n)}catch(err){}}
+      el.forEach(function(x){if(x.id!=='loesbox'&&x.textContent!==alt[x.id]){if(x.namespaceURI==='http://www.w3.org/2000/svg')x.setAttribute('fill','#c62828');else x.style.color='#c62828'}})}}
+  if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
+});
+zeige();
+
+var GY=150,GH=100,PX=190;
+function lege(x){$('geoD').setAttribute('points',x+','+(GY-GH)+' '+x+','+(GY+GH)+' '+(x+GH)+','+GY);var m=$('geoM');m.setAttribute('x1',x);m.setAttribute('y1',GY);m.setAttribute('x2',x+GH);m.setAttribute('y2',GY)}
+lege(70);$('schieb').addEventListener('input',function(){lege(+this.value)});
+window.pruefLage=function(s){var x=+$('schieb').value;if(x===PX){window.FN_ANTWORT='Die lange Kante geht durch P.';fb(s,'<span class="ok">Richtig!</span> h ist jetzt an der langen Kante gezeichnet. Zeichne h auch in dein Heft.');$('schieb').disabled=true;return true}
+ fb(s,'Noch nicht. So gehst du vor:<div class="rw">'+(x<PX?'Schiebe weiter nach rechts.':'Schiebe zurück nach links.')+'<br>Die lange Kante muss genau durch P gehen.</div>');return false};
+window.nachSchritt=function(n){if(n===1){$('schieb').value=PX;lege(PX);$('hLinie').setAttribute('opacity','1')}};
+window.TEST_LOESEN=function(){$('schieb').value=PX;lege(PX)};
+})();
+</script>
+
+</body>
+</html>
