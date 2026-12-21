@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Tarif B: 6 € im Monat und 0,33 € pro kWh. Baue die Funktion.">
+<title>Vom Tarif zur Funktion</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:600px;width:100%;margin:0;contain:inline-size}   /* 20.12.2026 MT8: iPad rechnete die Seite im Fenster so breit wie der Inhalt (760+12=772 px > Fenster 685 px) – Breite nur noch vom Fenster */
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt p{margin:0 0 8px;line-height:1.5}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
+.mt button:hover{background:#e8eef6}
+.mt button:disabled{opacity:.55;cursor:default}
+.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
+.mt .sdg{text-align:left;font-size:.8em;color:#6b7280;margin:0 0 8px}   /* 20.12.2026 (Lehrkraft 12:24): SDG links */
+.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
+.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
+.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
+.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
+.mt .schritt.fertig.letzte .fb{display:block}
+.mt .schritt.fertig .frage{font-weight:400;margin:0}
+.mt .antwort{color:var(--gruen);font-weight:700}
+.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
+.mt .erledigt{margin:2px 0 8px}
+.mt .knoepfe{margin:0 0 8px}
+.mt .knoepfe button{font-size:.8em;min-height:38px;padding:3px 10px}   /* 20.12.2026 15:04 (Lehrkraft): direkt unter Prüfen, etwas kleiner */
+.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
+.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
+.mt .schritt .frage{font-weight:600;margin-bottom:6px}
+.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
+.mt .wahl{min-width:52px}
+.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
+.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
+.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
+.mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
+.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
+.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
+.mt .fb:empty{min-height:0;margin:0}
+.mt .schritte .schritt{margin-bottom:6px}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
+.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
+.mt .rw table{border-collapse:collapse}
+.mt .rw td{padding:1px 4px;white-space:nowrap}
+.mt .rw td.l{text-align:right}
+.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
+.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
+.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
+/* Lehrkraft 20.12.2026, 09:50/11:36: am iPad (breit) oben das Bild über die ganze Breite, darunter
+   LINKS die Schritte mit Ziffernblock (4 Tasten pro Reihe), RECHTS die Rechnung und darunter die Lösung – alles auf einen Blick, nichts zum Wischen.
+   Schmal (Handy): untereinander. Bild nie breiter als der Rahmen (max-width; Safari rechnete mit max-height sonst zu breit). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mt svg.bild{max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
+@media (min-width:560px){
+.mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+.mt.zwei>*{min-width:0}
+.mt.zwei>.oben{grid-column:1/-1}
+.mt.zwei>.arbeit{grid-column:1;grid-row:2}
+.mt.zwei>.seite{grid-column:2;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
+.mt .regler{width:100%;height:44px;margin:4px 0 6px;accent-color:#24476b}
+.mt .wt{border-collapse:collapse;margin:0 0 8px}
+.mt .wt td{border:1.5px solid #24476b;padding:5px 9px;text-align:center;min-width:44px}
+.mt .wt td:first-child{background:#eef3f9;font-weight:700}
+.mt .formel{font-size:1.15em;font-weight:700;color:#24476b;margin:0 0 8px}
+.mt .rwert{font-weight:700;color:#24476b}
+</style>
+</head>
+<body>
+<div class="mt zwei">
+<div class="oben"><div class="bildhuelle" style="position:relative;width:100%;height:0;padding-bottom:50.000%;margin:0 0 2px;overflow:hidden"><svg class="bild" viewBox="0 0 620 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem für Tarif B" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit"><rect x="0" y="0" width="620" height="310" rx="12" fill="#f6f9fc"/><line x1="74.0" y1="264.0" x2="74.0" y2="38.0" stroke="#d5dde6"/><line x1="136.5" y1="264.0" x2="136.5" y2="38.0" stroke="#d5dde6"/><line x1="199.0" y1="264.0" x2="199.0" y2="38.0" stroke="#d5dde6"/><line x1="261.5" y1="264.0" x2="261.5" y2="38.0" stroke="#d5dde6"/><line x1="324.0" y1="264.0" x2="324.0" y2="38.0" stroke="#d5dde6"/><line x1="386.5" y1="264.0" x2="386.5" y2="38.0" stroke="#d5dde6"/><line x1="449.0" y1="264.0" x2="449.0" y2="38.0" stroke="#d5dde6"/><line x1="511.5" y1="264.0" x2="511.5" y2="38.0" stroke="#d5dde6"/><line x1="574.0" y1="264.0" x2="574.0" y2="38.0" stroke="#d5dde6"/><line x1="74.0" y1="264.0" x2="574.0" y2="264.0" stroke="#d5dde6"/><line x1="74.0" y1="249.9" x2="574.0" y2="249.9" stroke="#d5dde6"/><line x1="74.0" y1="235.8" x2="574.0" y2="235.8" stroke="#d5dde6"/><line x1="74.0" y1="221.6" x2="574.0" y2="221.6" stroke="#d5dde6"/><line x1="74.0" y1="207.5" x2="574.0" y2="207.5" stroke="#d5dde6"/><line x1="74.0" y1="193.4" x2="574.0" y2="193.4" stroke="#d5dde6"/><line x1="74.0" y1="179.2" x2="574.0" y2="179.2" stroke="#d5dde6"/><line x1="74.0" y1="165.1" x2="574.0" y2="165.1" stroke="#d5dde6"/><line x1="74.0" y1="151.0" x2="574.0" y2="151.0" stroke="#d5dde6"/><line x1="74.0" y1="136.9" x2="574.0" y2="136.9" stroke="#d5dde6"/><line x1="74.0" y1="122.8" x2="574.0" y2="122.8" stroke="#d5dde6"/><line x1="74.0" y1="108.6" x2="574.0" y2="108.6" stroke="#d5dde6"/><line x1="74.0" y1="94.5" x2="574.0" y2="94.5" stroke="#d5dde6"/><line x1="74.0" y1="80.4" x2="574.0" y2="80.4" stroke="#d5dde6"/><line x1="74.0" y1="66.2" x2="574.0" y2="66.2" stroke="#d5dde6"/><line x1="74.0" y1="52.1" x2="574.0" y2="52.1" stroke="#d5dde6"/><line x1="74.0" y1="38.0" x2="574.0" y2="38.0" stroke="#d5dde6"/><path d="M74 264 H590 M74 264 V24" stroke="#111" stroke-width="2.5" fill="none"/><path d="M598 264 l-10 -5 v10 z M74 16 l-5 10 h10 z" fill="#111"/><text x="74.0" y="284.0" text-anchor="middle" font-size="16" fill="#111">0</text><text x="199.0" y="284.0" text-anchor="middle" font-size="16" fill="#111">50</text><text x="324.0" y="284.0" text-anchor="middle" font-size="16" fill="#111">100</text><text x="449.0" y="284.0" text-anchor="middle" font-size="16" fill="#111">150</text><text x="574.0" y="284.0" text-anchor="middle" font-size="16" fill="#111">200</text><text x="65" y="269.5" text-anchor="end" font-size="16" fill="#111">0</text><text x="65" y="241.2" text-anchor="end" font-size="16" fill="#111">10</text><text x="65" y="213.0" text-anchor="end" font-size="16" fill="#111">20</text><text x="65" y="184.8" text-anchor="end" font-size="16" fill="#111">30</text><text x="65" y="156.5" text-anchor="end" font-size="16" fill="#111">40</text><text x="65" y="128.2" text-anchor="end" font-size="16" fill="#111">50</text><text x="65" y="100.0" text-anchor="end" font-size="16" fill="#111">60</text><text x="65" y="71.8" text-anchor="end" font-size="16" fill="#111">70</text><text x="65" y="43.5" text-anchor="end" font-size="16" fill="#111">80</text><text x="598" y="304" text-anchor="end" font-size="16" font-style="italic" fill="#111">Verbrauch x in kWh</text><text x="86" y="26" font-size="16" font-style="italic" fill="#111">Kosten g(x) in €</text><line id="ger" x1="74.0" y1="247.1" x2="574.0" y2="60.6" stroke="#2e7d4f" stroke-width="4" opacity="0" stroke-linecap="round"/><circle id="p2" cx="74.0" cy="247.1" r="7" fill="#2e7d4f" stroke="#fff" stroke-width="2" opacity="0"/><circle id="p3" cx="324.0" cy="153.8" r="7" fill="#2e7d4f" stroke="#fff" stroke-width="2" opacity="0"/><circle id="p4" cx="574.0" cy="60.6" r="7" fill="#2e7d4f" stroke="#fff" stroke-width="2" opacity="0"/><line id="hx" x1="324.0" y1="264.0" x2="324.0" y2="153.8" stroke="#e08a00" stroke-width="2.5" opacity="0" stroke-linecap="round" stroke-dasharray="6 5"/><line id="hy" x1="74.0" y1="153.8" x2="324.0" y2="153.8" stroke="#e08a00" stroke-width="2.5" opacity="0" stroke-linecap="round" stroke-dasharray="6 5"/></svg></div><div class="sdg">🌍 SDG 7: Bezahlbare und saubere Energie</div></div>
+<div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Pro kWh: 0,33 €. Also 0,33 · x.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Dazu kommen immer 6 €.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;g(x)&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;0,33x + 6&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="x ist der Verbrauch in kWh." data-hilfe=""><div class="frage">Welche <b>Rechenvorschrift</b> passt zu Tarif B?</div><div class="wahlen"><button type="button" class="wahl" data-r="0">g(x) = 6x + 0,33</button><button type="button" class="wahl" data-r="1">g(x) = 0,33x + 6</button><button type="button" class="wahl" data-r="0">g(x) = 0,33x − 6</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Setze x = 0 ein.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;g(0)&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;0,33 · 0 + 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="6" data-ok="Auch ohne Strom kostet es 6 €." data-hilfe=""><div class="frage"><strong>Berechne</strong> g(0).</div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="3" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Setze x = 100 ein.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;g(100)&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;0,33 · 100 + 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;33 + 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;39&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="39" data-ok="g(100) = 39" data-hilfe=""><div class="frage"><strong>Berechne</strong> g(100).</div><div class="eingabe"><input id="e3" readonly inputmode="none" data-max="3" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="4" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Setze x = 200 ein.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;g(200)&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;0,33 · 200 + 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;66 + 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;72&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="72" data-ok="g(200) = 72" data-hilfe=""><div class="frage"><strong>Berechne</strong> g(200).</div><div class="eingabe"><input id="e4" readonly inputmode="none" data-max="3" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
+<div class="schritt" data-n="5" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;In der Klammer steht x: die kWh.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Das Ergebnis sind die Kosten in €.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-ok="In der Klammer steht der Verbrauch." data-hilfe=""><div class="frage">Was bedeutet <b>g(100) = 39</b>?</div><div class="wahlen"><button type="button" class="wahl" data-r="0">39 kWh kosten 100 €.</button><button type="button" class="wahl" data-r="1">100 kWh kosten 39 €.</button></div><div class="fb" aria-live="polite"></div></div></div><div class="leiste knoepfe"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button></div><div class="erledigt" id="erledigt"></div></div>
+<div class="seite"><div class="formel" id="fo">g(x) = ?</div><table class="wt"><tr><td>x</td><td>0</td><td>100</td><td>200</td></tr><tr><td>g(x)</td><td id="t2">&nbsp;</td><td id="t3">&nbsp;</td><td id="t4">&nbsp;</td></tr></table><div id="loesbox"></div></div>
+</div>
+<script>
+(function(){
+var LOES='g(x) = 0,33x + 6<br>g(0) = 0,33 · 0 + 6 = 6<br>g(100) = 0,33 · 100 + 6 = 39<br>g(200) = 0,33 · 200 + 6 = 72<br>g(100) = 39 heißt: 100 kWh kosten 39 €.';
+
+var $=function(i){return document.getElementById(i)};
+var STUFE=1,ZIEL=null,SPERRE=0;
+document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
+function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
+  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
+function fb(s,h){s.querySelector('.fb').innerHTML=h}
+function WEG(s){return 'Noch nicht. So '+(s.dataset.fn?'gehst du vor':(s.querySelector('.wahl')?'denkst du':'rechnest du'))+':'+(s.dataset.weg||'')}
+window.WEG=WEG;window.fb=fb;
+function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
+[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
+function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
+document.addEventListener('click',function(e){
+  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
+  var z=e.target.closest('button[data-z]');
+  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
+    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
+  var w=e.target.closest('.wahl');
+  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
+    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
+    else{w.classList.add('falsch');fb(s,WEG(s))}return}
+  var p=e.target.closest('button[data-p]');
+  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
+    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
+    var f=s.querySelector('input'),v=norm(f.value);
+    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
+    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
+    else fb(s,WEG(s));return}
+  if(e.target.closest('#loesung')){$('loesbox').innerHTML='<div class="loes">'+LOES+'</div>';
+    // 20.12.2026 (Lehrkraft 12:25): die Lösung auch IN der Rechnung/im Bild zeigen – alle offenen Schritte füllen, das Neue rot
+    if(window.nachSchritt&&!window.LOES_GEZEIGT){window.LOES_GEZEIGT=1;var alt={},el=[].slice.call(document.querySelectorAll('.oben [id],.seite [id]'));
+      el.forEach(function(x){alt[x.id]=x.textContent});
+      var max=0;[].forEach.call(document.querySelectorAll('.schritt[data-n]'),function(x){max=Math.max(max,+x.dataset.n)});
+      for(var n=STUFE;n<=max;n++){try{nachSchritt(n)}catch(err){}}
+      el.forEach(function(x){if(x.id!=='loesbox'&&x.textContent!==alt[x.id]){if(x.namespaceURI==='http://www.w3.org/2000/svg')x.setAttribute('fill','#c62828');else x.style.color='#c62828'}})}}
+  if(e.target.closest('#vorn')){if(window.NAECHSTE)location.href=window.NAECHSTE;else location.reload()}
+});
+zeige();
+
+fmt=function(n){return String(n)};
+function px(x){return 74+x*2.500000}function py(y){return 264-(y-(0))*2.825000}
+function zeigeP(i){var e=$(i);if(e)e.setAttribute('opacity','1')}
+function lg(i,a,b,c,d){var e=$(i);e.setAttribute('x1',px(a));e.setAttribute('y1',py(b));e.setAttribute('x2',px(c));e.setAttribute('y2',py(d))}
+function pk(i,a,b){var e=$(i);e.setAttribute('cx',px(a));e.setAttribute('cy',py(b))}
+window.nachSchritt=function(n){if(n===1)$('fo').textContent='g(x) = 0,33x + 6';if(n>1&&n<5){zeigeP('p'+n);$('t'+n).textContent=[6,39,72][n-2]}if(n===4)zeigeP('ger');if(n===5){zeigeP('hx');zeigeP('hy')}};
+})();
+</script>
+
+</body>
+</html>
