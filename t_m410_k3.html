@@ -6,384 +6,385 @@
 <meta name="sprechblase" content="Rolle den Mantel ab. Er wird ein einziges Rechteck.">
 <title>Mantel abrollen</title>
 <style>
-html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{padding:6px !important;box-sizing:border-box}
-.mt{--ink:#111;--grau:#6b7280;--linie:#cfd5dc;--hell:#eef3f9;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:600px;width:100%;margin:0;contain:inline-size}   /* 20.12.2026 MT8: iPad rechnete die Seite im Fenster so breit wie der Inhalt (760+12=772 px > Fenster 685 px) – Breite nur noch vom Fenster */
+.mt{--ink:#111;--grau:#5b6470;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;--orange:#e08a00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:720px;width:100%;margin:0;contain:inline-size;line-height:1.45;-webkit-user-select:none;user-select:none}
 .mt *{box-sizing:border-box}
 .mt svg,.mt img{max-width:100%}
-.mt p{margin:0 0 8px;line-height:1.5}
-.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;font-weight:600}
-.mt button:hover{background:#e8eef6}
-.mt button:disabled{opacity:.55;cursor:default}
-.mt .bild{width:100%;height:auto;display:block;margin:0 0 2px}
-.mt .sdg{text-align:left;font-size:.8em;color:#6b7280;margin:0 0 8px}   /* 20.12.2026 (Lehrkraft 12:24): SDG links */
-.mt .schritt{border-left:4px solid #e08a00;padding:4px 0 4px 12px;margin:0 0 12px}
-.mt .schritt.fertig{border-left-color:var(--gruen);padding:2px 0 2px 12px;margin:0 0 6px}
-.mt .schritt.fertig .eingabe,.mt .schritt.fertig .ziffern,.mt .schritt.fertig .wahlen,.mt .schritt.fertig .leiste,.mt .schritt.fertig .term{display:none}
-.mt .schritt.fertig .fb{display:none;margin-top:2px;font-size:.92em}
-.mt .schritt.fertig.letzte .fb{display:block}
-.mt .schritt.fertig .frage{font-weight:400;margin:0}
-.mt .antwort{color:var(--gruen);font-weight:700}
-.mt .stand{font-size:.85em;color:#6b7280;margin:0 0 4px}
-.mt .erledigt{margin:2px 0 8px}
-.mt .knoepfe{margin:0 0 8px;gap:6px}
-.mt .knoepfe button{font-size:.8em;min-height:38px;padding:3px 7px}   /* 20.12.2026 15:04 (Lehrkraft): direkt unter Prüfen, etwas kleiner */
-.mt .zeile{font-size:.92em;color:#374151;padding:2px 0 2px 12px;border-left:4px solid var(--gruen);margin:0 0 4px}
-.mt .zeile .tipp2{color:#2e7d4f;font-size:.95em}
-.mt .schritt .frage{font-weight:600;margin-bottom:6px}
-.mt .wahlen{display:flex;flex-wrap:wrap;gap:8px}
-.mt .wahl{min-width:52px}
-.mt .wahl.richtig{border-color:var(--gruen);background:#e8f5ec;color:#1f5c38}
-.mt .wahl.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
-.mt .eingabe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.mt .eingabe input{font:inherit;font-size:1.15em;width:120px;min-height:44px;text-align:center;border:1px solid #6b7280;border-radius:8px;color:#24476b;font-weight:700;caret-color:transparent;background:#fff}
-.mt input.aktiv{outline:3px solid #e08a00;outline-offset:1px}
-.mt .ziffern{display:grid;grid-template-columns:repeat(4,minmax(0,60px));gap:6px;margin:8px 0 2px}   /* 20.12.2026 (iPad-Foto 10:56): Tasten dürfen schmaler werden, nie über den Rand */
-.mt .ziffern button{padding:4px 0;font-size:1.1em;min-height:44px;min-width:0}
-.mt .fb{min-height:1.4em;margin-top:6px;line-height:1.5}
-.mt .fb:empty{min-height:0;margin:0}
-.mt .schritte .schritt{margin-bottom:6px}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:var(--blau);font-weight:600;touch-action:manipulation}
+.mt button:disabled{opacity:.5;cursor:default}
+.mt .stand{font-size:.85em;color:var(--grau);margin:0 0 4px}
+.mt .frage{border:2px solid var(--orange);border-left-width:8px;border-radius:10px;background:#fff3dc;padding:6px 12px;font-size:1.12em;line-height:1.35;font-weight:700;margin:0 0 8px}
+.mt .kopf{display:flex;gap:14px;align-items:center;margin:0 0 4px}.mt .kopf .stand{margin:0;white-space:nowrap}
+.mt .alt{font-size:.85em;min-width:0;color:var(--grau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt .alt:empty{display:none}
+@keyframes frisch{0%{background:#ffb93d;transform:translateY(14px);opacity:.2}35%{background:#ffb93d;transform:none;opacity:1}100%{background:#fff3dc}}
+.mt .frage.frisch{animation:frisch 1.4s ease-out}
+.mt .frage .kl{font-weight:500;font-size:.92em}
+.mt.fertig .frage{border-color:var(--gruen);background:#eaf6ee}
+.mt .werk svg{display:block;width:100%;height:auto;font-family:inherit}
+.mt svg.zieh{touch-action:none;cursor:grab}
+.mt svg.tippen{cursor:pointer;touch-action:manipulation}
+.mt .ge{background:#eef3f9;border-radius:10px;padding:6px 12px;margin-bottom:6px}
+.mt .werk{margin:0 0 6px}
+.mt .lin{font-size:1.2em;font-weight:700;line-height:1.3;margin:4px 0 0;padding:0}
+.mt .lin>div{white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:.28em}
+.mt .lin>div.zu{display:none}
+.mt .lin .was{font-size:.75em;font-weight:400;color:var(--grau);min-width:6.2em}
+.mt .k{display:inline-flex;align-items:center;justify-content:center;min-width:2.9em;height:1.8em;padding:0 .3em;border:2px dashed #9aa3ad;border-radius:8px;color:var(--blau);background:#fff}
+.mt .k.kurz{min-width:1.9em}
+.mt .k.an{border-color:var(--orange);background:#fff8ec}
+.mt .k.falsch{border-color:var(--rot);color:var(--rot);background:#fdecea}
+.mt .erg{color:var(--blau)}
+.mt .erg.neu,.mt .loes{color:var(--rot)}
+.mt .ant{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.mt .ant:empty{margin:0}
+.mt .ant button{min-width:64px;white-space:nowrap}
+.mt .ant button.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
 .mt .ok{color:var(--gruen);font-weight:700}
-.mt .regel{background:#eef3f9;border-left:4px solid #24476b;border-radius:4px;padding:6px 10px;margin:0 0 8px;font-weight:400;font-size:.92em;line-height:1.5}
-.mt .rw{color:var(--rot);font-weight:700;margin-top:4px;overflow-x:auto;max-width:100%}
-.mt .rw table{border-collapse:collapse}
-.mt .rw td{padding:1px 4px;white-space:nowrap}
-.mt .rw td.l{text-align:right}
-.mt .rw td.t{text-align:left;white-space:normal;padding-left:0}
-.mt .loes{color:var(--rot);font-weight:700;line-height:1.6;margin-top:6px}
-.mt .leiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.mt .term{display:inline-flex;gap:6px;min-height:48px;min-width:160px;align-items:center;padding:4px 10px;border:1px dashed #6b7280;border-radius:8px;font-size:1.3em;font-weight:700;color:#24476b}
-/* Lehrkraft 20.12.2026, 09:50/11:36: am iPad (breit) oben das Bild über die ganze Breite, darunter
-   LINKS die Schritte mit Ziffernblock (4 Tasten pro Reihe), RECHTS die Rechnung und darunter die Lösung – alles auf einen Blick, nichts zum Wischen.
-   Schmal (Handy): untereinander. Bild nie breiter als der Rahmen (max-width; Safari rechnete mit max-height sonst zu breit). */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.mt svg.bild{max-width:100%}   /* 20.12.2026 MT9: kein max-height – iPad skalierte sonst nach der Höhe und schnitt rechts ab; Seitenverhältnis fest (aspect-ratio) */
+.mt .fb .no{color:var(--rot);font-weight:700}
+.mt .n{white-space:nowrap}
+.mt .knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
+.mt .knoepfe button{font-size:.88em}
+.mt .loesbox{font-weight:700;margin:0 0 6px}.mt .loesbox:empty{margin:0}
+.mt.fertig .links{display:flex;flex-direction:column}.mt.fertig .links>*{order:1}.mt.fertig .links>.ant{order:2;margin:4px 0 6px}.mt.fertig .links>.ant:empty{display:none}.mt.fertig .links>.knoepfe,.mt.fertig .links>.sdg{order:3}
+.mt .loesbox .gut{color:var(--gruen)}
+.mt .loesbox .n{display:block}
+.mt .sdg{font-size:.75em;color:var(--grau);margin-top:2px}
+.mt .ta{display:grid;grid-template-columns:repeat(3,58px);gap:7px;align-content:start}
+.mt .ta button{font-size:1.15em;padding:0;min-height:48px}
+.mt .ta .pr{grid-column:1/-1;font-size:1em;background:var(--blau);color:#fff;border-color:#16304b}
+.mt .ta.nurpr button:not(.pr){opacity:.35;pointer-events:none}
+.mt .ta.aus{opacity:.35;pointer-events:none}
+.mt .br{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px}
+.mt .br>span:last-child{border-top:2px solid currentColor;padding:2px 3px 0}
+.mt .br>span:first-child{padding:0 3px 2px}
+.mt .heft{font-size:1.35em;font-weight:700;margin:10px 0;display:flex;align-items:center;gap:.28em;white-space:nowrap}
+.mt .gi{display:grid;font-size:1.65em;font-weight:700;text-align:center;justify-content:start;margin:2px 0 8px}
+.mt .gi>div{height:42px;display:flex;align-items:center;justify-content:center}
+.mt .gi>div.h{font-size:.5em;height:22px;color:var(--grau)}
+.mt .gi>div.u{font-size:.6em;height:32px;color:#8a5a00}
+.mt .gi>div.on{background:#eaf1f9}
+.mt .gi>div.st{border-top:3px solid #111;height:46px}
+.mt .gi>div.li{border-bottom:2px solid #111}
+.mt .gi i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:34px;height:36px;border:2px dashed transparent;border-radius:7px}
+.mt .gi .u i{width:26px;height:27px}
+.mt .gi i.d{border-color:var(--orange);background:#fff8ec}
+.mt .gi i.dn{border-color:#c9ced6}
+.mt .gi i.r{color:var(--blau)}
+.mt .gi .u i.r{color:#8a5a00}
+.mt .gi i.neu,.mt .gi .u i.neu{color:var(--rot)}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(224,138,0,.0)}50%{box-shadow:0 0 0 6px rgba(224,138,0,.45)}}
+.mt .puls{border-color:var(--orange)!important;animation:puls 1.8s ease-in-out infinite}
+@keyframes pulsf{0%,100%{opacity:.35}50%{opacity:1}}
+.mt svg .puls{animation:pulsf 1.8s ease-in-out infinite}
+@media (min-width:560px){.mt.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.mt.mit>*{min-width:0}.mt.mit>.ta{padding-top:24px}}
+@media (max-width:559px){.mt .ta{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.mt .ta .leer{display:none}.mt .lin{font-size:1.08em}.mt .lin .was{min-width:5em}}
+@media (max-width:360px){.mt .k{min-width:2.4em}.mt .lin .was{min-width:4.4em}.mt .lin{font-size:.86em}.mt .gi{font-size:1.4em}}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}.mt .puls{outline:3px solid var(--orange)}}
+
+@media (min-width:560px){.mt .lin>div{min-height:38px}}
+.mt .auf{border:2px solid var(--orange);border-left-width:8px;border-radius:10px;background:#fff3dc;padding:6px 12px;font-size:1.12em;line-height:1.35;font-weight:700;margin:0 0 8px}.mt .auf:empty{display:none}
+.mt.mitauf:not(.fertig) .frage{border-color:var(--blau);background:#e9f0f9;font-size:1.04em}
+@keyframes frischb{0%{background:#9cc0ea;transform:translateY(14px);opacity:.2}35%{background:#9cc0ea;transform:none;opacity:1}100%{background:#e9f0f9}}
+.mt.mitauf .frage.frisch{animation-name:frischb}
+.mt .links.sprech{display:flex;flex-direction:column}.mt .sprech>*{order:5}.mt .sprech>.kopf{order:0}.mt .sprech>.auf{order:1}.mt .sprech>.werk{order:2;margin-bottom:0}.mt .sprech>.frage{order:3;position:relative;margin:10px 0 6px;border-width:2px}.mt .sprech>.werk .gi{margin-bottom:4px}
+.mt .sprech>.frage:before,.mt .sprech>.frage:after{content:"";position:absolute;left:calc(var(--sx,40px) - 12px);top:-15px;border:11px solid transparent;border-top:0;border-bottom:15px solid var(--blau)}
+.mt .sprech>.frage:after{top:-11px;border-bottom-color:#e9f0f9}
+
+.mt .kopf{min-height:34px}
+.mt .lob{display:inline-block;background:var(--gruen);color:#fff;font-weight:700;font-size:1.2em;border-radius:17px;padding:2px 14px;margin-right:10px}
+.mt .lob.neu{animation:lob 1.3s ease-out}
+@keyframes lob{0%{transform:scale(.4);opacity:0;box-shadow:0 0 0 0 rgba(46,125,79,.8)}25%{transform:scale(1.18);opacity:1}45%{transform:scale(1);box-shadow:0 0 0 12px rgba(46,125,79,.35)}100%{box-shadow:0 0 0 22px rgba(46,125,79,0)}}
+.mt .alt{overflow:visible;display:flex;align-items:center;flex:1}.mt .alt .war{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mt .fb{position:relative;font-size:16px;line-height:1.35;border-radius:12px;padding:8px 11px;margin:0;border:2px solid var(--blau);background:#eef3f9;font-weight:600;align-self:start}
+.mt .fb:empty{display:none}
+.mt .fb.tip{border-color:#c97a00;background:#ffd48a}.mt .fb.rot{border-color:var(--rot);background:#fdecea}.mt .fb.gut{border-color:var(--gruen);background:#e3f4e8}
+.mt .fb:before{content:"";position:absolute;width:14px;height:14px;background:inherit;border:inherit;border-width:0 0 2px 2px;transform:rotate(45deg);left:-9px;top:14px}
+.mt .fb.da{animation:blase .35s ease-out}
+@keyframes blase{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:none}}
 @media (min-width:560px){
-.mt.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
-.mt.zwei>*{min-width:0}
-.mt.zwei>.oben{grid-column:1/-1}
-.mt.zwei>.arbeit{grid-column:1;grid-row:2}
-.mt.zwei>.seite{grid-column:2;grid-row:2}
+.mt.mit{grid-template-columns:minmax(0,1fr) 198px;column-gap:18px}.mt .rechts{padding-top:38px;min-width:0}
 }
-@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
-.mt .regler{width:100%;height:44px;margin:4px 0 6px;accent-color:#24476b}
-.mt .wt{border-collapse:collapse;margin:0 0 8px}
-.mt .wt td{border:1.5px solid #24476b;padding:5px 9px;text-align:center;min-width:44px}
-.mt .wt td:first-child{background:#eef3f9;font-weight:700}
-.mt .formel{font-size:1.15em;font-weight:700;color:#24476b;margin:0 0 8px}
-.mt .rwert{font-weight:700;color:#24476b}
+@media (min-width:720px){.mt.mit{grid-template-columns:minmax(0,1fr) 226px}.mt .ta{grid-template-columns:repeat(3,68px)}}
+@media (max-width:559px){.mt.mit{display:flex;flex-direction:column}.mt .rechts{display:contents}.mt .rechts .ta{order:2}}
+.mt .fb.tip.da{animation:hops 1.1s ease-out}
+@keyframes hops{0%{transform:scale(.5);opacity:0}18%{transform:scale(1.06) translateY(-16px);opacity:1}36%{transform:translateY(0)}52%{transform:translateY(-9px)}68%{transform:translateY(0)}82%{transform:translateY(-4px)}100%{transform:none}}
+/* Antworten: groß und blau. Hilfe-Knöpfe: klein, grau, unter einer Linie */
+.mt .ant button{background:#dbe8f8;border-color:#24476b;border-width:2px 2px 4px;color:#16304b;font-weight:700;font-size:1.05em;min-height:48px;padding:6px 18px}
+.mt .ant button.falsch{background:#fdecea}
+.mt .knoepfe{border-top:2px solid #d3d9e0;padding-top:8px;margin-top:10px;gap:8px}
+.mt .knoepfe button{font-size:.8em;min-height:44px;border:1px solid transparent;border-radius:22px;background:#eceff3;color:#46505c;padding:4px 13px;display:inline-flex;align-items:center;gap:6px}
+.mt .knoepfe button[hidden]{display:none}
+.mt .knoepfe #tipp{background:#ffe3b3;color:#7a4200}
+.mt .knoepfe svg{width:18px;height:18px;flex:none}
+.mt.fertig .knoepfe{border-top:0;padding-top:0;margin-top:4px}
+.mt.fertig .knoepfe #neu{background:#dbe8f8;border:2px solid #24476b;border-bottom-width:4px;border-radius:8px;color:#16304b;font-size:1em}
+@media (max-width:559px){.mt .knoepfe svg{display:none}.mt .knoepfe{gap:6px}.mt .knoepfe button{padding:4px 11px}}
+
+.mt .fb{width:fit-content;max-width:100%;margin:12px 0 8px;font-size:17px;padding:9px 14px;transform-origin:36px 0}
+.mt .fb:before{transform:rotate(135deg);left:28px;top:-9px}
+.mt.fertig .links>.fb{order:3}
+
+/* Ruhig (30.12., 23:08): wenige Rahmen. Nur die Aufgabe hat eine Fläche, der Schritt ist blauer Text, Tasten nur wenn nötig */
+.mt .auf,.mt .frage{border:0;border-radius:10px;padding:8px 14px}
+.mt.mitauf:not(.fertig) .links:not(.sprech)>.frage{background:none;padding:2px 14px;color:#1d4f91}
+@keyframes ruhig{0%{background:#bcd5f3;transform:translateY(12px);opacity:.2}35%{background:#bcd5f3;transform:none;opacity:1}100%{background:rgba(188,213,243,0)}}
+.mt.mitauf .links:not(.sprech)>.frage.frisch{animation-name:ruhig}
+.mt .links.sprech>.frage{border:2px solid var(--blau)}
+.mt.fertig .frage{background:#eaf6ee}
+.mt .ta.aus{visibility:hidden}
+.mt .ta button:not(.pr){border:0;background:#eef1f5;border-radius:10px}
+.mt .ta .pr{border:0;border-radius:10px}
+.mt .ant button,.mt.fertig .knoepfe #neu{border:0;border-radius:10px;background:#cfe1f7;box-shadow:0 3px 0 #9dbce0}
+.mt .ant button.falsch{background:#fbd5d1;box-shadow:0 3px 0 #e2a49d}
+.mt .knoepfe{border-top:0;padding-top:0;margin-top:14px}
+.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{background:#eceff3;padding:4px 9px}@media (min-width:560px){.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{padding:4px 13px}}
+.mt .alt .war{display:none}
+.mt .fbz{display:flex;align-items:flex-end;gap:4px;margin:8px 0 6px}.mt .fbz:has(.fb:empty){display:none}
+.mt .fbz .fb{margin:0;border:0;min-width:0}
+.mt .fbz .fb:before{display:none}
+.mt .fbz .fb.gut,.mt .fbz .fb.neutral{background:none;padding:2px 14px;color:#25613d}.mt .fbz .fb.neutral{color:#33475c}
+.mt .fbz{margin-top:2px}.mt .fbz.mitf{margin-top:11px}
+.mt .fbz.mitf .fb{background:#ffe3b3;transform-origin:34px 0}
+.mt .fbz.mitf .fb:before{display:block;border:10px solid transparent;border-bottom:12px solid #ffe3b3;border-top:0;background:none;width:0;height:0;transform:none;left:24px;top:-11px}
+.mt.fertig .links>.fbz{order:3}
+.mt:has(.fb.rot) .lob{visibility:hidden}
+.mt .ta.nurpr button:not(.pr){opacity:0}
+@media (max-width:559px){.mt .ta.aus{display:none}}
+
+/* Lösung am Ende: Karte, breit rechts an der Stelle der Tasten */
+.mt .loesbox>div{background:#e9f5ec;border-radius:12px;padding:10px 14px;font-size:1.15em;line-height:1.35}.mt .loesbox>.loes{background:#fdeeee}
+.mt .loesbox .n+.n{margin-top:8px}
+@media (min-width:560px){.mt.mit{position:relative}.mt.mit.fertig .loesbox{position:absolute;right:0;top:34px;width:198px;margin:0}}
+@media (min-width:720px){.mt.mit.fertig .loesbox{width:226px}}
+
+/* Szene über der Aufgabe: flach, damit am iPad quer alles sichtbar bleibt */
+.mt .szene{margin:0 0 6px}.mt .szene:empty{display:none}.mt .szene svg{display:block;width:100%;height:auto;font-family:inherit}
+.mt .links.sprech>.szene{order:1}.mt.fertig .links>.szene{order:0}.mt.fertig .links>.kopf{order:0}
+/* Enter steht dort, wo gearbeitet wird */
+.mt #ant button[data-t=pr]{text-align:center;justify-content:center;background:#24476b;color:#fff;box-shadow:0 3px 0 #16304b;min-width:120px}
+
+/* Kopf (31.12., 0:23): Aufgabe fett, Frage direkt darunter, links ein oranger Strich über beide. Dann Szene, dann Arbeit */
+.mt .links{display:flex;flex-direction:column}
+.mt .links>*{order:5}.mt .links>.kopf{order:0}.mt .links>.auf,.mt.fertig .links>.auf{order:1}.mt .links>.frage,.mt.fertig .links>.frage{order:2}.mt .links>.szene,.mt.fertig .links>.szene,.mt .links.sprech>.szene{order:3}
+.mt .links.sprech>.auf{order:1}.mt .links.sprech>.werk{order:4}.mt .links.sprech>.frage{order:5}
+.mt.fertig .links>.ant{order:6}.mt.fertig .links>.knoepfe,.mt.fertig .links>.sdg,.mt.fertig .links>.fbz{order:7}
+.mt .auf,.mt:not(.fertig) .links:not(.sprech)>.frage{background:none;border:0;border-left:5px solid var(--orange);border-radius:0;padding:2px 0 2px 12px}
+.mt .auf{margin:0 0 8px}.mt.mitauf:not(.fertig) .links:not(.sprech)>.auf{margin:0;padding-bottom:3px}
+.mt.mitauf:not(.fertig) .links:not(.sprech)>.frage{padding:1px 0 3px 12px}
+.mt .szene{margin:2px 0 8px}
+@keyframes ruhig{0%{background:#bcd5f3;opacity:.2}35%{background:#bcd5f3;opacity:1}100%{background:rgba(188,213,243,0)}}
+.mt:not(.mitauf):not(.fertig) .links:not(.sprech)>.frage.frisch{animation-name:ruhig}
+.mt.fertig .links>.werk{order:4}.mt.fertig .links>.loesbox{order:5}.mt .auf b{font-weight:inherit}
+
+/* Haken direkt hinter der eingegebenen Lösung (31.12., 0:27) */
+.mt{position:relative}
+.mt .hk{color:var(--gruen);font-weight:700;font-size:1.05em;line-height:1;display:inline-block}
+.mt .gi i{position:relative}.mt .gi i .hk.ecke{position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;background:var(--gruen);color:#fff;font-size:12px;line-height:17px;text-align:center;font-style:normal}
+.mt .hk.neu{animation:hk .5s ease-out}@keyframes hk{0%{transform:scale(0)}60%{transform:scale(1.5)}100%{transform:none}}
+.mt .ant button.ja{position:relative;background:#d9f0df;color:#1f5c36;box-shadow:0 0 0 2px var(--gruen)}
+.mt .ant button.ja:after{content:"✓";position:absolute;right:-6px;top:-10px;width:25px;height:25px;border-radius:50%;background:var(--gruen);color:#fff;font-size:15px;line-height:25px;text-align:center}
+
+/* Schriftliche Rechnung: Auch am Ende bleibt die Rechnung an ihrem Platz, der Satz steht darunter */
+.mt.fertig .links.gitter>.frage{order:5}.mt.fertig .links.gitter>.loesbox{order:6}
+/* Der Satz am Ende sieht aus wie die Frage vorher, mit grünem Strich. So springt nichts */
+.mt.fertig .links>.auf{margin:0;padding-bottom:3px}.mt.fertig.mitauf .links.gitter>.auf{margin:0 0 8px;padding-bottom:2px}
+.mt.fertig .links>.frage{background:none;border:0;border-left:5px solid var(--gruen);border-radius:0;padding:1px 0 3px 12px;font-size:1.04em}
+.mt.fertig .links:not(.gitter)>.frage{margin-bottom:8px}.mt.fertig .links.gitter>.frage{margin:8px 0}
+.mt.fertig .frage.frisch{animation-name:ruhig}
+
+/* Szene und Bild darunter sind eine Karte, nicht zwei Bilder */
+.mt .links.eins>.szene{margin-bottom:0}.mt .links.eins>.szene svg{border-radius:10px 10px 0 0}.mt .links.eins>.werk>svg:first-child{background:#f1f7fc;border-radius:0 0 10px 10px;max-width:none!important}
+
+/* Satz zur richtigen Antwort: oben neben „Richtig!“ */
+.mt .alt{display:flex;align-items:center;min-width:0;flex:1}.mt .alt .lob{flex:none}
+.mt .alt:has(.satz){background:#dcf1e3;border-radius:17px;padding-right:12px;flex:0 1 auto}.mt .kopf:has(.satz){gap:8px}.mt .alt:has(.satz) .lob{margin-right:8px;font-size:1.12em;padding:3px 11px}
+.mt .satz{color:#1d5a35;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap;min-width:0;overflow:hidden}
+.mt .satz.zwei{font-size:15px;line-height:1.13;white-space:normal;overflow:visible}
+.mt:has(.fb.rot) .alt:has(.satz){visibility:hidden}
+@media(max-width:559px){.mt .kopf:has(.satz) .stand{display:none}.mt .alt .lob{font-size:1.1em;padding:2px 10px;margin-right:8px}}
+.mt .kopf{min-height:36px}
 </style>
 </head>
 <body>
-<div class="mt zwei">
-<div class="oben"><div class="bildhuelle" style="position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden"><svg class="bild" viewBox="0 0 620 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mantel vom Dreiecksprisma, der sich abrollen lässt" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit"><rect x="0" y="0" width="620" height="300" rx="12" fill="#f6f9fc"/><g id="koerper"></g></svg></div><div class="sdg">🌍 SDG 12: Nachhaltiger Konsum</div></div>
-<div class="arbeit"><div class="stand" id="stand"></div><div class="schritte"><div class="schritt" data-n="1" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-fn="pruefR1"><div class="frage"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class="leiste"><button type="button" data-p="1">Fertig</button></div><div class="fb" aria-live="polite"></div></div>
-<div class="schritt" data-n="2" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;4 + 2,5 + 2,5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="9" data-ok="u = 9 m" data-hilfe=""><div class="frage">Wie breit ist das Rechteck in m? Das ist der <b>Umfang u</b>.</div><div class="eingabe"><input id="e2" readonly inputmode="none" data-max="3" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
-<div class="schritt" data-n="3" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;9 · 5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="45" data-ok="M = u · hₖ = 45 m²" data-hilfe=""><div class="frage"><strong>Berechne</strong> den <b>Mantel M</b> in m².</div><div class="eingabe"><input id="e3" readonly inputmode="none" data-max="4" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div>
-<div class="schritt" data-n="4" data-weg="&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 3 + 45&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;51&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;" data-soll="51" data-ok="O = 2 · G + M = 51 m²" data-hilfe=""><div class="frage">Dazu kommen zwei Dreiecke mit je 3 m². <strong>Berechne</strong> die <b>Oberfläche O</b> in m².</div><div class="eingabe"><input id="e4" readonly inputmode="none" data-max="4" aria-label="Antwort"><button type="button" data-p="1">Prüfen</button></div><div class="ziffern"></div><div class="fb" aria-live="polite"></div></div></div><div class="leiste knoepfe"><button type="button" id="loesung">Lösung zeigen</button><button type="button" id="vorn">Von vorn</button><button type="button" id="neu">Neue Zahlen</button></div></div>
-<div class="seite"><div class="zeit"><b>Rolle ab:</b><input type="range" class="regler" id="klapp" min="0" max="100" step="1" value="0" aria-label="Rolle ab:"></div><div class="formel">Dreieck: 4 m, 2,5 m, 2,5 m<br>G = 3 m², hₖ = 5 m</div><div id="loesbox"></div><div class="erledigt" id="erledigt"></div></div>
+<div class="mt mit">
+<div class="links"><div class="kopf"><div class="stand" id="stand"></div><div class="alt" id="alt"></div></div><div class="szene" id="szene"></div><div class="auf" id="auf"></div><div class="frage" id="frage" aria-live="polite"></div><div class="werk" id="werk"></div><div class="ant" id="ant"></div><div class="loesbox" id="loesbox"></div><div class="knoepfe"><button type="button" id="tipp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.6 1 .6 1.7h6c0-.7 0-1.2.6-1.7A6 6 0 0 0 12 3z"/></svg>Tipp</button><button type="button" id="loesung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Lösung zeigen</button><button type="button" id="neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.8 4.5M20 4v7h-7"/></svg>Neue Zahlen</button></div><div class="fbz" id="fbz"><div class="fb" id="fb" aria-live="polite"></div></div><div class="sdg">🌍 SDG 12: Nachhaltiger Konsum</div></div>
+<div class="rechts"><div class="ta" id="ta"><button type="button" data-z="1">1</button><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" data-z="5">5</button><button type="button" data-z="6">6</button><button type="button" data-z="7">7</button><button type="button" data-z="8">8</button><button type="button" data-z="9">9</button><span class="leer"></span><button type="button" data-z="0">0</button><button type="button" data-z="weg" aria-label="löschen">⌫</button><button type="button" class="pr" data-z="pr">Enter</button></div></div>
 </div>
 <script>
 (function(){
-var LOES='u = 4 + 2,5 + 2,5 = 9<br>M = 9 · 5 = 45<br>O = 2 · 3 + 45 = 51<br>Oberfläche: 51 m²';
-var BILDER=[],SAETZE=[
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;6 + 5 + 5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"16\" data-ok=\"u = 16 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;16 · 7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;112&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"112\" data-ok=\"M = u · hₖ = 112 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 12 + 112&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;136&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"136\" data-ok=\"O = 2 · G + M = 136 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 12 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 6 cm, 5 cm, 5 cm<br>G = 12 cm², hₖ = 7 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 6 + 5 + 5 = 16<br>M = 16 · 7 = 112<br>O = 2 · 12 + 112 = 136<br>Oberfläche: 136 cm²"],
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;16 + 10 + 10&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;36&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"36\" data-ok=\"u = 36 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;36 · 5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"180\" data-ok=\"M = u · hₖ = 180 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 48 + 180&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;276&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"276\" data-ok=\"O = 2 · G + M = 276 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 48 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 16 cm, 10 cm, 10 cm<br>G = 48 cm², hₖ = 5 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 16 + 10 + 10 = 36<br>M = 36 · 5 = 180<br>O = 2 · 48 + 180 = 276<br>Oberfläche: 276 cm²"],
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;10 + 13 + 13&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;36&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"36\" data-ok=\"u = 36 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;36 · 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;108&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"108\" data-ok=\"M = u · hₖ = 108 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 60 + 108&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;228&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"228\" data-ok=\"O = 2 · G + M = 228 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 60 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 10 cm, 13 cm, 13 cm<br>G = 60 cm², hₖ = 3 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 10 + 13 + 13 = 36<br>M = 36 · 3 = 108<br>O = 2 · 60 + 108 = 228<br>Oberfläche: 228 cm²"],
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;4 + 5 + 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"12\" data-ok=\"u = 12 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;12 · 8&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;96&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"96\" data-ok=\"M = u · hₖ = 96 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 6 + 96&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;108&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"108\" data-ok=\"O = 2 · G + M = 108 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 6 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 4 cm, 5 cm, 3 cm<br>G = 6 cm², hₖ = 8 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 4 + 5 + 3 = 12<br>M = 12 · 8 = 96<br>O = 2 · 6 + 96 = 108<br>Oberfläche: 108 cm²"],
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;12 + 13 + 5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"30\" data-ok=\"u = 30 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;30 · 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"120\" data-ok=\"M = u · hₖ = 120 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 30 + 120&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"180\" data-ok=\"O = 2 · G + M = 180 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 30 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 12 cm, 13 cm, 5 cm<br>G = 30 cm², hₖ = 4 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 12 + 13 + 5 = 30<br>M = 30 · 4 = 120<br>O = 2 · 30 + 120 = 180<br>Oberfläche: 180 cm²"],
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;12 + 10 + 10&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;32&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"32\" data-ok=\"u = 32 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;32 · 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;128&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"128\" data-ok=\"M = u · hₖ = 128 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 48 + 128&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;224&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"224\" data-ok=\"O = 2 · G + M = 224 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 48 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 12 cm, 10 cm, 10 cm<br>G = 48 cm², hₖ = 4 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 12 + 10 + 10 = 32<br>M = 32 · 4 = 128<br>O = 2 · 48 + 128 = 224<br>Oberfläche: 224 cm²"],
-["<div class=\"oben\"><div class=\"bildhuelle\" style=\"position:relative;width:100%;height:0;padding-bottom:48.387%;margin:0 0 2px;overflow:hidden\"><svg class=\"bild\" viewBox=\"0 0 620 300\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"Mantel vom Dreiecksprisma, der sich abrollen lässt\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;margin:0;font-family:inherit\"><rect x=\"0\" y=\"0\" width=\"620\" height=\"300\" rx=\"12\" fill=\"#f6f9fc\"/><g id=\"koerper\"></g></svg></div><div class=\"sdg\">🌍 SDG 12: Nachhaltiger Konsum</div></div>\n<div class=\"arbeit\"><div class=\"stand\" id=\"stand\"></div><div class=\"schritte\"><div class=\"schritt\" data-n=\"1\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Schiebe den Regler ganz nach rechts.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-fn=\"pruefR1\"><div class=\"frage\"><strong>Rolle</strong> den Mantel ganz <strong>ab</strong>.</div><div class=\"leiste\"><button type=\"button\" data-p=\"1\">Fertig</button></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"2\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;t&quot; colspan=&quot;3&quot;&gt;Addiere alle Seiten der Grundfläche:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;u&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;8 + 5 + 5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"18\" data-ok=\"u = 18 cm\" data-hilfe=\"\"><div class=\"frage\">Wie breit ist das Rechteck in cm? Das ist der <b>Umfang u</b>.</div><div class=\"eingabe\"><input id=\"e2\" readonly inputmode=\"none\" data-max=\"3\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"3\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;M&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;u · hₖ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;18 · 9&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;162&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"162\" data-ok=\"M = u · hₖ = 162 cm²\" data-hilfe=\"\"><div class=\"frage\"><strong>Berechne</strong> den <b>Mantel M</b> in cm².</div><div class=\"eingabe\"><input id=\"e3\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div>\n<div class=\"schritt\" data-n=\"4\" data-weg=\"&lt;div class=&quot;rw&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;O&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · G + M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;2 · 12 + 162&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;l&quot;&gt;&lt;/td&gt;&lt;td&gt;=&lt;/td&gt;&lt;td&gt;186&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\" data-soll=\"186\" data-ok=\"O = 2 · G + M = 186 cm²\" data-hilfe=\"\"><div class=\"frage\">Dazu kommen zwei Dreiecke mit je 12 cm². <strong>Berechne</strong> die <b>Oberfläche O</b> in cm².</div><div class=\"eingabe\"><input id=\"e4\" readonly inputmode=\"none\" data-max=\"4\" aria-label=\"Antwort\"><button type=\"button\" data-p=\"1\">Prüfen</button></div><div class=\"ziffern\"></div><div class=\"fb\" aria-live=\"polite\"></div></div></div><div class=\"leiste knoepfe\"><button type=\"button\" id=\"loesung\">Lösung zeigen</button><button type=\"button\" id=\"vorn\">Von vorn</button><button type=\"button\" id=\"neu\">Neue Zahlen</button></div></div>\n<div class=\"seite\"><div class=\"zeit\"><b>Rolle ab:</b><input type=\"range\" class=\"regler\" id=\"klapp\" min=\"0\" max=\"100\" step=\"1\" value=\"0\" aria-label=\"Rolle ab:\"></div><div class=\"formel\">Dreieck: 8 cm, 5 cm, 5 cm<br>G = 12 cm², hₖ = 9 cm</div><div id=\"loesbox\"></div><div class=\"erledigt\" id=\"erledigt\"></div></div>","u = 8 + 5 + 5 = 18<br>M = 18 · 9 = 162<br>O = 2 · 12 + 162 = 186<br>Oberfläche: 186 cm²"]];
-var ANZ=SAETZE.length+1,WAR=(location.hash||'').replace('#','').split('.').map(Number).filter(function(x){return x>=0&&x<ANZ}),SATZ=WAR.shift()||0;
-(function(){if(!SATZ)return;var alt=[].map.call(document.querySelectorAll('.mt image,.mt img'),function(b){return b.getAttribute('href')||b.getAttribute('src')});
-document.querySelector('.mt').innerHTML=SAETZE[SATZ-1][0].replace(/@B(\d+)@/g,function(m,i){return +i<alt.length?alt[i]:BILDER[i-alt.length]});LOES=SAETZE[SATZ-1][1]})();
-document.addEventListener('click',function(e){if(!e.target.closest('#neu'))return;if(WAR.indexOf(SATZ)<0)WAR.push(SATZ);
-var f=[];for(var i=0;i<ANZ;i++)if(WAR.indexOf(i)<0)f.push(i);if(!f.length){WAR=[SATZ];for(i=0;i<ANZ;i++)if(i!==SATZ)f.push(i)}
-location.replace('#'+[f[Math.floor(Math.random()*f.length)]].concat(WAR).join('.'));location.reload()});
-
-var $=function(i){return document.getElementById(i)};
-var STUFE=1,ZIEL=null,SPERRE=0;
-document.addEventListener('click',function(e){if(Date.now()<SPERRE){e.stopImmediatePropagation();e.preventDefault()}},true);
-function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
-function setZiel(id){ZIEL=id;[].forEach.call(document.querySelectorAll('.mt input'),function(x){x.classList.toggle('aktiv',x.id===id)})}
-function zeige(){var N=document.querySelectorAll('.schritt').length;[].forEach.call(document.querySelectorAll('.schritt'),function(s){var k=+s.dataset.n;s.hidden=k!==STUFE});var st=$('stand');if(st)st.textContent=STUFE<=N?'Schritt '+STUFE+' von '+N:'Geschafft! Alle '+N+' Schritte sind richtig.';
-  var s=document.querySelector('.schritt[data-n="'+STUFE+'"]');if(s){var i=s.querySelector('input');if(i)setZiel(i.id)}}
-function fb(s,h){s.querySelector('.fb').innerHTML=h}
-function WEG(s){return 'Noch nicht. So '+(s.dataset.fn?'gehst du vor':(s.querySelector('.wahl')?'denkst du':'rechnest du'))+':'+(s.dataset.weg||'')}
-window.WEG=WEG;window.fb=fb;
-function weiter(ans){SPERRE=Date.now()+450;var n=STUFE,s=document.querySelector('.schritt[data-n="'+n+'"]');[].forEach.call(document.querySelectorAll('.schritt.letzte'),function(x){x.classList.remove('letzte')});if(s){s.classList.add('letzte');var q=s.querySelector('.frage');if(ans!==undefined){if(q.innerHTML.indexOf('= ?')>=0)q.innerHTML=q.innerHTML.replace('= ?','= <span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('…')>=0)q.innerHTML=q.innerHTML.replace('…','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf('☐')>=0)q.innerHTML=q.innerHTML.replace('☐','<span class="antwort">'+ans+'</span>');else if(q.innerHTML.indexOf(' ? ')>=0)q.innerHTML=q.innerHTML.replace(' ? ',' <span class="antwort">'+ans+'</span> ');else q.innerHTML+=' <span class="antwort">✓ '+ans+'</span>'}}if(s){var q=s.querySelector('.frage').cloneNode(true);[].forEach.call(q.querySelectorAll('.regel'),function(x){x.remove()});var li=document.createElement('div');li.className='zeile';li.innerHTML='✓ '+q.innerHTML;var f2=s.querySelector('.fb');if(f2&&f2.textContent){var h=document.createElement('div');h.className='tipp2';h.innerHTML=f2.innerHTML;li.appendChild(h)}var er=$('erledigt');er.insertBefore(li,er.firstChild);[].forEach.call(er.querySelectorAll('.tipp2'),function(x,i){x.style.display=i===0?'block':'none'})}STUFE++;zeige();if(window.nachSchritt)nachSchritt(n);if(!document.querySelector('.schritt[data-n="'+STUFE+'"]')&&window.fertig)fertig()}
-[].forEach.call(document.querySelectorAll('.ziffern'),function(z){var h='';[1,2,3,4,5,6,7,8,9,0].forEach(function(n){h+='<button type="button" data-z="'+n+'">'+n+'</button>'});h+='<button type="button" data-z="weg" aria-label="löschen">⌫</button>';z.innerHTML=h});
-function norm(v){return String(v).replace(/[\s\u2009\u202f.]/g,'')}
-document.addEventListener('click',function(e){
-  var i=e.target.closest('.mt input');if(i&&!i.disabled){setZiel(i.id);return}
-  var z=e.target.closest('button[data-z]');
-  if(z){var s=z.closest('.schritt');var f=s?s.querySelector('input'):(ZIEL&&$(ZIEL));if(!f||f.disabled)return;setZiel(f.id);
-    if(z.dataset.z==='weg')f.value=fmt(norm(f.value).slice(0,-1));else if(norm(f.value).length<(+f.dataset.max||6))f.value=fmt(norm(f.value)+z.dataset.z);return}
-  var w=e.target.closest('.wahl');
-  if(w){var s=w.closest('.schritt');if(+s.dataset.n!==STUFE||w.disabled)return;
-    if(w.dataset.r==='1'){w.classList.add('richtig');[].forEach.call(s.querySelectorAll('.wahl'),function(x){x.disabled=true});fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(w.innerHTML)}
-    else{w.classList.add('falsch');fb(s,WEG(s))}return}
-  var p=e.target.closest('button[data-p]');
-  if(p){var s=p.closest('.schritt');if(+s.dataset.n!==STUFE)return;
-    if(s.dataset.fn){if(window[s.dataset.fn](s)){p.disabled=true;weiter(window.FN_ANTWORT||'')}return}
-    var f=s.querySelector('input'),v=norm(f.value);
-    if(v===''){fb(s,'<strong>Tippe</strong> zuerst eine Zahl ein.');return}
-    if(v===norm(s.dataset.soll)){f.disabled=true;p.disabled=true;fb(s,'<span class="ok">Richtig!</span> '+(s.dataset.ok||''));weiter(f.value)}
-    else fb(s,WEG(s));return}
-  if(e.target.closest('#loesung')){var o=document.querySelector('.schritt[data-n="'+STUFE+'"] .fb');if(o)o.innerHTML='';   // Lösung nur einmal zeigen
-    $('loesbox').innerHTML='<div class="loes">'+LOES+'</div>';
-    // 20.12.2026 (Lehrkraft 12:25): die Lösung auch IN der Rechnung/im Bild zeigen – alle offenen Schritte füllen, das Neue rot
-    if(window.nachSchritt&&!window.LOES_GEZEIGT){window.LOES_GEZEIGT=1;var alt={},el=[].slice.call(document.querySelectorAll('.oben [id],.seite [id]'));
-      el.forEach(function(x){alt[x.id]=x.textContent});
-      var max=0;[].forEach.call(document.querySelectorAll('.schritt[data-n]'),function(x){max=Math.max(max,+x.dataset.n)});
-      for(var n=STUFE;n<=max;n++){try{nachSchritt(n)}catch(err){}}
-      el.forEach(function(x){if(x.id!=='loesbox'&&x.textContent!==alt[x.id]){if(x.namespaceURI==='http://www.w3.org/2000/svg')x.setAttribute('fill','#c62828');else x.style.color='#c62828'}})}}
-  if(e.target.closest('#vorn'))location.reload()
-});
-zeige();
-
-[function(){
-var EC=[[0, 0], [4, 0], [2.0, 1.5]],HK=5,GF=false,EH='m',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
+/*{"titel":"Mantel abrollen","blase":"Rolle den Mantel ab. Er wird ein einziges Rechteck.","sdg":"12"}*/
+function kz(x){return String(+x.toFixed(2)).replace('.',',')}
+function tx(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="21" font-weight="700" fill="'+(c||'#111')+'" text-anchor="'+(a||'middle')+'" stroke="#f6f9fc" stroke-width="5" paint-order="stroke">'+t+'</text>'}
+// Schieber unter dem Bild; Ziehen geht auf der Leiste und im ganzen Bild
+function bild(alt,inh,t,wort,an){if(I>=A.s.length)wort='';return '<svg class="'+(wort?'zieh':'')+'" viewBox="0 0 620 '+(wort?348:300)+'" role="img" aria-label="'+alt+'"><rect width="620" height="'+(wort?348:300)+'" rx="12" fill="#f6f9fc"/>'+inh+(wort?'<text x="150" y="329" font-size="20" font-weight="700" fill="#24476b" text-anchor="end">'+wort+'</text><path d="M175 322 H555" stroke="#b9c4d1" stroke-width="12" stroke-linecap="round"/><path d="M175 322 H'+(175+380*t)+'" stroke="#24476b" stroke-width="12" stroke-linecap="round"/><circle'+(an&&t<.02?' class="puls"':'')+' cx="'+(175+380*t)+'" cy="322" r="19" fill="#fff" stroke="#e08a00" stroke-width="5"/><path d="M'+(168+380*t)+' 322 h13 m-6 -6 l6 6 l-6 6" fill="none" stroke="#e08a00" stroke-width="3.5"/>':'')+'</svg>'}
+function schieben(x,y,an){if(ZEIGT||A.sl===undefined||I<A.sl&&!A.voll)return false;if(an){A.x0=y>295?0:x-A.t*380;if(y>295)A.t=Math.max(0,Math.min(1,(x-175)/380));A.x1=y>295}
+ else A.t=Math.max(0,Math.min(1,A.x1?(x-175)/380:(x-A.x0)/380));if(!A.voll&&I===A.sl&&A.t>.96){A.t=1;ZUG=0;pruefe()}}
+function schritt0(a,t,ok){return {a:a,art:'tat',auto:1,enter:1,soll:'x',t:t,w:['Ziehe den runden Knopf unter dem Bild ganz nach rechts.'],pruef:function(){return A.t>.96||{leer:'Schiebe ganz nach rechts.'}},zeig:function(){A.t=1},ok:ok}}
+// Prisma, das sich zum Netz aufklappt. EC = Ecken der Grundfläche, HK = Höhe vom Körper
+function netz(EC,HK,GF,t,eh,o){var N=EC.length,L=[],AX=[],i;
+ for(i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],w=Math.atan2(c[1]-b[1],c[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0]);while(w<-1e-9)w+=2*Math.PI;L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));AX.push(w)}
+ function teile(t,gf){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;F.push({m:L[0],p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
+  for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:L[i],p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
+  x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:L[i],p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
+  if(gf){F.push({p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}return F}
+ function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
+ function rand(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
+ function mass(t){var k=rand(teile(t,1),blick(t));return Math.min(470/(k[2]-k[0]),260/(k[3]-k[1]))}var S=Math.min(mass(t),mass(1)*2.2);
+ var F=teile(t,GF),v=blick(t),k=rand(teile(t,1),v),ox=265-(k[0]+k[2])/2*S,oy=150-(k[1]+k[3])/2*S,h='',B=null;
  F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
+ F.forEach(function(f){h+='<polygon points="'+f.q.map(function(q){return (ox+q[0]*S).toFixed(1)+','+(oy+q[1]*S).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity="'+(t<.02?1:.92)+'" stroke="#24476b" stroke-width="2.5" stroke-linejoin="round"/>';
+  if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x+(f.q[e[0]][1]+f.q[e[1]][1])/4>B[0]+B[1]/2+1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]})});
+ h+=tx(ox+B[0]*S+10,oy+B[1]*S+(t<.9?20:7),(o.hk?'hₖ = ':'')+HK+' '+eh,'#1557b0','start');
+ if(o.br&&t>.97)F.forEach(function(f){if(f.m)h+=tx(ox+(f.q[0][0]+f.q[1][0])/2*S,oy+Math.max(f.q[0][1],f.q[2][1])*S-8,kz(f.m)+(f.m*S>62?' '+eh:''))});
+ return h}
+// Schrägbild: vorn wahre Größe, nach hinten halb so lang
+function schraeg(S,OX,OY){function pt(x,y,z){return [OX+(x+z*.354)*S,OY-(y+z*.354)*S]}function pp(l){return l.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')}
+ return {x:function(x){return OX+x*S},y:function(y){return OY-y*S},k:function(P,t,dx,dy,vorn,seit,oben,nam){var h='',n=P.length;P=P.map(function(p){return [p[0]+dx,p[1]+dy]});function po(l,f,k){return '<polygon'+(nam?' data-tat="'+nam+k+'" style="cursor:pointer"':'')+' points="'+pp(l)+'" fill="'+f+'" stroke="#24476b" stroke-width="2.5" stroke-linejoin="round"/>'}
+  for(var i=0;i<n;i++){var a=P[i],b=P[(i+1)%n],nx=b[1]-a[1],ny=a[0]-b[0];if(nx+ny>1e-9)h+=po([pt(a[0],a[1],0),pt(b[0],b[1],0),pt(b[0],b[1],t),pt(a[0],a[1],t)],ny>1e-9?oben:seit,ny>1e-9?'o':'s')}
+  return h+po(P.map(function(p){return pt(p[0],p[1],0)}),vorn,'v')},
+  t:function(x,y,z,t,c,a,dx,dy){var q=pt(x,y,z);return tx(q[0]+(dx||0),q[1]+(dy||0),t,c,a)}}}
 
-},
-function(){
-var EC=[[0, 0], [6, 0], [3.0, 4]],HK=7,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
+var DR=[[4,2.5,2.5,1.5],[6,5,5,4],[8,5,5,3],[10,13,13,12],[12,10,10,8],[4,5,3,3],[16,10,10,6],[12,13,5,5]];
+function gen(p){var d=DR[p[0]],H=p[1],e=p[2],a=d[0],b=d[1],c=d[2],h=d[3],u=a+b+c,G=a*h/2,m=u*H,O=2*G+m,A={p:p,ohne:1,t:0,sl:0,u:u,ec:b===c?[[0,0],[a,0],[a/2,h]]:[[0,0],[a,0],[0,h]]};
+ A.s=[schritt0('Rolle den blauen Mantel ganz ab.','Ziehe im Bild nach rechts.','Der Mantel ist jetzt ein Rechteck.'),
+  {a:'Wie breit ist das ganze blaue Rechteck?',soll:u,t:'Drei Rechtecke liegen nebeneinander.',f:[[a+b,'Es sind drei Rechtecke. Eins fehlt noch.'],[b+c,'Es sind drei Rechtecke. Eins fehlt noch.'],[a+c,'Es sind drei Rechtecke. Eins fehlt noch.'],[a*3,'Die drei Rechtecke sind nicht gleich breit.'],[u+H,'Die Länge '+H+' '+e+' gehört nicht zur Breite.'],[H,'Das ist die Höhe. Gesucht ist die Breite.']],w:['Addiere die drei Breiten:',kz(a)+' + '+kz(b)+' + '+kz(c)+' = ?'],ok:'So lang ist auch der Rand vom Dreieck: der Umfang u.'},
+  {a:'Wie groß ist die Fläche vom ganzen blauen Rechteck?',soll:m,t:'Rechne Breite mal Höhe.',f:[[u+H,'Du hast addiert. Bei der Fläche wird multipliziert.'],[2*(u+H),'Das ist der Umfang. Gesucht ist die Fläche.'],[a*H,'Das ist nur eins der drei Rechtecke.'],[b*H,'Das ist nur eins der drei Rechtecke.'],[c*H,'Das ist nur eins der drei Rechtecke.'],[m*10,'Prüfe die Anzahl der Nullen.'],[m/10,'Prüfe die Anzahl der Nullen.'],[m+u,'Prüfe die Multiplikation noch einmal.'],[m-u,'Prüfe die Multiplikation noch einmal.']].filter(function(x){return x[0]%1===0}),w:['Breite: '+u+' '+e,'Höhe: '+H+' '+e],ok:'Das ist der Mantel M.'},
+  {a:'Dazu kommen zwei orange Dreiecke. Jedes hat '+n('G = '+G+' '+e+'².')+'<br>Wie groß ist die ganze Oberfläche?',soll:O,t:'Addiere alle Flächen vom Netz.',f:[[m+G,'Du hast nur ein Dreieck addiert. Es sind zwei.'],[m,'Das ist nur der Mantel. Die Dreiecke fehlen noch.'],[2*G,'Das sind nur die Dreiecke. Der Mantel fehlt noch.'],[m*2+G,'Zwei Dreiecke, aber nur ein Mantel.'],[m*2+2*G,'Den Mantel gibt es nur einmal.'],[m*G,'Du hast multipliziert. Die Flächen werden addiert.'],[O+10,'Prüfe die Zehner noch einmal.'],[O-10,'Prüfe die Zehner noch einmal.']],w:['Beide Dreiecke: 2 · '+G,'Mantel: '+m]}];
+ A.auf='Wie groß ist die Oberfläche vom '+(e==='m'?'Dach':'Prisma')+'?';A.lin=['Umfang: u = {1} '+e,'Mantel: M = u · hₖ = {2} '+e+'²','Oberfläche: O = M + 2 · G = {3} '+e+'²'];
+ A.eins={a:'Berechne die Oberfläche.<br><span class="kl">Dreieck: '+n(kz(a)+' '+e+', '+kz(b)+' '+e+', '+kz(c)+' '+e)+'. Jedes Dreieck hat '+n('G = '+G+' '+e+'².')+'</span>',soll:O,t:'Zuerst den Mantel, dann die zwei Dreiecke.',w:['u = '+kz(a)+' + '+kz(b)+' + '+kz(c),'M = u · hₖ','O = M + 2 · G'],f:[[m+G,'Du hast nur ein Dreieck addiert. Es sind zwei.'],[m,'Das ist nur der Mantel. Die Dreiecke fehlen noch.'],[G*H,'Das ist das Volumen. Gesucht ist die Oberfläche.'],[u,'Das ist erst der Umfang vom Dreieck.'],[a*H+2*G,'Der Mantel hat drei Rechtecke.'],[O+10,'Prüfe die Zehner noch einmal.'],[O-10,'Prüfe die Zehner noch einmal.']]};A.el=['Oberfläche: O = {0} '+e+'²'];
+ A.ende='Die Oberfläche ist '+n(zz(O)+' '+e+'²')+' groß.';A.loes=['u = '+kz(a)+' + '+kz(b)+' + '+kz(c)+' = '+u,'M = '+u+' · '+H+' = '+m,'O = '+m+' + 2 · '+G+' = '+O];return A}
+var TOOL={gen:gen,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([0,5,'m'])}for(;;){var k=zuf(1,7),h=zuf(4,10),d=DR[k];if(d.indexOf(h)>=0||h<d[3]/2)continue;return gen([k,h,'cm'])}},zieh:schieben,
+ werk:function(A,I){var d=DR[A.p[0]],e=A.p[2],al=A.voll,h=netz(A.ec,A.p[1],1,A.t,e,{hk:al||I>1,br:1});return bild('Dreiecksprisma, der Mantel lässt sich abrollen',h,A.t,'Rolle ab',!I&&!al)}};
 
-},
-function(){
-var EC=[[0, 0], [16, 0], [8.0, 6]],HK=5,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
+// Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.
+// TOOL = {neu(stufe) -> Aufgabe, werk(A,Z) -> HTML, tasten:true/false, allein:true/false}  (allein: Das Kind wählt nach jeder Aufgabe „mit Hilfe“ oder „allein“)
+// Aufgabe = {s:[Schritte], lin:[Zeilen mit {n}], loes:[Zeilen]}
+// lin: {n} = Kästchen von Schritt n, [n] = Wert aus Schritt n noch einmal
+// Schritt = {a:Anweisung, soll:Zahl/Text, f:[[falscher Wert, Satz]], art:'zahl'|'zelle'|'wahl'|'tat'|'frei', o:[Antworten], ok, t:Tipp, pruef:Funktion}
+var $=function(i){return document.getElementById(i)},M=document.querySelector('.mt');
+var A,I=0,TIPP=0,EIN='',ROT=0,SPERRE=0,LV=0,ZEIGT=0,ALT='',WERT=[],ANGEFASST=0,FRISCH=-1,SZ=0,HAK=0;
+function zz(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function zuf(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function aus(l){return l[Math.floor(Math.random()*l.length)]}
+function misch(l){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}return l}
+function br(z,n){return '<span class="br"><span>'+z+'</span><span>'+n+'</span></span>'}
+function n(t){return '<span class="n">'+t+'</span>'}
+// Fehler „immer die kleinere Ziffer von der größeren“: stellenweise |a − b|
+function stellen(a,b){a=String(a);b=String(b);while(b.length<a.length)b='0'+b;while(a.length<b.length)a='0'+a;return +a.split('').map(function(c,i){return Math.abs(c-b[i])}).join('')}
+// Typische Fehler beim Addieren, Subtrahieren, Multiplizieren (für f)
+function ohneU(a,b){var r=0,k=1;while(a||b){r+=(a%10+b%10)%10*k;k*=10;a=Math.floor(a/10);b=Math.floor(b/10)}return r}
+function fAdd(a,b){return [[Math.abs(a-b),'Du hast subtrahiert. Hier wird addiert.'],[ohneU(a,b),'Du hast einen Übertrag vergessen.'],[a+b+10,'Prüfe die Zehner noch einmal.'],[a+b-10,'Prüfe die Zehner noch einmal.'],[a+b+100,'Prüfe die Hunderter noch einmal.'],[a+b-100,'Prüfe die Hunderter noch einmal.'],[a,'Das ist nur die erste Zahl. Addiere noch die zweite.'],[b,'Das ist nur die zweite Zahl. Addiere beide.']]}
+function fSub(a,b){var d=a-b;return [[a+b,'Du hast addiert. Gesucht ist der Unterschied.'],[stellen(a,b),'Du hast an einer Stelle falsch herum gerechnet.'+(d===b?'':' Ergänze von '+zz(b)+' bis '+zz(a)+'.')],[d+10,'Prüfe die Zehner noch einmal.'],[d-10,'Prüfe die Zehner noch einmal.'],[d+100,'Prüfe die Hunderter noch einmal.'],[d-100,'Prüfe die Hunderter noch einmal.']]}
+function fNull(x,t){return [[x*10,t||'Prüfe die Anzahl der Nullen.'],[x/10,t||'Prüfe die Anzahl der Nullen.'],[x*100,t||'Prüfe die Anzahl der Nullen.'],[x/100,t||'Prüfe die Anzahl der Nullen.']]}
+function kasten(i){var s=A.s[i];
+  if(i<I)return '<span'+(i===I-1?' data-h="1"':'')+' class="erg'+(ZEIGT&&i>=ZEIGT-1?' neu':'')+'">'+(typeof WERT[i]==='number'||/^\d+$/.test(WERT[i])?zz(WERT[i]):WERT[i])+'</span>';
+  var k=String(s.soll).length<3?' kurz':'';
+  return '<span class="k'+k+(i===I?' an'+(ROT?' falsch':'')+(!ANGEFASST&&!i?' puls':''):'')+'">'+(i===I&&EIN?zz(EIN):'')+'</span>'}
+function linien(){return (A.lin||[]).length?'<div class="lin">'+A.lin.map(function(l){var num=(l.match(/\{(\d+)\}/g)||[]).map(function(x){return +x.slice(1,-1)}),zu=!(TOOL.allein&&LV)&&num.length&&Math.min.apply(0,num)>I;
+  return '<div'+(zu?' class="zu"':'')+'>'+l.replace(/\{(\d+)\}/g,function(m,i){return kasten(+i)}).replace(/\[(\d+)\]/g,function(m,i){return +i<I?zz(WERT[i]):'<span class="k kurz"></span>'})+'</div>'}).join('')+'</div>':''}
+// Raster für schriftliche Verfahren: zeilen = [{k:'h'|'u'|'st'|'', z:[Inhalt oder {n:Schritt,i:Stelle}]}]
+function raster(sp,zeilen,breit){if(A.voll&&!I)return '<div class="heft">'+A.term+' = '+kasten(0)+'</div>';var J=A.voll||I,W=A.voll?A.alt.map(function(s){return s.soll}):WERT;var on=TOOL.allein&&LV?undefined:A.s[I]&&A.s[I].sp;
+  return '<div class="gi" style="grid-template-columns:'+sp+'">'+zeilen.filter(function(q){if(TOOL.allein&&LV)return 1;var N=q.z.filter(function(c){return c&&typeof c==='object'&&!c.leer}).map(function(c){return c.n});return !N.length||Math.min.apply(0,N)<=J}).map(function(q){return q.z.map(function(c,j){
+    var kl=(q.k||'')+(on!==undefined&&(on===j||(on.indexOf&&on.indexOf(j)>=0))&&!(q.ohne)?' on':'')+(q.li&&j>=q.li[0]&&j<=q.li[1]&&(q.ab===undefined||J>q.ab)?' li':'');
+    var h=c;if(c&&c.leer)h=TOOL.allein&&LV?'<i class="dn"></i>':'';else if(c&&typeof c==='object'){var i=c.n,p=c.i||0,da=i<J,t=da?String(W[i])[p]:(i===I?(EIN[p]||''):'');
+      if(da&&c.weg)t='';h='<i'+(i===I-1&&!A.voll?' data-h="1"':'')+' class="'+(da?'r'+(ZEIGT&&i>=ZEIGT-1?' neu':''):(i===J?(p===EIN.length||(ROT)?'d':'dn')+(p===0&&!ANGEFASST&&!I?' puls':''):(TOOL.allein&&LV?'dn':'')))+'">'+t+'</i>'}
+    return '<div class="'+kl+'">'+(h===undefined?'':h)+'</div>'}).join('')}).join('')+'</div>'}
+// Die Aufgabe steht immer orange ganz oben: A.auf, TOOL.auf (erste Zeile von Schritt 1, Zahl = bis zu diesem Schritt) oder der Geschichten-Kasten aus werk(). Darunter blau der Schritt.
+function aufgabe(){return A.auf!==undefined?A.auf:TOOL.auf?A.erste:''}
+function ohneAuf(q){var a=aufgabe();return a&&q.indexOf(a+'<br>')===0?q.slice(a.length+4):q}
+// Text oben im Schritt i: {g:Aufgabe, b:Bild ohne den Geschichten-Kasten}
+function kopf(i,B){var s=A.s[i],allein=TOOL.allein&&LV,g=B.match(/^<div (?:class="(?:ge|ben)"|style="margin:0 0 2px")>((?:(?!<\/?div)[\s\S])*)<\/div>/),G=aufgabe();
+  if(G){var Q=s?(allein&&!s.immer?A.allein:s.a):'';if(typeof TOOL.auf==='number'&&TOOL.auf>1&&i>=TOOL.auf||A.voll&&s&&Q.indexOf(G+'<br>')!==0||Q===G)G=''}
+  else if(g&&!/Beispiel:|Wegzeiten/.test(g[1])){G=g[1];B=B.slice(g[0].length)}
+  return {g:G,b:B}}
+// Oben ist von Anfang an Platz für die längste Frage. So bleiben Szene und Bild bei jedem Schritt an ihrer Stelle (wie bei den alten Tools).
+var PLATZ=0;
+function hoch(){var f=$('frage');return $('auf').offsetHeight+f.offsetHeight}
+function platz(){if(document.querySelector('.links').classList.contains('sprech'))return;var f=$('frage'),a=$('auf'),fh=f.innerHTML,ah=a.innerHTML,mi=M.classList.contains('mitauf'),al=TOOL.allein&&LV;PLATZ=0;f.style.minHeight='';
+  A.s.forEach(function(s,i){var g='';try{g=kopf(i,TOOL.werk?TOOL.werk(A,A.voll&&i?A.voll:i):'').g}catch(e){}a.innerHTML=g;M.classList.toggle('mitauf',!!g);f.innerHTML=ohneAuf(al&&!s.immer?A.allein:s.a);PLATZ=Math.max(PLATZ,hoch())});
+  var e='';try{e=kopf(A.s.length,TOOL.werk?TOOL.werk(A,A.voll||A.s.length):'').g}catch(x){}a.innerHTML=e;PLATZ=Math.max(PLATZ,a.offsetHeight);
+  f.innerHTML=fh;a.innerHTML=ah;M.classList.toggle('mitauf',mi);halten()}
+function halten(){var f=$('frage'),L=document.querySelector('.links');f.style.minHeight='';f.style.marginBottom='';$('auf').style.marginBottom='';var k=document.querySelector('.kopf');k.style.marginBottom='';if(!PLATZ||L.classList.contains('sprech'))return;var d=PLATZ-hoch();if(!A.s[I]&&d<-1)L.classList.add('gitter');if(!A.s[I]&&L.classList.contains('gitter')){d=PLATZ-$('auf').offsetHeight;if(d>0){if($('auf').offsetHeight)$('auf').style.marginBottom=(d+8)+'px';else k.style.marginBottom=(d+12)+'px'}return}if(d>0){if(A.s[I])f.style.minHeight=(f.offsetHeight+d)+'px';else f.style.marginBottom=(parseFloat(getComputedStyle(f).marginBottom)+d)+'px'}}
+function mal(){var N=A.s.length,s=A.s[I];if(TOOL.szene&&SZ!==A){SZ=A;$('szene').innerHTML=TOOL.szene(A.p)}if(TOOL.szBis)$('szene').style.display=s&&I>=TOOL.szBis?'none':'';M.classList.toggle('fertig',!s);
+  var allein=TOOL.allein&&LV;$('stand').textContent=(TOOL.allein?(LV?'Allein':'Mit Hilfe')+(LV&&s?'':' · '):'')+(ZEIGT?'Lösung':s?(TOOL.allein&&LV?'':'Schritt '+(I+1)+' von '+N):'Geschafft!');
+  $('frage').innerHTML=s?ohneAuf(allein&&!s.immer?A.allein:s.a):(ZEIGT?'Vergleiche mit deiner Rechnung.':'<span class="ok">✓</span> '+(A.ende||(A.voll?'Richtig gerechnet!':'Alle Schritte sind richtig.')));
+  // Die letzte Frage bleibt abgehakt stehen, die neue kommt darunter dazu und leuchtet kurz auf
+  var v=!ZEIGT&&s&&I?A.s[I-1]:0;$('alt').innerHTML=v||!s&&!ZEIGT?'<span class="lob'+(FRISCH!==I?' neu':'')+'">✓ '+(!s?'Alles richtig!':v.art==='frei'||v.frei?'Gemerkt':'Richtig!')+'</span>'+(HAK&&HAK.i===I-1&&HAK.t?'<span class="satz'+(FRISCH!==I?' neu':'')+'" role="status">'+HAK.t+'</span>':'')+(v&&!allein?'<span class="war">'+ohneAuf(v.a).replace(/<span class="kl">.*$/,'').replace(/<br>/g,' ')+'</span>':''):'';
+  if(FRISCH!==I){if(I&&!ZEIGT&&!(allein&&s)){var F=$('frage');F.classList.remove('frisch');void F.offsetWidth;F.classList.add('frisch')}else $('frage').classList.remove('frisch');FRISCH=I}
+  var B=TOOL.werk?TOOL.werk(A,A.voll&&I?A.voll:I):'',K=kopf(I,B),G=K.g;B=K.b;
+  $('auf').innerHTML=G;M.classList.toggle('mitauf',!!G);$('werk').innerHTML=B+linien();
+  if(innerWidth>=560)document.querySelectorAll('#werk svg').forEach(function(v){var b=v.viewBox.baseVal;if(b.height>40)v.style.maxWidth=Math.round(260*b.width/b.height)+'px'});
+  var h='';if(s&&s.o)h=s.o.map(function(o,i){return '<button type="button" data-o="'+i+'"'+(!ANGEFASST&&!I&&s.puls?' class="puls"':'')+'>'+o+'</button>'}).join('');
+  else if(s&&s.art==='tat'&&!s.auto)h='<button type="button" data-t="pr">'+(s.knopf||'Enter')+'</button>';
+  if(!s&&TOOL.allein)h='<button type="button" data-lv="0">Noch einmal mit Hilfe</button><button type="button" data-lv="1">'+(LV?'Noch einmal allein':'Ich probiere es allein')+'</button>';
+  satzPasst();$('ant').innerHTML=h;$('ant').classList.toggle('platz',!!TOOL.allein||A.s.some(function(x){return x.o||x.art==='tat'&&!x.auto}));
+  var ta=$('ta');if(ta){ta.classList.toggle('aus',!s||!!s.o||s.art==='tat');ta.querySelector('.pr').style.visibility=s&&s.art==='zelle'?'hidden':''}
+  // Schriftliche Rechnung: Der Schritt steht als Sprechblase unter der Rechnung. Die Spitze zeigt auf das Kästchen.
+  var L=document.querySelector('.links'),R=document.querySelector('#werk .gi'),K=document.querySelector('#werk .gi i.d');L.classList.toggle('sprech',!!(R&&K&&s&&!allein));
+  if(R&&K&&s&&!allein){var kr=K.getBoundingClientRect(),fr=$('frage').getBoundingClientRect();$('frage').style.setProperty('--sx',Math.round(kr.left+kr.width/2-fr.left)+'px')}
+  L.classList.toggle('gitter',!!R);L.classList.toggle('eins',!!(TOOL.szene&&$('werk').firstElementChild&&$('werk').firstElementChild.tagName.toLowerCase()==='svg'));halten();haken();
+  var l=$('loesung');l.disabled=!s;l.hidden=!s;$('tipp').hidden=!s;$('neu').hidden=!s&&!!TOOL.allein}
+// Der Satz zur richtigen Antwort steht immer oben neben „Richtig!“ (31.12., 12:52). Lange Sätze: zwei kleinere Zeilen, damit nichts verrutscht.
+function satzPasst(){var q=document.querySelector('.satz'),kurz=$('stand');if(!q)return;kurz.textContent=kurz.textContent.replace(/^(Mit Hilfe|Allein) · /,'');q.classList.remove('zwei');if(q.scrollWidth>q.clientWidth+1)q.classList.add('zwei')}
+// Der Haken steht direkt hinter der Lösung, die das Kind gerade eingegeben hat (31.12., 0:27). 
+function haken(){if(!HAK||HAK.frei||HAK.i!==I-1||ZEIGT)return;var l=document.querySelectorAll('#werk [data-h]'),e=l[l.length-1];if(!e)return;var z=e.closest('.lin>div'),h=document.createElement('span');h.className='hk'+(HAK.neu?' neu':'');h.textContent='✓';
+  if(e.tagName==='I'){h.className+=' ecke';e.appendChild(h)}
+  else if(z&&!z.querySelector('.k'))z.appendChild(h)
+  else e.insertAdjacentElement('afterend',h);HAK.neu=0}
+// Sprechblase rechts: orange = Tipp, rot = noch nicht, grün = richtig
+function sag(h){var f=$('fb');h=h||'';h=h.replace(/([\d)]) ([·:+−=]) (?=[\d(?])/g,'$1\u00a0$2\u00a0');f.innerHTML=h;f.className='fb'+(!h?'':/^<b>Tipp/.test(h)?' tip':/class="no"/.test(h)?' rot':/^<span class="ok"/.test(h)?' gut':' neutral');$('fbz').classList.toggle('mitf',/ tip/.test(f.className));if(!h)return;void f.offsetWidth;f.className+=' da';f.style.fontSize='';
+  for(var g=16;g>11&&f.scrollWidth>f.clientWidth+1;g--)f.style.fontSize=g+'px'}
+// Am Ende steht nichts doppelt: Es erscheinen nur die Lösungszeilen, die nicht schon in der Rechnung stehen.
+function glatt(t){return t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/[\s\u202f\u00a0]/g,'').replace(/\u2212/g,'-').toLowerCase()}
+function schluss(rot){if(!rot&&A.ohne&&!A.voll)return;var d=document.createElement('div'),w=glatt(($('werk').innerText||'')+' '+$('frage').innerText),pb=A.loes.indexOf('Probe:'),g=document.querySelector('#werk .gi');
+  var r=A.loes.filter(function(l,i){d.innerHTML=l;var t=glatt(d.innerText||d.textContent);if(d.querySelector('.br'))return 1;if(w.indexOf(t)>=0)return 0;var e=t.match(/^[\d+\-·:]+=(\d+)$/);return !(g&&(pb<0||i<pb)&&e&&w.indexOf(e[1])>=0)});
+  if(A.voll&&r.length)r=A.eloes||A.loes;r=r.map(function(z){return z.replace(/\w*\(\d+ \| \d+\)/g,'<span style="white-space:nowrap">$&</span>')});$('loesbox').innerHTML=r.length?'<div class="'+(rot?'loes':'gut')+'">'+r.map(n).join('')+'</div>':'';passt()}
+// Die Lösung steht am Ende rechts, wo vorher die Tasten waren (schmal: unter dem Bild). Sätze dürfen umbrechen, Rechnungen werden notfalls kleiner.
+function passt(){M.style.minHeight='';var L=$('loesbox'),k=L.firstChild;if(!k)return;k.querySelectorAll('.n').forEach(function(z){z.style.fontSize='';z.style.whiteSpace=/[a-zäöüß]{3}/i.test(z.textContent)&&z.textContent.indexOf('=')<0?'normal':'nowrap';if(z.scrollWidth>z.clientWidth+1&&!z.querySelector('br'))z.innerHTML=z.innerHTML.replace(/^([^<=:]*[a-zäöüß]{3}[^<=:]*:) /i,'$1<br>');for(var g=18;g>11&&z.scrollWidth>z.clientWidth+1;g--)z.style.fontSize=g+'px'});
+  if(getComputedStyle(L).position==='absolute')M.style.minHeight=(L.offsetTop+L.offsetHeight+6)+'px'}
+function richtig(v){var s=A.s[I];WERT[I]=v;var ok=typeof s.ok==='function'?s.ok(v):s.ok;if(ok)ok=ok.replace(/^Gemerkt\.\s*/,'');I++;TIPP=0;EIN='';ROT=0;SPERRE=Date.now()+(s.art==='zelle'?200:350);
+  var frei=s.art==='frei'||s.frei;HAK={i:I-1,t:ok||'',frei:frei,neu:1};sag('');mal();
+  var weg=0;if(I>=A.s.length){schluss(0);weg=!ok||A.ende&&glatt($('frage').innerText).indexOf(glatt(ok).replace(/<[^>]*>/g,''))>=0;if(weg){var x=document.querySelector('.satz');if(x)x.remove();if(HAK)HAK.t=''}}}
+// Rückmeldung passend zum Fehler: f = [[falscher Wert, Satz], …] oder Funktion. Passen zwei verschiedene Fehler zur selben Zahl, wird nicht geraten.
+function falsch(v){var s=A.s[I],h='';ROT=1;if(typeof s.f==='function')h=s.f(v);else if(s.f){var t=s.f.filter(function(x){return String(x[0])===String(v)&&String(x[0])!==String(s.soll)}).map(function(x){return x[1]}).filter(function(x,i,l){return l.indexOf(x)===i});var gen=t.filter(function(x){return !/noch einmal|^Prüfe|^Zähle|^Lies noch/.test(x)});h=gen[0]||t[0]||''}
+  sag(h&&h[0]==='~'?'<b>Das geht auch.</b> '+h.slice(1):'<span class="no">Noch nicht.</span> '+(h||'Versuche es noch einmal.'))}
+function pruefe(){var s=A.s[I];if(!s)return;
+  if(s.art==='tat'){var r=s.pruef();if(r===true)richtig(s.soll);else if(r&&r.leer)sag(r.leer);else falsch(r);return}
+  if(EIN===''){sag('Tippe zuerst eine Zahl ein.');return}if(ROT)return;
+  if(s.art==='frei'){if(s.pruef&&s.pruef(+EIN)!==true){sag(s.pruef(+EIN));ROT=1;mal();return}richtig(EIN);return}
+  if(EIN===String(s.soll)||s.auch!==undefined&&EIN===String(s.auch))richtig(EIN);else{falsch(EIN);mal()}}
+function taste(t){var s=A.s[I];if(!s||(s.art&&s.art!=='zahl'&&s.art!=='zelle'&&s.art!=='frei')||s.o){if(s&&s.art==='tat'&&!s.knopf&&t==='pr')pruefe();return}ANGEFASST=1;
+  if(t==='pr')return pruefe();if(ROT){EIN='';ROT=0;sag('')}
+  if(t==='weg')EIN=EIN.slice(0,-1);else if(EIN.length<(s.art==='zelle'?String(s.soll).length:6))EIN=(EIN==='0'&&s.art!=='zelle'?'':EIN)+t;
+  if(s.art==='zelle'&&EIN.length===String(s.soll).length)return pruefe();mal()}
+function start(){var v,k=0;do{A=TOOL.neu(LV);v=JSON.stringify(A.p)}while(v===ALT&&k++<50);ALT=v;A.erste=A.s[0].a.split('<br>')[0];if(LV&&A.eins&&!A.term){A.voll=A.s.length;A.alt=A.s;A.eins.immer=1;A.s=[A.eins];A.lin=A.el||[]}I=0;TIPP=0;EIN='';ROT=0;ZEIGT=0;WERT=[];HAK=0;ANGEFASST=0;sag('');$('loesbox').innerHTML='';M.style.minHeight='';PLATZ=0;mal();platz()}
+document.addEventListener('click',function(e){if(Date.now()<SPERRE)return;
+  var b=e.target.closest('button'),s=A.s[I];
+  if(b&&b.dataset.z)return taste(b.dataset.z);
+  if(b&&b.dataset.o){ANGEFASST=1;var w=s.o[+b.dataset.o];if(s.art==='frei'||w===s.soll){if(location.hash==='#test')return richtig(w);b.classList.add('ja');SPERRE=Date.now()+700;setTimeout(function(){richtig(w)},600);return}mal();$('ant').children[+b.dataset.o].classList.add('falsch');falsch(w);return}
+  if(b&&b.dataset.t==='pr')return pruefe();
+  if(b&&b.id==='tipp'){if(s){TIPP++;sag('<b>Tipp:</b> '+(TIPP>1&&s.w?s.w.map(function(x){return /[=+·:<−]|&[lg]t;/.test(x)&&x.length<34?n(x):x}).join('<br>'):(TOOL.allein&&LV&&!s.immer?s.a+' ':'')+s.t))}return}
+  if(b&&b.id==='loesung'){if(!s)return;ANGEFASST=1;ZEIGT=I+1;while(I<A.s.length){var q=A.s[I];WERT[I]=q.art==='frei'?(q.soll===undefined?'':q.soll):q.soll;if(q.zeig)q.zeig();I++}EIN='';ROT=0;sag('');mal();schluss(1);return}
+  if(b&&b.id==='neu'){start();return}
+  if(b&&b.dataset.lv){LV=+b.dataset.lv;start();return}
+  var t=e.target.closest('[data-tat]');if(t&&s&&TOOL.tat){ANGEFASST=1;if(ROT)EIN='';TOOL.tat(t.dataset.tat,s);ROT=0;if(s.art==='tat'&&!s.auto)sag('');mal()}});
+// Tippen und Ziehen im Bild: TOOL.tipp(x,y) bei svg.tippen, TOOL.zieh(x,y,anfang) bei svg.zieh (Koordinaten des Bildes)
+function bildort(e,v){var r=v.getBoundingClientRect(),b=v.viewBox.baseVal;return [(e.clientX-r.left)/r.width*b.width+b.x,(e.clientY-r.top)/r.height*b.height+b.y]}
+document.addEventListener('click',function(e){var v=e.target.closest('svg.tippen'),s=A.s[I];if(!v||!s||Date.now()<SPERRE)return;ANGEFASST=1;var o=bildort(e,v);if(ROT)EIN='';ROT=0;TOOL.tipp(o[0],o[1],s);mal()});
+var ZUG=0;document.addEventListener('pointerdown',function(e){var v=e.target.closest('svg.zieh');if(!v||!A.s[I]||e.target.closest('[data-tat]')||Date.now()<SPERRE)return;var o=bildort(e,v);if(TOOL.zieh(o[0],o[1],1)===false)return;ZUG=1;ANGEFASST=1;if(ROT)EIN='';ROT=0;try{$('werk').setPointerCapture(e.pointerId)}catch(x){}sag('');mal()});
+document.addEventListener('pointermove',function(e){if(!ZUG)return;var v=document.querySelector('svg.zieh');if(!v)return;var o=bildort(e,v);TOOL.zieh(o[0],o[1],0);mal()});
+['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){ZUG=0})});
+document.addEventListener('keydown',function(e){if(/^\d$/.test(e.key))taste(e.key);else if(e.key==='Backspace')taste('weg');else if(e.key==='Enter'){var b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('.ta')&&!MAUS)return;e.preventDefault();var s=A.s[I];if(e.repeat||!s||s.auto&&!s.enter||s.o||Date.now()<SPERRE)return;if(s.art==='tat')pruefe();else taste('pr')}});
+// Enter bestätigt immer die Eingabe, auch wenn vorher mit der Maus auf einen Knopf geklickt wurde
+var MAUS=0;document.addEventListener('pointerdown',function(){MAUS=1},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')MAUS=0},true);
+start();
 
-},
-function(){
-var EC=[[0, 0], [10, 0], [5.0, 12]],HK=3,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
+addEventListener('resize',function(){satzPasst();platz();if($('loesbox').firstChild)passt()});
 
-},
-function(){
-var EC=[[0, 0], [4, 0], [0, 3]],HK=8,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
-
-},
-function(){
-var EC=[[0, 0], [12, 0], [0, 5]],HK=4,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
-
-},
-function(){
-var EC=[[0, 0], [12, 0], [6.0, 8]],HK=4,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
-
-},
-function(){
-var EC=[[0, 0], [8, 0], [4.0, 3]],HK=9,GF=false,EH='cm',BR=true,N=EC.length,L=[],AX=[];
-for(var i=0;i<N;i++){var a=EC[i],b=EC[(i+1)%N],c=EC[(i+2)%N],d=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.atan2(c[1]-b[1],c[0]-b[0]);L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));var w=e-d;while(w<-1e-9)w+=2*Math.PI;AX.push(w)}
-function teile(t){var F=[],x=L[0],y=0,th=0,n=Math.floor((N-1)/2),i,q,al=t*Math.PI/2;
- F.push({m:1,p:[[0,0,0],[x,0,0],[x,0,HK],[0,0,HK]]});
- for(i=1;i<=n;i++){th+=AX[i-1]*(1-t);q=[x+L[i]*Math.cos(th),y+L[i]*Math.sin(th)];F.push({m:1,p:[[x,y,0],[q[0],q[1],0],[q[0],q[1],HK],[x,y,HK]]});x=q[0];y=q[1]}
- x=0;y=0;th=0;for(i=N-1;i>n;i--){th-=AX[i]*(1-t);q=[x-L[i]*Math.cos(th),y-L[i]*Math.sin(th)];F.push({m:1,p:[[q[0],q[1],0],[x,y,0],[x,y,HK],[q[0],q[1],HK]]});x=q[0];y=q[1]}
- if(GF){F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),-e[1]*Math.sin(al)]})});F.push({m:0,p:EC.map(function(e){return [e[0],e[1]*Math.cos(al),HK+e[1]*Math.sin(al)]})})}
- return F}
-function blick(t){var ps=.55*(1-t),ph=.42+(Math.PI/2-.42)*t,cs=Math.cos(ps),sn=Math.sin(ps),cp=Math.cos(ph),sp=Math.sin(ph);
- return function(p){var x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return [x,-(p[1]*cp+z*sp),z*cp-p[1]*sp]}}
-function kasten(F,v){var a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(function(f){f.p.forEach(function(p){var q=v(p);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])})});return [a,b,c,d]}
-var ES=1e9;[0,.25,.5,.75,1].forEach(function(t){var k=kasten(teile(t),blick(t));ES=Math.min(ES,400/(k[2]-k[0]),(BR?225:270)/(k[3]-k[1]))});
-function male(t){var F=teile(t),v=blick(t),k=kasten(F,v),ox=345-(k[0]+k[2])/2*ES,oy=150-(k[1]+k[3])/2*ES;
- F.forEach(function(f){f.q=f.p.map(v);f.t=f.q.reduce(function(a,q){return a+q[2]},0)/f.q.length});F.sort(function(a,b){return b.t-a.t});
- $('koerper').innerHTML=F.map(function(f){return '<polygon points="'+f.q.map(function(q){return (ox+q[0]*ES).toFixed(1)+','+(oy+q[1]*ES).toFixed(1)}).join(' ')+'" fill="'+(f.m?'#d5e3f4':'#fad9b8')+'" fill-opacity=".86" stroke="#24476b" stroke-width="2" stroke-linejoin="round"/>'}).join('');
- var B=null,un=-1e9;F.forEach(function(f){if(f.m)[[0,3],[1,2]].forEach(function(e){var x=(f.q[e[0]][0]+f.q[e[1]][0])/2;if(!B||x<B[0]-1e-6)B=[x,(f.q[e[0]][1]+f.q[e[1]][1])/2]});f.q.forEach(function(q){un=Math.max(un,q[1])})});
- var T=function(x,y,t,c,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="700" fill="'+c+'" text-anchor="'+a+'" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+t+'</text>'};
- $('koerper').innerHTML+=T(ox+k[0]*ES-9,oy+B[1]*ES+6,'hₖ = '+HK+' '+EH,'#1557b0','end');
- if(BR&&t>.97)F.forEach(function(f){if(f.m){var g=f.p,l=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]);$('koerper').innerHTML+=T(ox+(f.q[0][0]+f.q[1][0])/2*ES,oy+un*ES+21,String(+l.toFixed(2)).replace('.',',')+' '+EH,'#111','middle')}})}
-$('klapp').addEventListener('input',function(){male(+this.value/100)});male(0);
-window.pruefR1=function(s){if(+$('klapp').value>=90){window.FN_ANTWORT='';$('klapp').value=100;male(1);fb(s,'<span class="ok">Richtig!</span> Der Mantel ist ein Rechteck.');return true}
- fb(s,'Noch nicht. So gehst du vor:<div class="rw">Schiebe den Regler ganz nach rechts.</div>');return false};
-window.TEST_LOESEN=function(){$('klapp').value=100;male(1)};
-window.nachSchritt=function(n){if(n===1){$('klapp').value=100;male(1)}};
-document.addEventListener('click',function(e){var z=e.target.closest('button[data-z]'),q=e.target.closest('button[data-p]');
- if(z){var s=z.closest('.schritt'),f=s&&s.querySelector('input');if(f&&s.dataset.alt){f.value='';s.dataset.alt=''}}
- if(q){var t=q.closest('.schritt');setTimeout(function(){if(t.querySelector('.fb').textContent.indexOf('Noch nicht')===0)t.dataset.alt='1'},0)}},true);
-
-}][SATZ]();
+if(location.hash==='#test')window.TEST={A:function(){return A},I:function(){return I},TOOL:TOOL,taste:taste,lv:function(x){LV=x;start()}};
 })();
 </script>
-
 </body>
 </html>
