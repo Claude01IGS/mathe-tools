@@ -78,12 +78,12 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .puls{border-color:var(--orange)!important;animation:puls 1.8s ease-in-out infinite}
 @keyframes pulsf{0%,100%{opacity:.35}50%{opacity:1}}
 .mt svg .puls{animation:pulsf 1.8s ease-in-out infinite}
-@media (min-width:560px){.mt.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.mt.mit>*{min-width:0}.mt.mit>.ta{padding-top:24px}}
-@media (max-width:559px){.mt .ta{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.mt .ta .leer{display:none}.mt .lin{font-size:1.08em}.mt .lin .was{min-width:5em}}
+@media (min-width:620px){.mt.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.mt.mit>*{min-width:0}.mt.mit>.ta{padding-top:24px}}
+@media (max-width:619px){.mt .ta{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.mt .ta .leer{display:none}.mt .lin{font-size:1.08em}.mt .lin .was{min-width:5em}}
 @media (max-width:360px){.mt .k{min-width:2.4em}.mt .lin .was{min-width:4.4em}.mt .lin{font-size:.86em}.mt .gi{font-size:1.4em}}
 @media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}.mt .puls{outline:3px solid var(--orange)}}
 
-@media (min-width:560px){.mt .lin>div{min-height:38px}}
+@media (min-width:620px){.mt .lin>div{min-height:38px}}
 .mt .auf{border:2px solid var(--orange);border-left-width:8px;border-radius:10px;background:#fff3dc;padding:6px 12px;font-size:1.12em;line-height:1.35;font-weight:700;margin:0 0 8px}.mt .auf:empty{display:none}
 .mt.mitauf:not(.fertig) .frage{border-color:var(--blau);background:#e9f0f9;font-size:1.04em}
 @keyframes frischb{0%{background:#9cc0ea;transform:translateY(14px);opacity:.2}35%{background:#9cc0ea;transform:none;opacity:1}100%{background:#e9f0f9}}
@@ -103,11 +103,11 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .fb:before{content:"";position:absolute;width:14px;height:14px;background:inherit;border:inherit;border-width:0 0 2px 2px;transform:rotate(45deg);left:-9px;top:14px}
 .mt .fb.da{animation:blase .35s ease-out}
 @keyframes blase{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:none}}
-@media (min-width:560px){
+@media (min-width:620px){
 .mt.mit{grid-template-columns:minmax(0,1fr) 198px;column-gap:18px}.mt .rechts{padding-top:38px;min-width:0}
 }
 @media (min-width:720px){.mt.mit{grid-template-columns:minmax(0,1fr) 226px}.mt .ta{grid-template-columns:repeat(3,68px)}}
-@media (max-width:559px){.mt.mit{display:flex;flex-direction:column}.mt .rechts{display:contents}.mt .rechts .ta{order:2}}
+@media (max-width:619px){.mt.mit{display:flex;flex-direction:column}.mt .rechts{display:contents}.mt .rechts .ta{order:2}}
 .mt .fb.tip.da{animation:hops 1.1s ease-out}
 @keyframes hops{0%{transform:scale(.5);opacity:0}18%{transform:scale(1.06) translateY(-16px);opacity:1}36%{transform:translateY(0)}52%{transform:translateY(-9px)}68%{transform:translateY(0)}82%{transform:translateY(-4px)}100%{transform:none}}
 /* Antworten: groß und blau. Hilfe-Knöpfe: klein, grau, unter einer Linie */
@@ -120,7 +120,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .knoepfe svg{width:18px;height:18px;flex:none}
 .mt.fertig .knoepfe{border-top:0;padding-top:0;margin-top:4px}
 .mt.fertig .knoepfe #neu{background:#dbe8f8;border:2px solid #24476b;border-bottom-width:4px;border-radius:8px;color:#16304b;font-size:1em}
-@media (max-width:559px){.mt .knoepfe svg{display:none}.mt .knoepfe{gap:6px}.mt .knoepfe button{padding:4px 11px}}
+@media (max-width:619px){.mt .knoepfe svg{display:none}.mt .knoepfe{gap:6px}.mt .knoepfe button{padding:4px 11px}}
 
 .mt .fb{width:fit-content;max-width:100%;margin:12px 0 8px;font-size:17px;padding:9px 14px;transform-origin:36px 0}
 .mt .fb:before{transform:rotate(135deg);left:28px;top:-9px}
@@ -139,7 +139,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .ant button,.mt.fertig .knoepfe #neu{border:0;border-radius:10px;background:#cfe1f7;box-shadow:0 3px 0 #9dbce0}
 .mt .ant button.falsch{background:#fbd5d1;box-shadow:0 3px 0 #e2a49d}
 .mt .knoepfe{border-top:0;padding-top:0;margin-top:14px}
-.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{background:#eceff3;padding:4px 9px}@media (min-width:560px){.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{padding:4px 13px}}
+.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{background:#eceff3;padding:4px 9px}@media (min-width:620px){.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{padding:4px 13px}}
 .mt .alt .war{display:none}
 .mt .fbz{display:flex;align-items:flex-end;gap:4px;margin:8px 0 6px}.mt .fbz:has(.fb:empty){display:none}
 .mt .fbz .fb{margin:0;border:0;min-width:0}
@@ -151,12 +151,12 @@ body{padding:6px !important;box-sizing:border-box}
 .mt.fertig .links>.fbz{order:3}
 .mt:has(.fb.rot) .lob{visibility:hidden}
 .mt .ta.nurpr button:not(.pr){opacity:0}
-@media (max-width:559px){.mt .ta.aus{display:none}}
+@media (max-width:619px){.mt .ta.aus{display:none}}
 
 /* Lösung am Ende: Karte, breit rechts an der Stelle der Tasten */
 .mt .loesbox>div{background:#e9f5ec;border-radius:12px;padding:10px 14px;font-size:1.15em;line-height:1.35}.mt .loesbox>.loes{background:#fdeeee}
 .mt .loesbox .n+.n{margin-top:8px}
-@media (min-width:560px){.mt.mit{position:relative}.mt.mit.fertig .loesbox{position:absolute;right:0;top:34px;width:198px;margin:0}}
+@media (min-width:620px){.mt.mit{position:relative}.mt.mit.fertig .loesbox{position:absolute;right:0;top:34px;width:198px;margin:0}}
 @media (min-width:720px){.mt.mit.fertig .loesbox{width:226px}}
 
 /* Szene über der Aufgabe: flach, damit am iPad quer alles sichtbar bleibt */
@@ -203,8 +203,11 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .satz{color:#1d5a35;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap;min-width:0;overflow:hidden}
 .mt .satz.zwei{font-size:15px;line-height:1.13;white-space:normal;overflow:visible}
 .mt:has(.fb.rot) .alt:has(.satz){visibility:hidden}
-@media(max-width:559px){.mt .kopf:has(.satz) .stand{display:none}.mt .alt .lob{font-size:1.1em;padding:2px 10px;margin-right:8px}}
+@media(max-width:619px){.mt .kopf:has(.satz) .stand{display:none}.mt .alt .lob{font-size:1.1em;padding:2px 10px;margin-right:8px}}
 .mt .kopf{min-height:36px}
+
+/* Tablet hochkant im Kurs: erst die Tasten, dann Knöpfe und Tipp. So verschiebt der Tipp die Tasten nicht. */
+@media (min-width:450px) and (max-width:619px){.mt.mit .links{display:contents}.mt.mit .links>.knoepfe,.mt.mit .links>.fb,.mt.mit .links>.fbz,.mt.mit .links>.sdg{order:9!important}.mt.mit .rechts .ta{order:8!important}}
 .mt .werk .rz{background:#2f5d50;border:5px solid #8a5a34;border-radius:8px;color:#fff;padding:10px 6px 2px;max-width:560px}.mt .rz .na{color:#ffe08a!important}.mt .rz b.on{color:#24476b}.mt .rz{display:flex;justify-content:center;gap:12px;font-size:1.9em;font-weight:700;margin:8px 0}.mt .rz>div{text-align:center;min-width:0}.mt .rz .na{font-size:.44em;min-height:2.9em;line-height:1.3;color:#24476b;max-width:6.6em;margin:0 auto}.mt .rz b{display:inline-block;padding:0 .3em;border:3px solid transparent;border-radius:10px}.mt .rz b.on{border-color:#e08a00;background:#fff8ec}@media (max-width:420px){.mt .rz{gap:5px;font-size:1.5em}.mt .rz .na{font-size:.52em}}</style>
 </head>
 <body>
@@ -219,10 +222,10 @@ var AR={plus:['+','Summand','Wert der Summe','Summe','eine Summe'],minus:['−',
 function gen(p){var A={p:p,R:p,pos:[]},S=[],B={plus:'3 + 5 = 8: 8 ist der Wert der Summe.',minus:'9 − 4 = 5: 5 ist der Wert der Differenz.',mal:'3 · 4 = 12: 12 ist der Wert des Produkts.',durch:'12 : 3 = 4: 4 ist der Wert des Quotienten.'};
  function wert(q){return q[0]==='plus'?q[1]+q[2]:q[0]==='minus'?q[1]-q[2]:q[0]==='mal'?q[1]*q[2]:q[1]/q[2]}
  p.forEach(function(q,r){var k=AR[q[0]],e=wert(q),z=q[1]+' '+k[0]+' '+q[2];
-  if(k[1]){var i=q[3],an=q[0]==='plus'?'Faktor':'Summand';A.pos.push([r,i]);S.push({a:'Wie heißt die Zahl '+q[1+i]+' in der Rechnung?',o:misch([k[1],an,k[2]]),soll:k[1],t:'Schau auf das Rechenzeichen.',f:function(x){return x===an?(an==='Faktor'?'Faktoren gibt es nur bei ·.':'Summanden gibt es nur bei +.'):'Das ist der Name für das Ergebnis.'},w:[q[0]==='plus'?'3 + 5: 3 und 5 heißen Summanden.':'3 · 4: 3 und 4 heißen Faktoren.']})}
+  if(k[1]){var i=q[3],an=q[0]==='plus'?'Faktor':'Summand';A.pos.push([r,i]);S.push({a:'Wie heißt die Zahl '+q[1+i]+' in der Rechnung?',o:misch([k[1],an,k[2]]),soll:k[1],t:'Schaue auf das Rechenzeichen.',f:function(x){return x===an?(an==='Faktor'?'Faktoren gibt es nur bei ·.':'Summanden gibt es nur bei +.'):'Das ist der Name für das Ergebnis.'},w:[q[0]==='plus'?'3 + 5: 3 und 5 heißen Summanden.':'3 · 4: 3 und 4 heißen Faktoren.']})}
   A.pos.push([r,2]);var fw=misch(NAM.filter(function(m){return m!==q[0]})).slice(0,2).map(function(m){return AR[m][2]});
   S.push({a:'Wie heißt die Zahl '+n(zz(e))+' in der Rechnung?',o:misch([k[2]].concat(fw)),soll:k[2],t:'Welches Rechenzeichen steht da? Der Name passt dazu.',f:function(x){var m=NAM.filter(function(m){return AR[m][2]===x})[0];return 'Dieser Name gehört zum Zeichen '+AR[m][0]+'.'},w:[B[q[0]]]});
-  if(!k[1]){A.pos.push([r,3]);S.push({a:'Wie heißt der Zahlterm '+n(z)+'?',o:NAM.map(function(m){return AR[m][3]}),soll:k[3],t:'Schau auf das Rechenzeichen.',f:function(x){var m=NAM.filter(function(m){return AR[m][3]===x})[0];return 'So heißt ein Zahlterm mit '+AR[m][0]+'.'},w:[q[0]==='minus'?'9 − 4 hat denselben Namen.':'12 : 3 hat denselben Namen.','Er steckt im Namen vom Ergebnis.']})}});
+  if(!k[1]){A.pos.push([r,3]);S.push({a:'Wie heißt der Zahlterm '+n(z)+'?',o:NAM.map(function(m){return AR[m][3]}),soll:k[3],t:'Schaue auf das Rechenzeichen.',f:function(x){var m=NAM.filter(function(m){return AR[m][3]===x})[0];return 'So heißt ein Zahlterm mit '+AR[m][0]+'.'},w:[q[0]==='minus'?'9 − 4 hat denselben Namen.':'12 : 3 hat denselben Namen.','Er steckt im Namen vom Ergebnis.']})}});
  A.s=S;A.loes=p.map(function(q){var k=AR[q[0]];return q[1]+' '+k[0]+' '+q[2]+' ist '+k[4]+', '+zz(wert(q))+' ist der '+k[2]+'.'});A.wert=wert;return A}
 var TOOL={gen:gen,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([['plus',24,17,0],['minus',41,9,0]])}function r(k){var a,b;for(;;){if(k==='plus'){a=zuf(12,48);b=zuf(11,48)}else if(k==='minus'){a=zuf(31,90);b=zuf(4,28)}else if(k==='mal'){a=zuf(3,9);b=zuf(4,12)}else{b=zuf(3,9);a=b*zuf(3,9)}if(a===b||k==='durch'&&a===b*b)continue;return [k,a,b,zuf(0,1)]}}var m=misch([aus(['plus','mal']),aus(['minus','durch'])]);return gen([r(m[0]),r(m[1])])},
  werk:function(A,I){var P=A.pos[Math.min(I,A.pos.length-1)],q=A.R[P[0]],k=AR[q[0]],da=function(i){return A.pos.some(function(x,j){return j<I&&x[0]===P[0]&&x[1]===i})},fr=!A.s[I],on=function(i){return !fr&&(P[1]===i||P[1]===3&&i<2)?' class="on"':''};
@@ -286,7 +289,7 @@ function mal(){var N=A.s.length,s=A.s[I];if(TOOL.szene&&SZ!==A){SZ=A;$('szene').
   if(FRISCH!==I){if(I&&!ZEIGT&&!(allein&&s)){var F=$('frage');F.classList.remove('frisch');void F.offsetWidth;F.classList.add('frisch')}else $('frage').classList.remove('frisch');FRISCH=I}
   var B=TOOL.werk?TOOL.werk(A,A.voll&&I?A.voll:I):'',K=kopf(I,B),G=K.g;B=K.b;
   $('auf').innerHTML=G;M.classList.toggle('mitauf',!!G);$('werk').innerHTML=B+linien();
-  if(innerWidth>=560)document.querySelectorAll('#werk svg').forEach(function(v){var b=v.viewBox.baseVal;if(b.height>40)v.style.maxWidth=Math.round(260*b.width/b.height)+'px'});
+  if(innerWidth>=620)document.querySelectorAll('#werk svg').forEach(function(v){var b=v.viewBox.baseVal;if(b.height>40)v.style.maxWidth=Math.round(260*b.width/b.height)+'px'});
   var h='';if(s&&s.o)h=s.o.map(function(o,i){return '<button type="button" data-o="'+i+'"'+(!ANGEFASST&&!I&&s.puls?' class="puls"':'')+'>'+o+'</button>'}).join('');
   else if(s&&s.art==='tat'&&!s.auto)h='<button type="button" data-t="pr">'+(s.knopf||'Enter')+'</button>';
   if(!s&&TOOL.allein)h='<button type="button" data-lv="0">Noch einmal mit Hilfe</button><button type="button" data-lv="1">'+(LV?'Noch einmal allein':'Ich probiere es allein')+'</button>';
