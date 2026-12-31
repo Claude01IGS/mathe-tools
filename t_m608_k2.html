@@ -78,12 +78,12 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .puls{border-color:var(--orange)!important;animation:puls 1.8s ease-in-out infinite}
 @keyframes pulsf{0%,100%{opacity:.35}50%{opacity:1}}
 .mt svg .puls{animation:pulsf 1.8s ease-in-out infinite}
-@media (min-width:560px){.mt.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.mt.mit>*{min-width:0}.mt.mit>.ta{padding-top:24px}}
-@media (max-width:559px){.mt .ta{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.mt .ta .leer{display:none}.mt .lin{font-size:1.08em}.mt .lin .was{min-width:5em}}
+@media (min-width:620px){.mt.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.mt.mit>*{min-width:0}.mt.mit>.ta{padding-top:24px}}
+@media (max-width:619px){.mt .ta{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.mt .ta .leer{display:none}.mt .lin{font-size:1.08em}.mt .lin .was{min-width:5em}}
 @media (max-width:360px){.mt .k{min-width:2.4em}.mt .lin .was{min-width:4.4em}.mt .lin{font-size:.86em}.mt .gi{font-size:1.4em}}
 @media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}.mt .puls{outline:3px solid var(--orange)}}
 
-@media (min-width:560px){.mt .lin>div{min-height:38px}}
+@media (min-width:620px){.mt .lin>div{min-height:38px}}
 .mt .auf{border:2px solid var(--orange);border-left-width:8px;border-radius:10px;background:#fff3dc;padding:6px 12px;font-size:1.12em;line-height:1.35;font-weight:700;margin:0 0 8px}.mt .auf:empty{display:none}
 .mt.mitauf:not(.fertig) .frage{border-color:var(--blau);background:#e9f0f9;font-size:1.04em}
 @keyframes frischb{0%{background:#9cc0ea;transform:translateY(14px);opacity:.2}35%{background:#9cc0ea;transform:none;opacity:1}100%{background:#e9f0f9}}
@@ -103,11 +103,11 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .fb:before{content:"";position:absolute;width:14px;height:14px;background:inherit;border:inherit;border-width:0 0 2px 2px;transform:rotate(45deg);left:-9px;top:14px}
 .mt .fb.da{animation:blase .35s ease-out}
 @keyframes blase{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:none}}
-@media (min-width:560px){
+@media (min-width:620px){
 .mt.mit{grid-template-columns:minmax(0,1fr) 198px;column-gap:18px}.mt .rechts{padding-top:38px;min-width:0}
 }
 @media (min-width:720px){.mt.mit{grid-template-columns:minmax(0,1fr) 226px}.mt .ta{grid-template-columns:repeat(3,68px)}}
-@media (max-width:559px){.mt.mit{display:flex;flex-direction:column}.mt .rechts{display:contents}.mt .rechts .ta{order:2}}
+@media (max-width:619px){.mt.mit{display:flex;flex-direction:column}.mt .rechts{display:contents}.mt .rechts .ta{order:2}}
 .mt .fb.tip.da{animation:hops 1.1s ease-out}
 @keyframes hops{0%{transform:scale(.5);opacity:0}18%{transform:scale(1.06) translateY(-16px);opacity:1}36%{transform:translateY(0)}52%{transform:translateY(-9px)}68%{transform:translateY(0)}82%{transform:translateY(-4px)}100%{transform:none}}
 /* Antworten: groß und blau. Hilfe-Knöpfe: klein, grau, unter einer Linie */
@@ -120,7 +120,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .knoepfe svg{width:18px;height:18px;flex:none}
 .mt.fertig .knoepfe{border-top:0;padding-top:0;margin-top:4px}
 .mt.fertig .knoepfe #neu{background:#dbe8f8;border:2px solid #24476b;border-bottom-width:4px;border-radius:8px;color:#16304b;font-size:1em}
-@media (max-width:559px){.mt .knoepfe svg{display:none}.mt .knoepfe{gap:6px}.mt .knoepfe button{padding:4px 11px}}
+@media (max-width:619px){.mt .knoepfe svg{display:none}.mt .knoepfe{gap:6px}.mt .knoepfe button{padding:4px 11px}}
 
 .mt .fb{width:fit-content;max-width:100%;margin:12px 0 8px;font-size:17px;padding:9px 14px;transform-origin:36px 0}
 .mt .fb:before{transform:rotate(135deg);left:28px;top:-9px}
@@ -139,7 +139,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .ant button,.mt.fertig .knoepfe #neu{border:0;border-radius:10px;background:#cfe1f7;box-shadow:0 3px 0 #9dbce0}
 .mt .ant button.falsch{background:#fbd5d1;box-shadow:0 3px 0 #e2a49d}
 .mt .knoepfe{border-top:0;padding-top:0;margin-top:14px}
-.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{background:#eceff3;padding:4px 9px}@media (min-width:560px){.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{padding:4px 13px}}
+.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{background:#eceff3;padding:4px 9px}@media (min-width:620px){.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{padding:4px 13px}}
 .mt .alt .war{display:none}
 .mt .fbz{display:flex;align-items:flex-end;gap:4px;margin:8px 0 6px}.mt .fbz:has(.fb:empty){display:none}
 .mt .fbz .fb{margin:0;border:0;min-width:0}
@@ -151,12 +151,12 @@ body{padding:6px !important;box-sizing:border-box}
 .mt.fertig .links>.fbz{order:3}
 .mt:has(.fb.rot) .lob{visibility:hidden}
 .mt .ta.nurpr button:not(.pr){opacity:0}
-@media (max-width:559px){.mt .ta.aus{display:none}}
+@media (max-width:619px){.mt .ta.aus{display:none}}
 
 /* Lösung am Ende: Karte, breit rechts an der Stelle der Tasten */
 .mt .loesbox>div{background:#e9f5ec;border-radius:12px;padding:10px 14px;font-size:1.15em;line-height:1.35}.mt .loesbox>.loes{background:#fdeeee}
 .mt .loesbox .n+.n{margin-top:8px}
-@media (min-width:560px){.mt.mit{position:relative}.mt.mit.fertig .loesbox{position:absolute;right:0;top:34px;width:198px;margin:0}}
+@media (min-width:620px){.mt.mit{position:relative}.mt.mit.fertig .loesbox{position:absolute;right:0;top:34px;width:198px;margin:0}}
 @media (min-width:720px){.mt.mit.fertig .loesbox{width:226px}}
 
 /* Szene über der Aufgabe: flach, damit am iPad quer alles sichtbar bleibt */
@@ -203,8 +203,11 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .satz{color:#1d5a35;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap;min-width:0;overflow:hidden}
 .mt .satz.zwei{font-size:15px;line-height:1.13;white-space:normal;overflow:visible}
 .mt:has(.fb.rot) .alt:has(.satz){visibility:hidden}
-@media(max-width:559px){.mt .kopf:has(.satz) .stand{display:none}.mt .alt .lob{font-size:1.1em;padding:2px 10px;margin-right:8px}}
+@media(max-width:619px){.mt .kopf:has(.satz) .stand{display:none}.mt .alt .lob{font-size:1.1em;padding:2px 10px;margin-right:8px}}
 .mt .kopf{min-height:36px}
+
+/* Tablet hochkant im Kurs: erst die Tasten, dann Knöpfe und Tipp. So verschiebt der Tipp die Tasten nicht. */
+@media (min-width:450px) and (max-width:619px){.mt.mit .links{display:contents}.mt.mit .links>.knoepfe,.mt.mit .links>.fb,.mt.mit .links>.fbz,.mt.mit .links>.sdg{order:9!important}.mt.mit .rechts .ta{order:8!important}}
 .mt .wt{border-collapse:collapse;font-size:1.1em;font-weight:700;margin:4px 0 0}.mt .wt td{border:1.5px solid #24476b;height:46px;padding:2px 8px;text-align:center;min-width:52px}.mt .wt td:first-child{background:#eef3f9}.mt .wt .k{height:1.7em}.mt .gl{font-size:1.15em;font-weight:700;color:#24476b;min-height:1.5em}@media (max-width:400px){.mt .wt td{min-width:0;padding:2px 5px}}</style>
 </head>
 <body>
@@ -219,7 +222,7 @@ body{padding:6px !important;box-sizing:border-box}
 function dez(c){return (c/100).toFixed(2).replace('.',',')}
 function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,B=434-L-14,T=30,H=190,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
  for(i=0;i<=xm+1e-6;i+=fx||xs)h+='<path d="M'+X(i)+' '+Y(y0)+' V'+Y(ym)+'" stroke="#d5dde6"/>';for(i=y0;i<=ym+1e-6;i+=fy||ys)h+='<path d="M'+X(0)+' '+Y(i)+' H'+X(xm)+'" stroke="#d5dde6"/>';
- for(i=0;i<=xm;i+=xs)h+='<text x="'+X(i)+'" y="'+(T+H+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';for(i=y0;i<=ym;i+=ys)h+='<text x="'+(L-7)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+zz(i)+'</text>';
+ for(i=0;i<=xm;i+=xs)h+='<text x="'+X(i)+'" y="'+(T+H+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';for(i=y0;i<=ym;i+=ys)h+='<text x="'+(L-22)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+zz(i)+'</text>';
  h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="446" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
  return {h:h,X:X,Y:Y,x:function(p){return (p-L)/B*xm},y:function(p){return (T+H-p)/H*(ym-y0)+y0}}}
 function lin(a,b,c,d,f,w,z){return '<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+f+'" stroke-width="'+(w||4)+'" stroke-linecap="round"'+(z?' stroke-dasharray="6 6"':'')+'/>'}
@@ -231,7 +234,7 @@ var BL='#1557b0',GN='#2e7d4f',OR='#e08a00',RT='#c62828';
 function gen(p){var M=p[0],b=p[1],A={p:p,h:4,auf:'Akku laden: '+n(b+' kWh')+', jede Stunde '+n(M+' kWh')+' mehr'},y=function(k){return k*M+b},G='y = '+M+'x + '+b;A.G=G;
  function st(k){var s=y(k);return {a:'Berechne y für x = '+k+'.',soll:s,t:k?'Rechne zuerst '+n(M+' · '+k)+', dann plus '+b+'.':'Eine Zahl mal 0 ist 0.',w:['y = '+M+' · '+k+' + '+b],f:(k?[[k*M,'Es kommen noch '+b+' dazu.'],[k*b+M,'Du hast die beiden Zahlen vertauscht.'],[(M+b)*k,'Die '+b+' kommen nur einmal dazu.'],[b,'Das ist y für x = 0.'],[M+k+b,'Rechne '+n(M+' · '+k)+', nicht '+n(M+' + '+k)+'.']]:[[0,'Der Teil mit x ist 0. Es kommen noch '+b+' dazu.'],[M,'So viel kommt pro Stunde dazu. Setze x = 0 ein.'],[M+b,'Das wäre x = 1. Setze x = 0 ein.']]).concat(k===2?[[M+b,'Das ist y für x = 1.']]:k===1?[[2*M+b,'Das wäre x = 2.']]:[])}}
  A.s=[st(0),st(1),st(2),{a:'Wo liegt der Punkt bei x = 3?<br><span class="kl">Ziehe ihn auf die richtige Höhe.</span>',immer:1,art:'tat',soll:'x',t:'Alle Punkte liegen auf einer Geraden. Oder rechne den Wert aus.',w:['y = '+M+' · 3 + '+b,M+' · 3 = '+3*M],pruef:function(){return Math.abs(A.h-y(3))<=1||{h:A.h}},f:function(v){return v.h===3*M?'Dein Punkt liegt bei '+n(M+' · 3')+'. Es kommen noch '+b+' dazu.':'Dein Punkt liegt zu '+(v.h<y(3)?'tief':'hoch')+'. Er muss mit den anderen auf einer Geraden liegen.'},zeig:function(){A.h=y(3)},ok:function(){A.h=y(3);return 'Alle vier Punkte liegen auf einer Geraden.'}},
-  {a:'Wo beginnt der Graph auf der y-Achse?',immer:1,o:['0',String(M),String(b)],soll:String(b),t:'Schau auf den Punkt bei x = 0.',f:function(v){return v==='0'?'Auch bei x = 0 ist schon etwas im Akku.':'So viel kommt pro Stunde dazu. Schau auf den Punkt bei x = 0.'},w:['x = 0: y = ?']}];
+  {a:'Wo beginnt der Graph auf der y-Achse?',immer:1,o:['0',String(M),String(b)],soll:String(b),t:'Schaue auf den Punkt bei x = 0.',f:function(v){return v==='0'?'Auch bei x = 0 ist schon etwas im Akku.':'So viel kommt pro Stunde dazu. Schaue auf den Punkt bei x = 0.'},w:['x = 0: y = ?']}];
  A.allein='Fülle die Tabelle aus.';A.ende='Der Graph beginnt bei '+b+'. Die Zahl steht auch in der Gleichung.';A.loes=[1,2,3].map(function(k){return M+' · '+k+' + '+b+' = '+y(k)});return A}
 var TOOL={gen:gen,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([2,8])}for(;;){var M=zuf(2,3),b=zuf(4,11);if(3*M+b>19||M===b||2*M===b)continue;return gen([M,b])}},
  zieh:function(x,y){if(I!==3)return false;var K=kos(3,1,0,20,4,'','');A.h=Math.max(0,Math.min(20,Math.round(K.y(y))))},
@@ -296,7 +299,7 @@ function mal(){var N=A.s.length,s=A.s[I];if(TOOL.szene&&SZ!==A){SZ=A;$('szene').
   if(FRISCH!==I){if(I&&!ZEIGT&&!(allein&&s)){var F=$('frage');F.classList.remove('frisch');void F.offsetWidth;F.classList.add('frisch')}else $('frage').classList.remove('frisch');FRISCH=I}
   var B=TOOL.werk?TOOL.werk(A,A.voll&&I?A.voll:I):'',K=kopf(I,B),G=K.g;B=K.b;
   $('auf').innerHTML=G;M.classList.toggle('mitauf',!!G);$('werk').innerHTML=B+linien();
-  if(innerWidth>=560)document.querySelectorAll('#werk svg').forEach(function(v){var b=v.viewBox.baseVal;if(b.height>40)v.style.maxWidth=Math.round(260*b.width/b.height)+'px'});
+  if(innerWidth>=620)document.querySelectorAll('#werk svg').forEach(function(v){var b=v.viewBox.baseVal;if(b.height>40)v.style.maxWidth=Math.round(260*b.width/b.height)+'px'});
   var h='';if(s&&s.o)h=s.o.map(function(o,i){return '<button type="button" data-o="'+i+'"'+(!ANGEFASST&&!I&&s.puls?' class="puls"':'')+'>'+o+'</button>'}).join('');
   else if(s&&s.art==='tat'&&!s.auto)h='<button type="button" data-t="pr">'+(s.knopf||'Enter')+'</button>';
   if(!s&&TOOL.allein)h='<button type="button" data-lv="0">Noch einmal mit Hilfe</button><button type="button" data-lv="1">'+(LV?'Noch einmal allein':'Ich probiere es allein')+'</button>';
