@@ -332,7 +332,7 @@ function fa(c,x){return '<span class="ein'+c+'">'+x+'</span>'}
 function gen(p){var t=p[0],n0=p[1],w=p[2],d=n0-t,e=100/n0,P=t*e;
  var S=[{a:'Wie oft trifft '+w+' das Tor?',soll:t,t:'Ein Block mit Querstrich sind 5 Striche.',f:[[d,'Das sind die Schüsse daneben.'],[n0,'Das sind alle Schüsse.']],w:['Zähle zuerst die Fünfer-Blöcke.'],ok:'Das ist die absolute Häufigkeit.'},
   {a:'Wie viele Schüsse sind es insgesamt?',soll:n0,t:'Addiere „Tor“ und „daneben“.',f:[[d,'Das sind nur die Schüsse daneben.'],[t,'Das sind nur die Tore.']],w:[t+' + '+d+' = ?']},
-  {a:'Erweitere den Bruch auf Hundertstel. Welche Zahl steht oben?',soll:P,t:'Aus '+n0+' soll 100 werden. Multipliziere oben und unten mit derselben Zahl.',f:[[t,'Das ist der alte Zähler. Multipliziere ihn auch.'],[Math.round(100*t/d),'Teile durch alle Schüsse, nicht durch die Schüsse daneben.'],[100-P,'Das ist der Anteil der Schüsse daneben.']],w:['100 : '+n0+' = '+e,t+' · '+e+' = ?'],ok:'Du erweiterst mit '+e+'.'},
+  {a:'Erweitere den Bruch auf Hundertstel. Wie heißt der Zähler?',soll:P,t:'Aus '+n0+' soll 100 werden. Multipliziere Zähler und Nenner mit derselben Zahl.',f:[[t,'Das ist der alte Zähler. Multipliziere ihn auch.'],[Math.round(100*t/d),'Teile durch alle Schüsse, nicht durch die Schüsse daneben.'],[100-P,'Das ist der Anteil der Schüsse daneben.']],w:['100 : '+n0+' = '+e,t+' · '+e+' = ?'],ok:'Du erweiterst mit '+e+'.'},
   {a:'Wie groß ist die relative Häufigkeit der Tore in Prozent?',soll:P,t:'Hundertstel sind Prozent.',f:[[t,'Das ist die absolute Häufigkeit. Gesucht ist der Anteil in Prozent.'],[100-P,'Das ist der Anteil der Schüsse daneben.']],w:['Lies den Zähler vom Hundertstel-Bruch ab.']}];
  return {p:p,s:S,lin:['Tore: '+fa(1,'{0}'),'Schüsse insgesamt: '+fa(2,'{1}'),br(fa(1,'[0]'),fa(2,'[1]'))+' = '+br('{2}','100')+' = {3} %'],auf:w+' schießt auf das Tor. Du führst die Strichliste.',ende:P+' % der Schüsse sind Tore.',loes:[br(t,n0)+' = '+br(P,100)+' = '+P+' %']}}
 function strich(k,x,y){var h='',i,X=x;for(i=1;i<=k;i++){if(i%5===0){h+='<path d="M'+(X-29)+' '+(y+20)+'L'+(X+1)+' '+(y+4)+'"/>';X+=14}else{h+='<path d="M'+X+' '+y+'v24"/>';X+=7}}return h}
@@ -340,7 +340,8 @@ function strich(k,x,y){var h='',i,X=x;for(i=1;i<=k;i++){if(i%5===0){h+='<path d=
 function alleinA(A){var t=A.p[0],n0=A.p[1],d=n0-t,g=t,x=n0,y;while(x){y=g%x;g=x;x=y}
  var f1=[[d,'Das sind die Schüsse daneben.'],[n0,'Das sind alle Schüsse. Sie gehören in den Nenner.']],f2=[[d,'Das sind nur die Schüsse daneben.'],[t,'Das sind nur die Tore.']];
  if(g>1){f1.push([t/g,'Kürze noch nicht.']);f2.push([n0/g,'Kürze noch nicht.'])}
- A.s=[{a:'Wie heißt der Bruch für die relative Häufigkeit der Tore? Beginne mit dem Zähler.',immer:1,soll:t,t:'Der Zähler steht oben. Zähle die Tore.',f:f1},
+ A.auf='Luis schießt auf das Tor. Wie groß ist die relative Häufigkeit der Tore in Prozent?';
+ A.s=[{a:'Schreibe zuerst den Bruch. Welche Zahl steht im Zähler?',immer:1,soll:t,t:'Der Zähler steht oben. Zähle die Tore.',f:f1},
   {a:'Welche Zahl steht im Nenner?',immer:1,soll:n0,t:'Der Nenner steht unten. Zähle alle Schüsse.',f:f2},
   {a:A.s[2].a,immer:1,soll:A.s[2].soll,t:A.s[2].t,f:A.s[2].f,w:A.s[2].w,ok:A.s[2].ok},
   {a:'Wie viel Prozent sind das?',immer:1,soll:A.s[3].soll,t:A.s[3].t,f:A.s[3].f,w:A.s[3].w}];
