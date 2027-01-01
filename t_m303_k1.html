@@ -251,6 +251,7 @@ body{padding:6px !important;box-sizing:border-box}
 .mt .hinw{width:fit-content;max-width:100%;font-size:17px;font-weight:700;line-height:1.25;color:#1d5a35;background:#cfeed7;border-radius:8px;padding:5px 12px;margin:6px 0 2px}
 .mt.fertig .erg,.mt.fertig .gi .q i.r{color:#111;background:#cfeed7;border-radius:6px}
 .mt.fertig table .erg,.mt.fertig .erg:not(.lin .erg){padding:1px 5px}
+.mt .lin>div:has(.br)+div{margin-top:10px}
 .mt .lin{font-size:1.35em}.mt .ge{background:#eef3f9;border-radius:10px;padding:6px 12px;margin-bottom:4px}</style>
 </head>
 <body>
@@ -415,7 +416,7 @@ function platz(){if(document.querySelector('.links').classList.contains('sprech'
 function halten(){var f=$('frage'),L=document.querySelector('.links');f.style.minHeight='';f.style.marginBottom='';$('auf').style.marginBottom='';var k=document.querySelector('.kopf');k.style.marginBottom='';if(PLATZ&&L.classList.contains('sprech')&&A.s[I]&&$('auf').offsetHeight)$('auf').style.marginBottom=Math.max(0,PLATZ-$('auf').offsetHeight)+8+'px';if(!PLATZ||L.classList.contains('sprech'))return;var d=PLATZ-hoch();if(!A.s[I]&&d<-1)L.classList.add('gitter');if(!A.s[I]&&L.classList.contains('gitter')){d=PLATZ-$('auf').offsetHeight;if(d>0){if($('auf').offsetHeight)$('auf').style.marginBottom=(d+8)+'px';else k.style.marginBottom=(d+12)+'px'}return}if(d>0){if(A.s[I])f.style.minHeight=(f.offsetHeight+d)+'px';else f.style.marginBottom=(parseFloat(getComputedStyle(f).marginBottom)+d)+'px'}}
 function mal(){var N=A.s.length,s=A.s[I];if(TOOL.szene&&SZ!==A){SZ=A;$('szene').innerHTML=TOOL.szene(A.p)}if(TOOL.szBis)$('szene').style.display=s&&I>=TOOL.szBis?'none':'';M.classList.toggle('fertig',!s);
   var allein=TOOL.allein&&LV;$('stand').textContent=(TOOL.allein?(LV?'Allein':'Mit Hilfe')+(LV&&s?'':' · '):'')+(ZEIGT?'Lösung':s?(TOOL.allein&&LV?'':'Schritt '+(I+1)+' von '+N):'Geschafft!');
-  $('frage').innerHTML=s?ohneAuf(allein&&!s.immer?A.allein:s.a):(ZEIGT?'Vergleiche mit deiner Rechnung.':'<span class="ok">✓</span> '+(A.ende||(A.voll?'Richtig gerechnet!':'Alle Schritte sind richtig.')));
+  $('frage').innerHTML=s?ohneAuf(allein&&!s.immer?A.allein:s.a):(ZEIGT?A.zende||A.ende||'Vergleiche mit deiner Rechnung.':'<span class="ok">✓</span> '+(A.ende||(A.voll?'Richtig gerechnet!':'Alle Schritte sind richtig.')));
   // Die letzte Frage bleibt abgehakt stehen, die neue kommt darunter dazu und leuchtet kurz auf
   var v=!ZEIGT&&s&&I?A.s[I-1]:0;$('alt').innerHTML=v||!s&&!ZEIGT?'<span class="lob'+(FRISCH!==I?' neu':'')+'">✓ '+(!s?'Alles richtig!':v.art==='frei'||v.frei?'Gemerkt':'Richtig!')+'</span>'+(HAK&&HAK.i===I-1&&HAK.t?'<span class="satz'+(FRISCH!==I?' neu':'')+'" role="status">'+HAK.t+'</span>':'')+(v&&!allein?'<span class="war">'+ohneAuf(v.a).replace(/<span class="kl">.*$/,'').replace(/<br>/g,' ')+'</span>':''):'';
   if(FRISCH!==I){if(I&&!ZEIGT&&!(allein&&s)){var F=$('frage');F.classList.remove('frisch');void F.offsetWidth;F.classList.add('frisch')}else $('frage').classList.remove('frisch');FRISCH=I}
@@ -457,6 +458,7 @@ function probe(z){var m=z.replace(/&nbsp;|&#8239;|\s/g,' ').match(/^([\d ]+) ([+
 function schluss(rot){if(!rot&&A.ohne&&!A.voll)return;var d=document.createElement('div'),w=glatt(($('werk').innerText||'')+' '+$('frage').innerText),pb=A.loes.indexOf('Probe:'),g=document.querySelector('#werk .gi');
   var r=A.loes.filter(function(l,i){d.innerHTML=l;var t=glatt(d.innerText||d.textContent);if(d.querySelector('.br'))return 1;if(w.indexOf(t)>=0)return 0;var e=t.match(/^[\d+\-·:]+=(\d+)$/);return !(g&&(pb<0||i<pb)&&e&&w.indexOf(e[1])>=0)});
   if(A.voll&&r.length)r=A.eloes||A.loes;else if(r.length&&A.loes.join('').indexOf('border-left')>0)r=A.loes; // Umformung immer vollständig zeigen
+  else if(r.length&&r.length<A.loes.length&&pb<0&&/=\s*[\d\s\u202f]+$/.test(A.loes[A.loes.length-1])&&r.indexOf(A.loes[A.loes.length-1])<0)r=A.loes; // nie nur ein Zwischenschritt ohne das Ergebnis
   r=r.map(function(z){return z.replace(/\w*\(\d+ \| \d+\)/g,'<span style="white-space:nowrap">$&</span>')});$('loesbox').innerHTML=r.length?'<div class="'+(rot?'loes':'gut')+'">'+r.map(function(z,i){return i&&r[i-1]==='Probe:'&&probe(z)||n(z)}).join('')+'</div>':'';passt()}
 // Die Lösung steht am Ende rechts, wo vorher die Tasten waren (schmal: unter dem Bild). Sätze dürfen umbrechen, Rechnungen werden notfalls kleiner.
 // Lösungskarte unten neben die Zeilen mit dem Haken stellen (sonst neben Rechnung, Tabelle oder Gleichung), nicht oben in die Ecke. Passt sie nicht daneben oder ist es die Tafel, steht sie darunter.
@@ -479,7 +481,9 @@ function pruefe(){var s=A.s[I];if(!s)return;
   if(s.art==='tat'){var r=s.pruef();if(r===true)richtig(s.soll);else if(r&&r.leer)sag(r.leer);else falsch(r);return}
   if(EIN===''){sag('Tippe zuerst eine Zahl ein.');return}if(ROT)return;
   if(s.art==='frei'){if(s.pruef&&s.pruef(+EIN)!==true){sag(s.pruef(+EIN));ROT=1;mal();return}richtig(EIN);return}
-  if(EIN===String(s.soll)||s.auch!==undefined&&EIN===String(s.auch))richtig(EIN);else{falsch(EIN);mal()}}
+  if(EIN===String(s.soll)||s.auch!==undefined&&EIN===String(s.auch))richtig(EIN);else if(TOOL.allein&&LV&&spaeter(EIN)){sag('<b>Die Zahl stimmt.</b> Fülle aber zuerst das orange Kästchen aus.');EIN='';mal()}else{falsch(EIN);mal()}}
+// „Allein“: Das Kind hat im Kopf weitergerechnet und gibt schon ein späteres Ergebnis ein. Das ist kein Fehler.
+function spaeter(v){return A.s[I].art!=='zelle'&&A.s.some(function(s,i){return i>I&&!s.o&&(!s.art||s.art==='zahl')&&String(s.soll)===v})}
 function taste(t){var s=A.s[I];if(!s||(s.art&&s.art!=='zahl'&&s.art!=='zelle'&&s.art!=='frei')||s.o){if(s&&s.art==='tat'&&!s.knopf&&t==='pr')pruefe();return}ANGEFASST=1;
   if(t==='pr')return pruefe();if(ROT){EIN='';ROT=0;sag('')}
   if(t==='weg')EIN=EIN.slice(0,-1);else if(EIN.length<(s.art==='zelle'?String(s.soll).length:6))EIN=(EIN==='0'&&s.art!=='zelle'?'':EIN)+t;
