@@ -262,15 +262,16 @@ body{padding:6px !important;box-sizing:border-box}
 <script>
 (function(){
 /*{"titel":"Linear oder proportional","blase":"Wie groß ist jede Stufe? Rechne und schau in den Graphen.","sdg":"7","css":".mt .wt{border-collapse:collapse;font-size:1.1em;font-weight:700;margin:4px 0 0}.mt .wt td{border:1.5px solid #24476b;height:46px;padding:2px 8px;text-align:center;min-width:52px}.mt .wt td:first-child{background:#eef3f9}.mt .wt .k{height:1.7em}.mt .gl{font-size:1.15em;font-weight:700;color:#24476b;min-height:1.5em}@media (max-width:400px){.mt .wt td{min-width:0;padding:2px 5px}}"}*/
-// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); K.h, K.X, K.Y, K.x (zurück), K.y
+// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); feinX und feinY = Wert je Kästchen, die Kästchen sind immer quadratisch (F2m); K.h, K.X, K.Y, K.x (zurück), K.y
 function dez(c){return (c/100).toFixed(2).replace('.',',')}
-function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,B=434-L-14,T=30,H=190,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
+function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,U=220,nx=xm/(fx||xs),ny=(ym-y0)/(fy||ys),C=Math.min((434-L-14)/nx,190/ny),B=C*nx,H=C*ny,T=U-H,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
  for(i=0;i<=xm+1e-6;i+=fx||xs)h+='<path d="M'+X(i)+' '+Y(y0)+' V'+Y(ym)+'" stroke="#d5dde6"/>';for(i=y0;i<=ym+1e-6;i+=fy||ys)h+='<path d="M'+X(0)+' '+Y(i)+' H'+X(xm)+'" stroke="#d5dde6"/>';
  for(i=0;i<=xm;i+=xs)h+='<text x="'+X(i)+'" y="'+(T+H+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';for(i=y0;i<=ym;i+=ys)h+='<text x="'+(L-22)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+zz(i)+'</text>';
- h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="446" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
+ h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="'+Math.max(L+B+12,L+xn.length*8.5)+'" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
  return {h:h,X:X,Y:Y,x:function(p){return (p-L)/B*xm},y:function(p){return (T+H-p)/H*(ym-y0)+y0}}}
 function lin(a,b,c,d,f,w,z){return '<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+f+'" stroke-width="'+(w||4)+'" stroke-linecap="round"'+(z?' stroke-dasharray="6 6"':'')+'/>'}
-function pkt(x,y,f,r,puls){return (puls&&!ANGEFASST?'<circle class="puls" cx="'+x+'" cy="'+y+'" r="'+((r||7)+7)+'" fill="none" stroke="#e08a00" stroke-width="4"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(r||7)+'" fill="'+f+'" stroke="#fff" stroke-width="2"/>'}
+// Punkte sind immer Kreuze, nie Kreise, auch nicht zum Ziehen (Regel F2k); f = Farbe, r = halbe Breite
+function krz(x,y,f,r){r=r||7;var d='M'+(x-r)+' '+(y-r)+' l'+2*r+' '+2*r+' M'+(x-r)+' '+(y+r)+' l'+2*r+' '+(-2*r);return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+f+'" stroke-width="3.2" stroke-linecap="round"/>'}
 function tx(x,y,t,f,an){return '<text x="'+x+'" y="'+y+'" font-size="17" font-weight="700" fill="'+f+'" text-anchor="'+(an||'start')+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
 function bild(K,h,zieh,alt){return '<svg class="'+(zieh?'zieh':'')+'" viewBox="0 0 450 266" role="img" aria-label="'+alt+'">'+K.h+h+'</svg>'}
 var BL='#1557b0',GN='#2e7d4f',OR='#e08a00',RT='#c62828';
@@ -282,10 +283,10 @@ function gen(p){var D=p[0],b=p[1],w=[b,b+D[0],b+D[0]+D[1],b+D[0]+D[1]+D[2]],g=D[
  A.lin=['Stufen: {0} €, {1} €, {2} €'];A.loes=g?['Alle Stufen sind gleich hoch: Gerade','Bei 0 kWh: '+b+' €',so]:['Die Stufen sind verschieden hoch.',so];
  A.el=[];A.eins={a:'Wie ist der Zusammenhang?',o:O,soll:so,t:'Berechne die Stufen. Schaue dann auf 0 kWh.',f:A.s[4].f,w:['gleiche Stufen: linear','und Start bei (0 | 0): proportional']};A.imm=1;A.weg=['Stufen: {0} €, {1} €, {2} €','auf einer Geraden: {3}','also: {4}'];A.ende='Der Zusammenhang ist '+so+'.';return A}
 var TOOL={gen:gen,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;TOOL.l=1;return gen([[15,15,15],12])}var k;do{k=zuf(0,2)}while(k===TOOL.l);TOOL.l=k;for(;;){var s=zuf(9,18),b=k===0?0:zuf(4,16),D=k<2?[s,s,s]:aus([[s+6,s,s-4],[s-5,s,s+6],[s,s,s+7],[s+7,s,s]]);if(k===2&&Math.random()<.4)b=0;if(b+D[0]+D[1]+D[2]>68||b===s)continue;return gen([D,b])}},
- werk:function(A,I){if(!A.voll)A.lin=I>2?[]:['Stufen: {0} €, {1} €, {2} €'];var w=A.w,K=kos(200,50,0,70,10,'Verbrauch in kWh','Kosten in €',50,10),h='',i;if(I>3&&A.g)h+=lin(K.X(0),K.Y(w[0]),K.X(150),K.Y(w[3]),BL);
+ werk:function(A,I){if(!A.voll)A.lin=I>2?[]:['Stufen: {0} €, {1} €, {2} €'];var w=A.w,K=kos(200,50,0,70,10,'Verbrauch in kWh','Kosten in €',25,10),h='',i;if(I>3&&A.g)h+=lin(K.X(0),K.Y(w[0]),K.X(150),K.Y(w[3]),BL);
   for(i=0;i<3;i++)if(I>i)h+='<path d="M'+K.X(50*i)+' '+K.Y(w[i])+' H'+K.X(50*i+50)+' V'+K.Y(w[i+1])+'" fill="none" stroke="'+GN+'" stroke-width="3"/>'+tx(K.X(50*i+50)+9,(K.Y(w[i])+K.Y(w[i+1]))/2+6,'+ '+(w[i+1]-w[i]),GN);
   if(I<3&&!A.voll)h+='<path d="M'+K.X(50*I)+' '+K.Y(w[I])+' H'+K.X(50*I+50)+' V'+K.Y(w[I+1])+'" fill="none" stroke="'+OR+'" stroke-width="3" stroke-dasharray="6 5"/>'+tx(K.X(50*I+50)+9,(K.Y(w[I])+K.Y(w[I+1]))/2+6,'?','#8a5a00');
-  for(i=0;i<4;i++)h+=pkt(K.X(50*i),K.Y(w[i]),BL);if(I>4)h+='<circle cx="'+K.X(0)+'" cy="'+K.Y(w[0])+'" r="14" fill="none" stroke="'+RT+'" stroke-width="3"/>';
+  for(i=0;i<4;i++)h+=krz(K.X(50*i),K.Y(w[i]),'#14224d');if(I>4)h+=krz(K.X(0),K.Y(w[0]),RT,9);
   return bild(K,h,0,'Vier Punkte: Kosten in Euro über dem Verbrauch in kWh')+'<table class="wt"><tr><td>kWh</td><td>0</td><td>50</td><td>100</td><td>150</td></tr><tr><td>€</td>'+w.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr></table>'}};
 
 // Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.

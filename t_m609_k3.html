@@ -273,14 +273,14 @@ function gen693(p){var M=p[0],b=p[1],y1=2*M+b,y2=4*M+b,G=M+'x + '+b,g='g(x) = '+
   {a:'Was bedeutet g(2) = '+y1+'?',immer:1,o:p[3]?['2 Stunden kosten '+y1+' €.',y1+' Stunden kosten 2 €.']:[y1+' Stunden kosten 2 €.','2 Stunden kosten '+y1+' €.'],soll:'2 Stunden kosten '+y1+' €.',t:kl,f:function(){return kl},w:[kl,'Das Ergebnis sind die Kosten in €.']}],
   loes:[g,'g(0) = '+b,'g(2) = '+M+' · 2 + '+b+' = '+y1,'g(4) = '+M+' · 4 + '+b+' = '+y2]}}
 var TOOL={gen:gen693,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;return gen693([3,4,[1,0,2],0])}for(;;){var M=zuf(2,4),b=zuf(1,8);if(4*M+b>18||M===b||2*M===b)continue;return gen693([M,b,misch([0,1,2]),zuf(0,1)])}},
- werk:function(A,I){var M=A.p[0],b=A.p[1],X=function(x){return 50+x*90},Y=function(y){return 166-y*7.7},h='<svg viewBox="0 0 450 210" role="img" aria-label="Koordinatensystem für den Preis vom Lastenrad">',i;
-  for(i=0;i<=4;i++)h+='<line x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(18)+'" stroke="#d5dde6"/><text x="'+X(i)+'" y="'+(Y(0)+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';
+ werk:function(A,I){var M=A.p[0],b=A.p[1],X=function(x){return 50+x*80},Y=function(y){return 166-y*8},KR=function(x,y){var d='M'+(x-7)+' '+(y-7)+' l14 14 M'+(x-7)+' '+(y+7)+' l14 -14';return '<path d="'+d+'" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="'+d+'" stroke="#14224d" stroke-width="3.2" stroke-linecap="round"/>'},h='<svg viewBox="0 0 450 210" role="img" aria-label="Koordinatensystem für den Preis vom Lastenrad">',i;
+  for(i=0;i<=20;i++)h+='<line x1="'+X(i/5)+'" y1="'+Y(0)+'" x2="'+X(i/5)+'" y2="'+Y(18)+'" stroke="#d5dde6"/>';for(i=0;i<=4;i++)h+='<line x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(18)+'" stroke="#d5dde6"/><text x="'+X(i)+'" y="'+(Y(0)+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';
   for(i=0;i<=18;i+=2)h+='<line x1="'+X(0)+'" y1="'+Y(i)+'" x2="'+X(4)+'" y2="'+Y(i)+'" stroke="#d5dde6"/>'+(i%4?'':'<text x="'+(X(0)-8)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+i+'</text>');
-  h+='<path d="M50 166 H424 M50 166 V14" stroke="#111" stroke-width="2.5"/><path d="M432 166 l-10 -5 v10z M50 6 l-5 10 h10z"/><text x="446" y="204" text-anchor="end" font-size="16" font-style="italic">x in Stunden</text><text x="62" y="18" font-size="16" font-style="italic">g(x) in €</text>';
+  h+='<path d="M50 166 H384 M50 166 V12" stroke="#111" stroke-width="2.5"/><path d="M392 166 l-10 -5 v10z M50 4 l-5 10 h10z"/><text x="392" y="204" text-anchor="end" font-size="16" font-style="italic">x in Stunden</text><text x="62" y="15" font-size="16" font-style="italic">g(x) in €</text>';
   var P=[[0,b],[2,2*M+b],[4,4*M+b]],k=I-1;
   if(k>=3)h+='<line x1="'+X(0)+'" y1="'+Y(b)+'" x2="'+X(4)+'" y2="'+Y(4*M+b)+'" stroke="#2e7d4f" stroke-width="4"/>';
   if(I>=4)h+='<path d="M'+X(2)+' '+Y(0)+' V'+Y(2*M+b)+' H'+X(0)+'" fill="none" stroke="#e08a00" stroke-width="3" stroke-dasharray="6 5"/>';
-  P.forEach(function(q,i){if(k>i)h+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="7" fill="#2e7d4f" stroke="#fff" stroke-width="2"/>'});h+='</svg>';
+  P.forEach(function(q,i){if(k>i)h+=KR(X(q[0]),Y(q[1]))});h+='</svg>';
   return h+'<div class="gl">'+(I?A.g:'g(x) = ?')+'</div><table class="wt"><tr><td>x</td><td>0</td><td>2</td><td>4</td></tr><tr><td>g(x)</td><td>'+(I?kasten(1):'')+'</td><td>'+(I?kasten(2):'')+'</td><td>'+(I?kasten(3):'')+'</td></tr></table>'}};
 
 // Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.

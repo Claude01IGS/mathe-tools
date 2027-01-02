@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="sprechblase" content="Schiebe den Punkt durch den Tag. Wann steigt der Zählerstand schnell?">
+<meta name="sprechblase" content="Gehe durch den Tag. Wann steigt der Zählerstand schnell?">
 <title>Zählerstand ablesen</title>
 <style>
 html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -261,35 +261,44 @@ body{padding:6px !important;box-sizing:border-box}
 </div>
 <script>
 (function(){
-/*{"titel":"Zählerstand ablesen","blase":"Schiebe den Punkt durch den Tag. Wann steigt der Zählerstand schnell?","sdg":"7"}*/
-// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); K.h, K.X, K.Y, K.x (zurück), K.y
+/*{"titel":"Zählerstand ablesen","blase":"Gehe durch den Tag. Wann steigt der Zählerstand schnell?","sdg":"7"}*/
+// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); feinX und feinY = Wert je Kästchen, die Kästchen sind immer quadratisch (F2m); K.h, K.X, K.Y, K.x (zurück), K.y
 function dez(c){return (c/100).toFixed(2).replace('.',',')}
-function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,B=434-L-14,T=30,H=190,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
+function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,U=220,nx=xm/(fx||xs),ny=(ym-y0)/(fy||ys),C=Math.min((434-L-14)/nx,190/ny),B=C*nx,H=C*ny,T=U-H,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
  for(i=0;i<=xm+1e-6;i+=fx||xs)h+='<path d="M'+X(i)+' '+Y(y0)+' V'+Y(ym)+'" stroke="#d5dde6"/>';for(i=y0;i<=ym+1e-6;i+=fy||ys)h+='<path d="M'+X(0)+' '+Y(i)+' H'+X(xm)+'" stroke="#d5dde6"/>';
  for(i=0;i<=xm;i+=xs)h+='<text x="'+X(i)+'" y="'+(T+H+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';for(i=y0;i<=ym;i+=ys)h+='<text x="'+(L-22)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+zz(i)+'</text>';
- h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="446" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
+ h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="'+Math.max(L+B+12,L+xn.length*8.5)+'" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
  return {h:h,X:X,Y:Y,x:function(p){return (p-L)/B*xm},y:function(p){return (T+H-p)/H*(ym-y0)+y0}}}
 function lin(a,b,c,d,f,w,z){return '<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+f+'" stroke-width="'+(w||4)+'" stroke-linecap="round"'+(z?' stroke-dasharray="6 6"':'')+'/>'}
-function pkt(x,y,f,r,puls){return (puls&&!ANGEFASST?'<circle class="puls" cx="'+x+'" cy="'+y+'" r="'+((r||7)+7)+'" fill="none" stroke="#e08a00" stroke-width="4"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(r||7)+'" fill="'+f+'" stroke="#fff" stroke-width="2"/>'}
+// Punkte sind immer Kreuze, nie Kreise, auch nicht zum Ziehen (Regel F2k); f = Farbe, r = halbe Breite
+function krz(x,y,f,r){r=r||7;var d='M'+(x-r)+' '+(y-r)+' l'+2*r+' '+2*r+' M'+(x-r)+' '+(y+r)+' l'+2*r+' '+(-2*r);return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+f+'" stroke-width="3.2" stroke-linecap="round"/>'}
 function tx(x,y,t,f,an){return '<text x="'+x+'" y="'+y+'" font-size="17" font-weight="700" fill="'+f+'" text-anchor="'+(an||'start')+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
 function bild(K,h,zieh,alt){return '<svg class="'+(zieh?'zieh':'')+'" viewBox="0 0 450 266" role="img" aria-label="'+alt+'">'+K.h+h+'</svg>'}
 var BL='#1557b0',GN='#2e7d4f',OR='#e08a00',RT='#c62828';
 
+// Hilfen für Bilder: Koordinatensystem, Kreuz, Knopf im Bild
+function gitter(X,Y,U,nx,ny,ohne){var h='',i;for(i=0;i<=nx;i++)h+='<path d="M'+(X+i*U)+' '+Y+' V'+(Y-ny*U)+'" stroke="#cfd5dc"/>'+(ohne?'':'<text x="'+(X+i*U)+'" y="'+(Y+22)+'" text-anchor="middle" font-size="17" fill="#24476b">'+(i||'')+'</text>');for(i=0;i<=ny;i++)h+='<path d="M'+X+' '+(Y-i*U)+' H'+(X+nx*U)+'" stroke="#cfd5dc"/>'+(ohne?'':'<text x="'+(X-9)+'" y="'+(Y-i*U+6)+'" text-anchor="end" font-size="17" fill="#24476b">'+(i||'')+'</text>');
+ return h+(ohne?'':'<path d="M'+X+' '+(Y-ny*U-10)+' V'+Y+' H'+(X+nx*U+10)+'" fill="none" stroke="#24476b" stroke-width="3"/><text x="'+(X-9)+'" y="'+(Y+20)+'" text-anchor="end" font-size="17" font-weight="700" fill="#5b6470">O</text>')}
+function kreuz(x,y,f,t,dx,dy){return '<path d="M'+(x-7)+' '+(y-7)+' l14 14 M'+(x+7)+' '+(y-7)+' l-14 14" stroke="'+f+'" stroke-width="3.5"/>'+(t?'<text x="'+(x+(dx===undefined?10:dx))+'" y="'+(y+(dy===undefined?-9:dy))+'" font-size="19" font-weight="700" fill="'+f+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>':'')}
+function bkn(x,y,w,h,t,d,puls){return '<g data-tat="'+d+'" style="cursor:pointer" role="button">'+(puls&&!ANGEFASST?'<rect class="puls" x="'+(x-3)+'" y="'+(y-3)+'" width="'+(w+6)+'" height="'+(h+6)+'" rx="11" fill="none" stroke="#e08a00" stroke-width="5"/>':'')+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#fff" stroke="#6b7280" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+h/2+9)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#24476b">'+t+'</text></g>'}
+
 function wert(Z,t){for(var i=1;i<Z.length;i++)if(t<=Z[i][0]){var a=Z[i-1],b=Z[i];return a[1]+(t-a[0])/(b[0]-a[0])*(b[1]-a[1])}return Z[Z.length-1][1]}
 function gen(p){var Z=p[1].map(function(q){return [q[0],p[0]+q[1]]}),A={p:p,Z:Z,t:p[2]},ys=Z[0][1],ye=Z[5][1],v=ye-ys,s=Z.slice(1).map(function(b,i){return (b[1]-Z[i][1])/(b[0]-Z[i][0])}),k=s.indexOf(Math.max.apply(0,s)),y0=Math.floor(ys/10)*10,U=function(i){return Z[i][0]+' bis '+Z[i+1][0]+' Uhr'},tf=Z[4][0];A.k=k;A.y0=y0;
- A.s=[{a:'Lies den Zählerstand um 0 Uhr ab.<br><span class="kl">Schiebe dazu den Punkt im Graphen.</span>',soll:ys,t:'Schiebe den Punkt ganz nach links. Gehe dann waagerecht zur Achse.',w:['bei 0 Uhr am Graphen starten','nach links zur Achse „Zählerstand“'],f:[[0,'Das ist die Uhrzeit. Lies die andere Achse ab.'],[ye,'Das ist der Zählerstand um 24 Uhr.'],[ys+1,'Lies noch einmal genau ab.'],[ys-1,'Lies noch einmal genau ab.'],[y0+10,'Das ist die oberste Zahl an der Achse.'],[y0===ys?-1:y0,'Das ist die unterste Zahl an der Achse.']]},
-  {a:'Lies den Zählerstand um 24 Uhr ab.',soll:ye,t:'Schiebe den Punkt ganz nach rechts.',w:['bei 24 Uhr am Graphen starten','nach links zur Achse „Zählerstand“'],f:[[24,'Das ist die Uhrzeit. Lies die andere Achse ab.'],[ys,'Das ist der Zählerstand um 0 Uhr.'],[ye+1,'Zwischen zwei Zahlen liegt noch ein Strich. Lies genau ab.'],[ye-1,'Zwischen zwei Zahlen liegt noch ein Strich. Lies genau ab.'],[y0+10,'Das ist die oberste Zahl an der Achse.']]},
+ A.s=[{a:'Lies den Zählerstand um 0 Uhr ab.<br><span class="kl">Stelle die Uhrzeit mit + und − ein.</span>',soll:ys,t:'Tippe auf −, bis du bei 0 Uhr bist. Gehe dann waagerecht zur Achse.',w:['bei 0 Uhr am Graphen starten','nach links zur Achse „Zählerstand“'],f:[[0,'Das ist die Uhrzeit. Lies die andere Achse ab.'],[ye,'Das ist der Zählerstand um 24 Uhr.'],[ys+1,'Lies noch einmal genau ab.'],[ys-1,'Lies noch einmal genau ab.'],[y0+10,'Das ist die oberste Zahl an der Achse.'],[y0===ys?-1:y0,'Das ist die unterste Zahl an der Achse.']]},
+  {a:'Lies den Zählerstand um 24 Uhr ab.',soll:ye,t:'Tippe auf +, bis du bei 24 Uhr bist.',w:['bei 24 Uhr am Graphen starten','nach links zur Achse „Zählerstand“'],f:[[24,'Das ist die Uhrzeit. Lies die andere Achse ab.'],[ys,'Das ist der Zählerstand um 0 Uhr.'],[ye+1,'Zwischen zwei Zahlen liegt noch ein Strich. Lies genau ab.'],[ye-1,'Zwischen zwei Zahlen liegt noch ein Strich. Lies genau ab.'],[y0+10,'Das ist die oberste Zahl an der Achse.']]},
   {a:'Wie viel kWh hat die Familie an dem Tag verbraucht?',soll:v,t:'Der Zähler zählt immer weiter. Vergleiche Anfang und Ende.',w:[zz(ye)+' − '+zz(ys)+' = ?'],f:[[ye,'Das ist der Zählerstand. Gesucht ist, wie viel dazukam.'],[ye+ys,'Du hast addiert. Gesucht ist der Unterschied.'],[v+1,'Rechne noch einmal genau.'],[v-1,'Rechne noch einmal genau.'],[24,'Das sind die Stunden. Gesucht sind kWh.'],[v+10,'Prüfe die Zehner noch einmal.']]},
   {a:'Wann steigt der Graph am steilsten?',o:[0,1,2,3].map(U),soll:U(k),t:'Steil heißt: In kurzer Zeit kommt viel dazu.',f:function(o){for(var i=0;i<4;i++)if(U(i)===o){var d=Z[i+1][1]-Z[i][1],h=Z[i+1][0]-Z[i][0];return 'Dort kommen in '+h+(h===1?' Stunde ':' Stunden ')+d+' kWh dazu. Es geht noch steiler.'}},w:['Vergleiche: kWh pro Stunde'],ok:'Dort braucht die Familie am meisten Strom pro Stunde.'},
-  {a:'Wie viel kWh kommen von '+tf+' bis 24 Uhr dazu?',soll:0,t:'Schiebe den Punkt von '+tf+' bis 24 Uhr. Was macht der Zählerstand?',w:['um '+tf+' Uhr: '+zz(ye)+' kWh','um 24 Uhr: '+zz(ye)+' kWh'],f:[[24-tf,'Das sind die Stunden. Gesucht sind kWh.'],[ye,'Das ist der Zählerstand. Wie viel kommt dazu?'],[v,'Das ist der Verbrauch am ganzen Tag.'],[1,'Schaue genau: Steigt der Graph dort?']]}];
+  {a:'Wie viel kWh kommen von '+tf+' bis 24 Uhr dazu?',soll:0,t:'Gehe mit + von '+tf+' bis 24 Uhr. Was macht der Zählerstand?',w:['um '+tf+' Uhr: '+zz(ye)+' kWh','um 24 Uhr: '+zz(ye)+' kWh'],f:[[24-tf,'Das sind die Stunden. Gesucht sind kWh.'],[ye,'Das ist der Zählerstand. Wie viel kommt dazu?'],[v,'Das ist der Verbrauch am ganzen Tag.'],[1,'Schaue genau: Steigt der Graph dort?']]}];
  A.lin=['0 Uhr: {0} kWh','24 Uhr: {1} kWh','Verbrauch: {2} kWh','nach '+tf+' Uhr: {4} kWh'];A.ende='Waagerecht heißt: Der Zählerstand bleibt gleich.';A.imm=1;A.weg=['0 Uhr: {0} kWh','24 Uhr: {1} kWh','[1] kWh − [0] kWh = {2} kWh','am steilsten: {3}','nach '+tf+' Uhr: {4} kWh'];A.loes=['am steilsten: '+U(k)];A.eloes=[zz(ye)+' − '+zz(ys)+' = '+v];
  A.el=['Verbrauch: {0} kWh'];A.eins=JSON.parse(JSON.stringify(A.s[2]));A.eins.t='Lies den Zählerstand um 0 Uhr und um 24 Uhr ab.';A.eins.w=['Ende − Anfang = ?'];return A}
 var TA=[[[0,0],[6,1],[7,4],[16,5],[20,9],[24,9]],[[0,0],[8,1],[16,2],[18,7],[22,8],[24,8]],[[0,0],[7,2],[12,3],[13,6],[21,7],[24,7]],[[0,2],[9,3],[18,4],[20,8],[22,9],[24,9]],[[0,0],[7,1],[8,3],[17,4],[21,8],[24,8]],[[0,1],[6,2],[8,6],[17,7],[21,9],[24,9]],[[0,1],[5,2],[15,3],[19,9],[22,10],[24,10]]];
 var TOOL={gen:gen,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([4350,[[0,0],[7,1],[8,3],[17,4],[21,8],[24,8]],12])}var t=aus(TA);return gen([zuf(123,898)*10,t,zuf(9,14)])},
+ tat:function(d){A.t=Math.max(0,Math.min(24,A.t+(d==='p'?1:-1)))},
  zieh:function(x){var K=kos(24,4,0,10,2,'','');A.t=Math.max(0,Math.min(24,Math.round((x-66)/(434-66-14)*24)))},
- werk:function(A,I){var Z=A.Z,K=kos(24,4,A.y0,A.y0+10,2,'Uhrzeit','Zählerstand in kWh',2,1),h='<polyline points="'+Z.map(function(q){return K.X(q[0])+','+K.Y(q[1])}).join(' ')+'" fill="none" stroke="'+BL+'" stroke-width="4" stroke-linejoin="round"/>',y=wert(Z,A.t),q=Z[A.k],r=Z[A.k+1];
+ werk:function(A,I){var Z=A.Z,K=kos(24,4,A.y0,A.y0+10,2,'Uhrzeit','Zählerstand in kWh',1,1),h='<polyline points="'+Z.map(function(q){return K.X(q[0])+','+K.Y(q[1])}).join(' ')+'" fill="none" stroke="'+BL+'" stroke-width="4" stroke-linejoin="round"/>',y=wert(Z,A.t),q=Z[A.k],r=Z[A.k+1];
   if(I>3)h+=lin(K.X(q[0]),K.Y(q[1]),K.X(r[0]),K.Y(r[1]),RT,7);if(I>4)h+=lin(K.X(Z[4][0]),K.Y(Z[4][1]),K.X(24),K.Y(Z[5][1]),GN,7);
-  if(A.s[I])h+=lin(K.X(A.t),K.Y(A.y0),K.X(A.t),K.Y(y),OR,2.5,1)+lin(K.X(0),K.Y(y),K.X(A.t),K.Y(y),OR,2.5,1)+pkt(K.X(A.t),K.Y(y),OR,10,1)+tx(K.X(A.t)+(A.t>18?-14:14),K.Y(y)+(y-A.y0<2?-12:22),A.t+' Uhr','#8a5a00',A.t>18?'end':'start');
+  if(A.s[I])h+=lin(K.X(A.t),K.Y(A.y0),K.X(A.t),K.Y(y),OR,2.5,1)+lin(K.X(0),K.Y(y),K.X(A.t),K.Y(y),OR,2.5,1)+krz(K.X(A.t),K.Y(y),OR,8)+tx(K.X(A.t)+(A.t>18?-14:14),K.Y(y)+(y-A.y0<2?-12:22),A.t+' Uhr','#8a5a00',A.t>18?'end':'start');
+  if(A.s[I])h+=bkn(82,72,52,42,'+','p')+bkn(140,72,52,42,'−','m');
   return bild(K,h,!!A.s[I],'Graph: Zählerstand in kWh über der Uhrzeit')}};
 
 // Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.
