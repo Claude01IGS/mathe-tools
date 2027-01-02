@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="sprechblase" content="Welcher Verleih ist günstiger? Rechne zuerst, dann schiebe.">
+<meta name="sprechblase" content="Welcher Verleih ist günstiger? Rechne zuerst. Suche dann den Schnittpunkt.">
 <title>Schnittpunkt finden</title>
 <style>
 html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -261,33 +261,41 @@ body{padding:6px !important;box-sizing:border-box}
 </div>
 <script>
 (function(){
-/*{"titel":"Schnittpunkt finden","blase":"Welcher Verleih ist günstiger? Rechne zuerst, dann schiebe.","sdg":"7","css":".mt .gl{font-size:1.1em;font-weight:700}.mt .lin{display:flex;flex-wrap:wrap;column-gap:26px}"}*/
-// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); K.h, K.X, K.Y, K.x (zurück), K.y
+/*{"titel":"Schnittpunkt finden","blase":"Welcher Verleih ist günstiger? Rechne zuerst. Suche dann den Schnittpunkt.","sdg":"7","css":".mt .gl{font-size:1.1em;font-weight:700}.mt .lin{display:flex;flex-wrap:wrap;column-gap:26px}"}*/
+// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); feinX und feinY = Wert je Kästchen, die Kästchen sind immer quadratisch (F2m); K.h, K.X, K.Y, K.x (zurück), K.y
 function dez(c){return (c/100).toFixed(2).replace('.',',')}
-function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,B=434-L-14,T=30,H=190,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
+function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,U=220,nx=xm/(fx||xs),ny=(ym-y0)/(fy||ys),C=Math.min((434-L-14)/nx,190/ny),B=C*nx,H=C*ny,T=U-H,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
  for(i=0;i<=xm+1e-6;i+=fx||xs)h+='<path d="M'+X(i)+' '+Y(y0)+' V'+Y(ym)+'" stroke="#d5dde6"/>';for(i=y0;i<=ym+1e-6;i+=fy||ys)h+='<path d="M'+X(0)+' '+Y(i)+' H'+X(xm)+'" stroke="#d5dde6"/>';
  for(i=0;i<=xm;i+=xs)h+='<text x="'+X(i)+'" y="'+(T+H+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';for(i=y0;i<=ym;i+=ys)h+='<text x="'+(L-22)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+zz(i)+'</text>';
- h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="446" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
+ h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="'+Math.max(L+B+12,L+xn.length*8.5)+'" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
  return {h:h,X:X,Y:Y,x:function(p){return (p-L)/B*xm},y:function(p){return (T+H-p)/H*(ym-y0)+y0}}}
 function lin(a,b,c,d,f,w,z){return '<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+f+'" stroke-width="'+(w||4)+'" stroke-linecap="round"'+(z?' stroke-dasharray="6 6"':'')+'/>'}
-function pkt(x,y,f,r,puls){return (puls&&!ANGEFASST?'<circle class="puls" cx="'+x+'" cy="'+y+'" r="'+((r||7)+7)+'" fill="none" stroke="#e08a00" stroke-width="4"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(r||7)+'" fill="'+f+'" stroke="#fff" stroke-width="2"/>'}
+// Punkte sind immer Kreuze, nie Kreise, auch nicht zum Ziehen (Regel F2k); f = Farbe, r = halbe Breite
+function krz(x,y,f,r){r=r||7;var d='M'+(x-r)+' '+(y-r)+' l'+2*r+' '+2*r+' M'+(x-r)+' '+(y+r)+' l'+2*r+' '+(-2*r);return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+f+'" stroke-width="3.2" stroke-linecap="round"/>'}
 function tx(x,y,t,f,an){return '<text x="'+x+'" y="'+y+'" font-size="17" font-weight="700" fill="'+f+'" text-anchor="'+(an||'start')+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
 function bild(K,h,zieh,alt){return '<svg class="'+(zieh?'zieh':'')+'" viewBox="0 0 450 266" role="img" aria-label="'+alt+'">'+K.h+h+'</svg>'}
 var BL='#1557b0',GN='#2e7d4f',OR='#e08a00',RT='#c62828';
 
+// Hilfen für Bilder: Koordinatensystem, Kreuz, Knopf im Bild
+function gitter(X,Y,U,nx,ny,ohne){var h='',i;for(i=0;i<=nx;i++)h+='<path d="M'+(X+i*U)+' '+Y+' V'+(Y-ny*U)+'" stroke="#cfd5dc"/>'+(ohne?'':'<text x="'+(X+i*U)+'" y="'+(Y+22)+'" text-anchor="middle" font-size="17" fill="#24476b">'+(i||'')+'</text>');for(i=0;i<=ny;i++)h+='<path d="M'+X+' '+(Y-i*U)+' H'+(X+nx*U)+'" stroke="#cfd5dc"/>'+(ohne?'':'<text x="'+(X-9)+'" y="'+(Y-i*U+6)+'" text-anchor="end" font-size="17" fill="#24476b">'+(i||'')+'</text>');
+ return h+(ohne?'':'<path d="M'+X+' '+(Y-ny*U-10)+' V'+Y+' H'+(X+nx*U+10)+'" fill="none" stroke="#24476b" stroke-width="3"/><text x="'+(X-9)+'" y="'+(Y+20)+'" text-anchor="end" font-size="17" font-weight="700" fill="#5b6470">O</text>')}
+function kreuz(x,y,f,t,dx,dy){return '<path d="M'+(x-7)+' '+(y-7)+' l14 14 M'+(x+7)+' '+(y-7)+' l-14 14" stroke="'+f+'" stroke-width="3.5"/>'+(t?'<text x="'+(x+(dx===undefined?10:dx))+'" y="'+(y+(dy===undefined?-9:dy))+'" font-size="19" font-weight="700" fill="'+f+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>':'')}
+function bkn(x,y,w,h,t,d,puls){return '<g data-tat="'+d+'" style="cursor:pointer" role="button">'+(puls&&!ANGEFASST?'<rect class="puls" x="'+(x-3)+'" y="'+(y-3)+'" width="'+(w+6)+'" height="'+(h+6)+'" rx="11" fill="none" stroke="#e08a00" stroke-width="5"/>':'')+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#fff" stroke="#6b7280" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+h/2+9)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#24476b">'+t+'</text></g>'}
+
 function gen(p){var M=p[0],b=p[1],N=p[2],c=p[3],xs=(b-c)/(N-M),ys=M*xs+b,A={p:p,x:1,xs:xs,ys:ys},f1=M+b,g1=N+c,O=['bis '+xs+' Stunden','ab '+xs+' Stunden','immer'].map(n);
  function r(S,z,y,k,an){var q=(k==='A'?'f':'g');return {a:'Was kostet 1 Stunde bei Verleih '+k+'? Berechne '+n(q+'(1)')+'.',soll:y,t:'Setze x = 1 ein.',w:[q+'(1) = '+S+' · 1 + '+z],f:[[S,'Es kommen noch '+n(z+' €')+' dazu.'],[z,'Das ist der feste Preis. Eine Stunde kommt dazu.'],[an,'Das ist der andere Verleih.'],[S*z,'Rechne plus '+z+', nicht mal '+z+'.'],[S+1+z,'Rechne '+n(S+' · 1')+', nicht '+n(S+' + 1')+'.']]}}
- A.auf='E-Lastenrad: Welcher Verleih ist günstiger?';A.s=[r(M,b,f1,'A',g1),r(N,c,g1,'B',f1),{a:'Wo kosten beide gleich viel?<br><span class="kl">Ziehe die orange Linie dorthin.</span>',art:'tat',soll:'x',t:'Dort schneiden sich die beiden Geraden.',w:['Ziehe die Linie zum Schnittpunkt.'],pruef:function(){return A.x===xs||{x:A.x}},f:function(v){return 'Bei '+n(v.x+(v.x===1?' Stunde':' Stunden'))+' ist Verleih '+(v.x<xs?'B':'A')+' noch günstiger. Ziehe weiter nach '+(v.x<xs?'rechts.':'links.')},zeig:function(){A.x=xs},ok:function(){A.x=xs;return ''}},
+ A.auf='E-Lastenrad: Welcher Verleih ist günstiger?';A.s=[r(M,b,f1,'A',g1),r(N,c,g1,'B',f1),{a:'Wo kosten beide gleich viel?<br><span class="kl">Stelle die orange Linie mit + und − dorthin.</span>',art:'tat',soll:'x',t:'Dort schneiden sich die beiden Geraden.',w:['Stelle die Linie auf den Schnittpunkt.'],pruef:function(){return A.x===xs||{x:A.x}},f:function(v){return 'Bei '+n(v.x+(v.x===1?' Stunde':' Stunden'))+' ist Verleih '+(v.x<xs?'B':'A')+' noch günstiger. Gehe weiter nach '+(v.x<xs?'rechts.':'links.')},zeig:function(){A.x=xs},ok:function(){A.x=xs;return ''}},
   {a:'Wie viel Euro kosten beide bei '+n(xs+' Stunden')+'?',soll:ys,t:'Setze x = '+xs+' in eine der Gleichungen ein.',w:['f('+xs+') = '+M+' · '+xs+' + '+b,M+' · '+xs+' = '+M*xs],f:[[ys-b,'Es kommen noch '+n(b+' €')+' dazu.'],[ys-c,'Es kommen noch '+n(c+' €')+' dazu.'],[xs,'Das sind die Stunden. Gesucht sind Euro.'],[f1,'Das ist f(1). Setze x = '+xs+' ein.'],[g1,'Das ist g(1). Setze x = '+xs+' ein.'],[2*ys,'Gefragt ist der Preis bei einem Verleih.'],[ys+1,'Rechne noch einmal genau.'],[ys-1,'Rechne noch einmal genau.']]},
   {a:'Für welche Zeit ist Verleih B (grün) günstiger?',o:O,soll:O[0],t:'Günstiger heißt: Die Gerade liegt tiefer.',w:['links vom Schnittpunkt: Welche Gerade liegt tiefer?'],f:function(v){return v===O[2]?'Die Geraden schneiden sich. Danach liegt die andere tiefer.':'Schaue rechts vom Schnittpunkt: Welche Gerade liegt dort tiefer?'}}];
  A.lin=['f(1) = {0}','g(1) = {1}',''];A.lin[2]='am Schnittpunkt: {3} €';A.loes=['Schnittpunkt S('+xs+' | '+ys+')'];A.imm=1;A.weg=function(I){return ['f(1) = '+M+' · 1 + '+b+' = {0}','g(1) = '+N+' · 1 + '+c+' = {1}','f('+(I>2?xs:LEER)+') = '+M+' · '+(I>2?xs:LEER)+' + '+b+' = {3}']};A.ende='Bis '+n(xs+' Stunden')+' ist B günstiger, danach A.';
  A.el=['gleich teuer bei {0} Stunden'];A.eins={a:'Bei wie vielen Stunden kosten beide gleich viel?',soll:xs,t:'Suche den Schnittpunkt. Lies unten an der Achse ab.',w:['Prüfe mit beiden Gleichungen:','f(x) = g(x)'],f:[[ys,'Das sind die Kosten in Euro. Gesucht sind Stunden.'],[xs+1,'Lies noch einmal genau an der unteren Achse ab.'],[xs-1,'Lies noch einmal genau an der unteren Achse ab.'],[b-c,'Das ist der Unterschied bei 0 Stunden.']],zeig:function(){A.x=xs},ok:function(){A.x=xs;return ''}};A.eloes=['f('+xs+') = '+M+' · '+xs+' + '+b+' = '+ys,'g('+xs+') = '+N+' · '+xs+' + '+c+' = '+ys];return A}
 var TOOL={gen:gen,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([2,6,4,2])}for(;;){var xs=zuf(2,3),N=zuf(3,4),M=zuf(1,N-2),d=N-M,c=zuf(1,8),b=c+d*xs;if(c+5*N>24||b===M||c===N||c===M||d<2||b>12)continue;return gen([M,b,N,c])}},
- zieh:function(x){if(I!==2)return false;var K=kos(5,1,0,24,4,'','');A.x=Math.max(0,Math.min(5,Math.round(K.x(x))))},
- werk:function(A,I){var p=A.p,f=function(x){return p[0]*x+p[1]},g=function(x){return p[2]*x+p[3]},K=kos(5,1,0,24,4,'Zeit x in Stunden','Kosten in €',1,2),e=function(v){return v+' €'},h='',x=I<2?1:A.x,S=I>2;
+ tat:function(d){if(I===2&&!ZEIGT)A.x=Math.max(0,Math.min(5,A.x+(d==='p'?1:-1)))},
+ zieh:function(x){if(I!==2)return false;var K=kos(5,1,0,24,4,'','',.25,2);A.x=Math.max(0,Math.min(5,Math.round(K.x(x))))},
+ werk:function(A,I){var p=A.p,f=function(x){return p[0]*x+p[1]},g=function(x){return p[2]*x+p[3]},K=kos(5,1,0,24,4,'Zeit x in Stunden','Kosten in €',.25,2),e=function(v){return v+' €'},h='',x=I<2?1:A.x,S=I>2;
   if(I>1||!A.voll)h+=lin(K.X(x),K.Y(0),K.X(x),K.Y(24),OR,I===2?4:2.5,1);h+=lin(K.X(0),K.Y(f(0)),K.X(5),K.Y(f(5)),BL)+lin(K.X(0),K.Y(g(0)),K.X(5),K.Y(g(5)),GN)+tx(K.X(.3),K.Y(f(.3))-12,'A',BL)+tx(K.X(.45),K.Y(g(.45))+24,'B',GN);
-  if(!A.voll||I)h+=(I?pkt(K.X(x),K.Y(f(x)),BL):'')+(I>1?pkt(K.X(x),K.Y(g(x)),GN):'');if(I===2)h+=pkt(K.X(x),K.Y(0)-10,OR,13);
-  if(S)h+='<circle cx="'+K.X(A.xs)+'" cy="'+K.Y(A.ys)+'" r="15" fill="none" stroke="'+RT+'" stroke-width="3"/>'+(I>3?tx(K.X(A.xs)-14,K.Y(A.ys)-20,'S('+A.xs+' | '+A.ys+')',RT,'end'):'');
+  if(!A.voll||I)h+=(I?krz(K.X(x),K.Y(f(x)),BL):'')+(I>1?krz(K.X(x),K.Y(g(x)),GN):'');if(I===2)h+=bkn(66,34,52,46,'+','p')+bkn(124,34,52,46,'−','m');
+  if(S)h+=krz(K.X(A.xs),K.Y(A.ys),RT,9)+(I>3?tx(K.X(A.xs)-14,K.Y(A.ys)-20,'S('+A.xs+' | '+A.ys+')',RT,'end'):'');
   return bild(K,h,I===2,'Zwei Geraden: Verleih A und Verleih B')+'<div class="gl" style="color:'+BL+'">A: f(x) = '+(p[0]===1?'':p[0])+'x + '+p[1]+(I===2?' &nbsp; '+e(f(x)):'')+'</div><div class="gl" style="color:'+GN+'">B: g(x) = '+(p[2]===1?'':p[2])+'x + '+p[3]+(I===2?' &nbsp; '+e(g(x)):'')+'</div>'}};
 
 // Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.

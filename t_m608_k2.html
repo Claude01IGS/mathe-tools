@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="sprechblase" content="Rechne einen Wert aus. Dann springt der Punkt in den Graphen.">
+<meta name="sprechblase" content="Rechne einen Wert aus. Dann erscheint der Punkt im Graphen.">
 <title>Von der Gleichung zum Graphen</title>
 <style>
 html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -261,29 +261,37 @@ body{padding:6px !important;box-sizing:border-box}
 </div>
 <script>
 (function(){
-/*{"titel":"Von der Gleichung zum Graphen","blase":"Rechne einen Wert aus. Dann springt der Punkt in den Graphen.","sdg":"7","css":".mt .wt{border-collapse:collapse;font-size:1.1em;font-weight:700;margin:4px 0 0}.mt .wt td{border:1.5px solid #24476b;height:46px;padding:2px 8px;text-align:center;min-width:52px}.mt .wt td:first-child{background:#eef3f9}.mt .wt .k{height:1.7em}.mt .gl{font-size:1.15em;font-weight:700;color:#24476b;min-height:1.5em}@media (max-width:400px){.mt .wt td{min-width:0;padding:2px 5px}}"}*/
-// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); K.h, K.X, K.Y, K.x (zurück), K.y
+/*{"titel":"Von der Gleichung zum Graphen","blase":"Rechne einen Wert aus. Dann erscheint der Punkt im Graphen.","sdg":"7","css":".mt .wt{border-collapse:collapse;font-size:1.1em;font-weight:700;margin:4px 0 0}.mt .wt td{border:1.5px solid #24476b;height:46px;padding:2px 8px;text-align:center;min-width:52px}.mt .wt td:first-child{background:#eef3f9}.mt .wt .k{height:1.7em}.mt .gl{font-size:1.15em;font-weight:700;color:#24476b;min-height:1.5em}@media (max-width:400px){.mt .wt td{min-width:0;padding:2px 5px}}"}*/
+// Koordinatensystem 450 breit: K=kos(xmax,xSchritt,y0,ymax,ySchritt,xName,yName,[feinX,feinY]); feinX und feinY = Wert je Kästchen, die Kästchen sind immer quadratisch (F2m); K.h, K.X, K.Y, K.x (zurück), K.y
 function dez(c){return (c/100).toFixed(2).replace('.',',')}
-function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,B=434-L-14,T=30,H=190,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
+function kos(xm,xs,y0,ym,ys,xn,yn,fx,fy){var L=y0>999||ym>999?66:48,U=220,nx=xm/(fx||xs),ny=(ym-y0)/(fy||ys),C=Math.min((434-L-14)/nx,190/ny),B=C*nx,H=C*ny,T=U-H,X=function(x){return L+x/xm*B},Y=function(y){return T+H-(y-y0)/(ym-y0)*H},h='',i;
  for(i=0;i<=xm+1e-6;i+=fx||xs)h+='<path d="M'+X(i)+' '+Y(y0)+' V'+Y(ym)+'" stroke="#d5dde6"/>';for(i=y0;i<=ym+1e-6;i+=fy||ys)h+='<path d="M'+X(0)+' '+Y(i)+' H'+X(xm)+'" stroke="#d5dde6"/>';
  for(i=0;i<=xm;i+=xs)h+='<text x="'+X(i)+'" y="'+(T+H+20)+'" text-anchor="middle" font-size="16">'+i+'</text>';for(i=y0;i<=ym;i+=ys)h+='<text x="'+(L-22)+'" y="'+(Y(i)+6)+'" text-anchor="end" font-size="16">'+zz(i)+'</text>';
- h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="446" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
+ h+='<path d="M'+L+' '+(T+H)+' H'+(L+B+8)+' M'+L+' '+(T+H)+' V'+(T-10)+'" stroke="#111" stroke-width="2.5"/><path d="M'+(L+B+16)+' '+(T+H)+' l-10 -5 v10z M'+L+' '+(T-18)+' l-5 10 h10z"/><text x="'+Math.max(L+B+12,L+xn.length*8.5)+'" y="'+(T+H+42)+'" text-anchor="end" font-size="16" font-style="italic">'+xn+'</text><text x="'+(L+12)+'" y="'+(T-14)+'" font-size="16" font-style="italic">'+yn+'</text>';
  return {h:h,X:X,Y:Y,x:function(p){return (p-L)/B*xm},y:function(p){return (T+H-p)/H*(ym-y0)+y0}}}
 function lin(a,b,c,d,f,w,z){return '<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+f+'" stroke-width="'+(w||4)+'" stroke-linecap="round"'+(z?' stroke-dasharray="6 6"':'')+'/>'}
-function pkt(x,y,f,r,puls){return (puls&&!ANGEFASST?'<circle class="puls" cx="'+x+'" cy="'+y+'" r="'+((r||7)+7)+'" fill="none" stroke="#e08a00" stroke-width="4"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(r||7)+'" fill="'+f+'" stroke="#fff" stroke-width="2"/>'}
+// Punkte sind immer Kreuze, nie Kreise, auch nicht zum Ziehen (Regel F2k); f = Farbe, r = halbe Breite
+function krz(x,y,f,r){r=r||7;var d='M'+(x-r)+' '+(y-r)+' l'+2*r+' '+2*r+' M'+(x-r)+' '+(y+r)+' l'+2*r+' '+(-2*r);return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+f+'" stroke-width="3.2" stroke-linecap="round"/>'}
 function tx(x,y,t,f,an){return '<text x="'+x+'" y="'+y+'" font-size="17" font-weight="700" fill="'+f+'" text-anchor="'+(an||'start')+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
 function bild(K,h,zieh,alt){return '<svg class="'+(zieh?'zieh':'')+'" viewBox="0 0 450 266" role="img" aria-label="'+alt+'">'+K.h+h+'</svg>'}
 var BL='#1557b0',GN='#2e7d4f',OR='#e08a00',RT='#c62828';
 
+// Hilfen für Bilder: Koordinatensystem, Kreuz, Knopf im Bild
+function gitter(X,Y,U,nx,ny,ohne){var h='',i;for(i=0;i<=nx;i++)h+='<path d="M'+(X+i*U)+' '+Y+' V'+(Y-ny*U)+'" stroke="#cfd5dc"/>'+(ohne?'':'<text x="'+(X+i*U)+'" y="'+(Y+22)+'" text-anchor="middle" font-size="17" fill="#24476b">'+(i||'')+'</text>');for(i=0;i<=ny;i++)h+='<path d="M'+X+' '+(Y-i*U)+' H'+(X+nx*U)+'" stroke="#cfd5dc"/>'+(ohne?'':'<text x="'+(X-9)+'" y="'+(Y-i*U+6)+'" text-anchor="end" font-size="17" fill="#24476b">'+(i||'')+'</text>');
+ return h+(ohne?'':'<path d="M'+X+' '+(Y-ny*U-10)+' V'+Y+' H'+(X+nx*U+10)+'" fill="none" stroke="#24476b" stroke-width="3"/><text x="'+(X-9)+'" y="'+(Y+20)+'" text-anchor="end" font-size="17" font-weight="700" fill="#5b6470">O</text>')}
+function kreuz(x,y,f,t,dx,dy){return '<path d="M'+(x-7)+' '+(y-7)+' l14 14 M'+(x+7)+' '+(y-7)+' l-14 14" stroke="'+f+'" stroke-width="3.5"/>'+(t?'<text x="'+(x+(dx===undefined?10:dx))+'" y="'+(y+(dy===undefined?-9:dy))+'" font-size="19" font-weight="700" fill="'+f+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>':'')}
+function bkn(x,y,w,h,t,d,puls){return '<g data-tat="'+d+'" style="cursor:pointer" role="button">'+(puls&&!ANGEFASST?'<rect class="puls" x="'+(x-3)+'" y="'+(y-3)+'" width="'+(w+6)+'" height="'+(h+6)+'" rx="11" fill="none" stroke="#e08a00" stroke-width="5"/>':'')+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#fff" stroke="#6b7280" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+h/2+9)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#24476b">'+t+'</text></g>'}
+
 function gen(p){var M=p[0],b=p[1],A={p:p,h:4,auf:'Akku laden: '+n(b+' kWh')+', jede Stunde '+n(M+' kWh')+' mehr'},y=function(k){return k*M+b},G='y = '+M+'x + '+b;A.G=G;
  function st(k){var s=y(k);return {a:'Berechne y für x = '+k+'.',soll:s,t:k?'Rechne zuerst '+n(M+' · '+k)+', dann plus '+b+'.':'Eine Zahl mal 0 ist 0.',w:['y = '+M+' · '+k+' + '+b],f:(k?[[k*M,'Es kommen noch '+b+' dazu.'],[k*b+M,'Du hast die beiden Zahlen vertauscht.'],[(M+b)*k,'Die '+b+' kommen nur einmal dazu.'],[b,'Das ist y für x = 0.'],[M+k+b,'Rechne '+n(M+' · '+k)+', nicht '+n(M+' + '+k)+'.']]:[[0,'Der Teil mit x ist 0. Es kommen noch '+b+' dazu.'],[M,'So viel kommt pro Stunde dazu. Setze x = 0 ein.'],[M+b,'Das wäre x = 1. Setze x = 0 ein.']]).concat(k===2?[[M+b,'Das ist y für x = 1.']]:k===1?[[2*M+b,'Das wäre x = 2.']]:[])}}
- A.s=[st(0),st(1),st(2),{a:'Wo liegt der Punkt bei x = 3?<br><span class="kl">Ziehe ihn auf die richtige Höhe.</span>',immer:1,art:'tat',soll:'x',t:'Alle Punkte liegen auf einer Geraden. Oder rechne den Wert aus.',w:['y = '+M+' · 3 + '+b,M+' · 3 = '+3*M],pruef:function(){return Math.abs(A.h-y(3))<=1||{h:A.h}},f:function(v){return v.h===3*M?'Dein Punkt liegt bei '+n(M+' · 3')+'. Es kommen noch '+b+' dazu.':'Dein Punkt liegt zu '+(v.h<y(3)?'tief':'hoch')+'. Er muss mit den anderen auf einer Geraden liegen.'},zeig:function(){A.h=y(3)},ok:function(){A.h=y(3);return 'Alle vier Punkte liegen auf einer Geraden.'}},
+ A.s=[st(0),st(1),st(2),{a:'Wo liegt der Punkt bei x = 3?<br><span class="kl">Stelle die Höhe mit + und − ein.</span>',immer:1,art:'tat',soll:'x',t:'Alle Punkte liegen auf einer Geraden. Oder rechne den Wert aus.',w:['y = '+M+' · 3 + '+b,M+' · 3 = '+3*M],pruef:function(){return Math.abs(A.h-y(3))<=1||{h:A.h}},f:function(v){return v.h===3*M?'Dein Punkt liegt bei '+n(M+' · 3')+'. Es kommen noch '+b+' dazu.':'Dein Punkt liegt zu '+(v.h<y(3)?'tief':'hoch')+'. Er muss mit den anderen auf einer Geraden liegen.'},zeig:function(){A.h=y(3)},ok:function(){A.h=y(3);return 'Alle vier Punkte liegen auf einer Geraden.'}},
   {a:'Wo beginnt der Graph auf der y-Achse?',immer:1,o:['0',String(M),String(b)],soll:String(b),t:'Schaue auf den Punkt bei x = 0.',f:function(v){return v==='0'?'Auch bei x = 0 ist schon etwas im Akku.':'So viel kommt pro Stunde dazu. Schaue auf den Punkt bei x = 0.'},w:['x = 0: y = ?']}];
  A.allein='Fülle die Tabelle aus.';A.ende='Der Graph beginnt bei '+b+'. Die Zahl steht auch in der Gleichung.';A.loes=[1,2,3].map(function(k){return M+' · '+k+' + '+b+' = '+y(k)});return A}
 var TOOL={gen:gen,allein:true,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([2,8])}for(;;){var M=zuf(2,3),b=zuf(4,11);if(3*M+b>19||M===b||2*M===b)continue;return gen([M,b])}},
- zieh:function(x,y){if(I!==3)return false;var K=kos(3,1,0,20,4,'','');A.h=Math.max(0,Math.min(20,Math.round(K.y(y))))},
- werk:function(A,I){var M=A.p[0],b=A.p[1],K=kos(3,1,0,20,4,'x in Stunden','y in kWh',1,2),h='',k;
-  if(I>3)h+=lin(K.X(0),K.Y(b),K.X(3),K.Y(3*M+b),BL);if(I===3)h+=lin(K.X(3),K.Y(0),K.X(3),K.Y(A.h),OR,2.5,1);for(k=0;k<3;k++)if(I>k)h+=pkt(K.X(k),K.Y(k*M+b),BL);if(I>2)h+=pkt(K.X(3),K.Y(A.h),I>3?BL:OR,I>3?7:12);if(I===3)h+=tx(K.X(3)-18,K.Y(A.h)+(A.h>16?22:-14),'y = '+A.h,'#8a5a00','end');
+ tat:function(d){if(I===3&&!ZEIGT)A.h=Math.max(0,Math.min(20,A.h+(d==='p'?1:-1)))},
+ zieh:function(x,y){if(I!==3)return false;var K=kos(3,1,0,20,4,'','',.25,2);A.h=Math.max(0,Math.min(20,Math.round(K.y(y))))},
+ werk:function(A,I){var M=A.p[0],b=A.p[1],K=kos(3,1,0,20,4,'x in Stunden','y in kWh',.25,2),h='',k;
+  if(I>3)h+=lin(K.X(0),K.Y(b),K.X(3),K.Y(3*M+b),BL);if(I===3)h+=lin(K.X(3),K.Y(0),K.X(3),K.Y(A.h),OR,2.5,1);for(k=0;k<3;k++)if(I>k)h+=krz(K.X(k),K.Y(k*M+b),'#14224d');if(I>2)h+=krz(K.X(3),K.Y(A.h),I>3?'#14224d':OR,I>3?7:9);if(I===3)h+=tx(K.X(3)+18,K.Y(A.h)+6,'y = '+A.h,'#8a5a00')+bkn(366,70,60,52,'+','p')+bkn(366,132,60,52,'−','m');
   return bild(K,h,I===3,'Koordinatensystem: Strom im Akku über der Zeit in Stunden')+'<div class="gl">'+A.G+'</div><table class="wt"><tr><td>x</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>y</td><td>'+kasten(0)+'</td><td>'+kasten(1)+'</td><td>'+kasten(2)+'</td><td>'+(I>3?'<span class="erg'+(ZEIGT?' neu':'')+'">'+A.h+'</span>':'')+'</td></tr></table>'}};
 
 // Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.
