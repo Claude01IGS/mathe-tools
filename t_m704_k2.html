@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sprechblase" content="Zähle die Zettel.">
+<title>Leons Umfrage</title>
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding:6px !important;box-sizing:border-box}
+.mt{--ink:#111;--grau:#5b6470;--rot:#c62828;--gruen:#2e7d4f;--blau:#24476b;--orange:#e08a00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13pt;color:var(--ink);max-width:720px;width:100%;margin:0;contain:inline-size;line-height:1.45;-webkit-user-select:none;user-select:none}
+.mt *{box-sizing:border-box}
+.mt svg,.mt img{max-width:100%}
+.mt button{font:inherit;font-size:.95em;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:var(--blau);font-weight:600;touch-action:manipulation}
+.mt button:disabled{opacity:.5;cursor:default}
+.mt .stand{font-size:.85em;color:var(--grau);margin:0 0 4px}
+.mt .frage{border:2px solid var(--orange);border-left-width:8px;border-radius:10px;background:#fff3dc;padding:6px 12px;font-size:1.12em;line-height:1.35;font-weight:700;margin:0 0 8px}
+.mt .kopf{display:flex;gap:14px;align-items:center;margin:0 0 4px}.mt .kopf .stand{margin:0;white-space:nowrap}
+.mt .alt{font-size:.85em;min-width:0;color:var(--grau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt .alt:empty{display:none}
+@keyframes frisch{0%{background:#ffb93d;transform:translateY(14px);opacity:.2}35%{background:#ffb93d;transform:none;opacity:1}100%{background:#fff3dc}}
+.mt .frage.frisch{animation:frisch 1.4s ease-out}
+.mt .frage .kl{font-weight:500;font-size:.92em}
+.mt.fertig .frage{border-color:var(--gruen);background:#eaf6ee}
+.mt .werk svg{display:block;width:100%;height:auto;font-family:inherit}
+.mt svg.zieh{touch-action:none;cursor:grab}
+.mt svg.tippen{cursor:pointer;touch-action:manipulation}
+.mt .ge{background:#eef3f9;border-radius:10px;padding:6px 12px;margin-bottom:6px}
+.mt .werk{margin:0 0 6px}
+.mt .lin{font-size:1.2em;font-weight:700;line-height:1.3;margin:4px 0 0;padding:0}
+.mt .lin>div{white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:.28em}
+.mt .lin>div.zu{display:none}
+.mt .lin .was{font-size:.75em;font-weight:400;color:var(--grau);min-width:6.2em}
+.mt .k{display:inline-flex;align-items:center;justify-content:center;min-width:2.9em;height:1.8em;padding:0 .3em;border:2px dashed #9aa3ad;border-radius:8px;color:var(--blau);background:#fff}
+.mt .k.kurz{min-width:1.9em}
+.mt .k.an{border-color:var(--orange);background:#fff8ec}
+.mt .k.falsch{border-color:var(--rot);color:var(--rot);background:#fdecea}
+.mt .erg{color:var(--blau)}
+.mt .erg.neu,.mt .loes{color:var(--rot)}
+.mt .ant{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.mt .ant:empty{margin:0}
+.mt .ant button{min-width:64px;white-space:nowrap}
+.mt .ant button.falsch{border-color:var(--rot);background:#fdecea;color:#8a1f1f}
+.mt .ok{color:var(--gruen);font-weight:700}
+.mt .fb .no{color:var(--rot);font-weight:700}
+.mt .n{white-space:nowrap}
+.mt .knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
+.mt .knoepfe button{font-size:.88em}
+.mt .loesbox{font-weight:700;margin:0 0 6px}.mt .loesbox:empty{margin:0}
+.mt.fertig .links{display:flex;flex-direction:column}.mt.fertig .links>*{order:1}.mt.fertig .links>.ant{order:2;margin:4px 0 6px}.mt.fertig .links>.ant:empty{display:none}.mt.fertig .links>.knoepfe,.mt.fertig .links>.sdg{order:3}
+.mt .loesbox .gut{color:var(--gruen)}
+.mt .loesbox .n{display:block}
+.mt .sdg{font-size:.75em;color:var(--grau);margin-top:2px}
+.mt .ta{display:grid;grid-template-columns:repeat(3,58px);gap:7px;align-content:start}
+.mt .ta button{font-size:1.15em;padding:0;min-height:48px}
+.mt .ta .pr{grid-column:1/-1;font-size:1em;background:var(--blau);color:#fff;border-color:#16304b}
+.mt .ta.nurpr button:not(.pr){opacity:.35;pointer-events:none}
+.mt .ta.aus{opacity:.35;pointer-events:none}
+.mt .br{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px}
+.mt .br>span:last-child{border-top:2px solid currentColor;padding:2px 3px 0}
+.mt .br>span:first-child{padding:0 3px 2px}
+.mt .heft{font-size:1.35em;font-weight:700;margin:10px 0;display:flex;align-items:center;gap:.28em;white-space:nowrap}
+.mt .gi{display:grid;font-size:1.65em;font-weight:700;text-align:center;justify-content:start;margin:2px 0 8px}
+.mt .gi>div{height:42px;display:flex;align-items:center;justify-content:center}
+.mt .gi>div.h{font-size:.5em;height:22px;color:var(--grau)}
+.mt .gi>div.u{font-size:.6em;height:32px;color:#8a5a00}
+.mt .gi>div.on{background:#eaf1f9}
+.mt .gi>div.st{border-top:3px solid #111;height:46px}
+.mt .gi>div.li{border-bottom:2px solid #111}
+.mt .gi i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:34px;height:36px;border:2px dashed transparent;border-radius:7px}
+.mt .gi .u i{width:26px;height:27px}
+.mt .gi i.d{border-color:var(--orange);background:#fff8ec}
+.mt .gi i.dn{border-color:#c9ced6}
+.mt .gi i.r{color:var(--blau)}
+.mt .gi .u i.r{color:#8a5a00}
+.mt .gi i.neu,.mt .gi .u i.neu{color:var(--rot)}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(224,138,0,.0)}50%{box-shadow:0 0 0 6px rgba(224,138,0,.45)}}
+.mt .puls{border-color:var(--orange)!important;animation:puls 1.8s ease-in-out infinite}
+@keyframes pulsf{0%,100%{opacity:.35}50%{opacity:1}}
+.mt svg .puls{animation:pulsf 1.8s ease-in-out infinite}
+@media (min-width:620px){.mt.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.mt.mit>*{min-width:0}.mt.mit>.ta{padding-top:24px}}
+@media (max-width:619px){.mt .ta{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.mt .ta .leer{display:none}.mt .lin{font-size:1.08em}.mt .lin .was{min-width:5em}}
+@media (max-width:360px){.mt .k{min-width:2.4em}.mt .lin .was{min-width:4.4em}.mt .lin{font-size:.86em}.mt .gi{font-size:1.4em}}
+@media (prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}.mt .puls{outline:3px solid var(--orange)}}
+
+@media (min-width:620px){.mt .lin>div{min-height:38px}}
+.mt .auf{border:2px solid var(--orange);border-left-width:8px;border-radius:10px;background:#fff3dc;padding:6px 12px;font-size:1.12em;line-height:1.35;font-weight:700;margin:0 0 8px}.mt .auf:empty{display:none}
+.mt.mitauf:not(.fertig) .frage{border-color:var(--blau);background:#e9f0f9;font-size:1.04em}
+@keyframes frischb{0%{background:#9cc0ea;transform:translateY(14px);opacity:.2}35%{background:#9cc0ea;transform:none;opacity:1}100%{background:#e9f0f9}}
+.mt.mitauf .frage.frisch{animation-name:frischb}
+.mt .links.sprech{display:flex;flex-direction:column}.mt .sprech>*{order:5}.mt .sprech>.kopf{order:0}.mt .sprech>.auf{order:1}.mt .sprech>.werk{order:2;margin-bottom:0}.mt .sprech>.frage{order:3;position:relative;margin:10px 0 6px;border-width:2px}.mt .sprech>.werk .gi{margin-bottom:4px}
+.mt .sprech>.frage:before,.mt .sprech>.frage:after{content:"";position:absolute;left:calc(var(--sx,40px) - 12px);top:-15px;border:11px solid transparent;border-top:0;border-bottom:15px solid var(--blau)}
+.mt .sprech>.frage:after{top:-11px;border-bottom-color:#e9f0f9}
+
+.mt .kopf{min-height:34px}
+.mt .lob{display:inline-block;background:var(--gruen);color:#fff;font-weight:700;font-size:1.2em;border-radius:17px;padding:2px 14px;margin-right:10px}
+.mt .lob.neu{animation:lob 1.3s ease-out}
+@keyframes lob{0%{transform:scale(.4);opacity:0;box-shadow:0 0 0 0 rgba(46,125,79,.8)}25%{transform:scale(1.18);opacity:1}45%{transform:scale(1);box-shadow:0 0 0 12px rgba(46,125,79,.35)}100%{box-shadow:0 0 0 22px rgba(46,125,79,0)}}
+.mt .alt{overflow:visible;display:flex;align-items:center;flex:1}.mt .alt .war{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mt .fb{position:relative;font-size:16px;line-height:1.35;border-radius:12px;padding:8px 11px;margin:0;border:2px solid var(--blau);background:#eef3f9;font-weight:600;align-self:start}
+.mt .fb:empty{display:none}
+.mt .fb.tip{border-color:#c97a00;background:#ffd48a}.mt .fb.rot{border-color:var(--rot);background:#fdecea}.mt .fb.gut{border-color:var(--gruen);background:#e3f4e8}
+.mt .fb:before{content:"";position:absolute;width:14px;height:14px;background:inherit;border:inherit;border-width:0 0 2px 2px;transform:rotate(45deg);left:-9px;top:14px}
+.mt .fb.da{animation:blase .35s ease-out}
+@keyframes blase{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:none}}
+@media (min-width:620px){
+.mt.mit{grid-template-columns:minmax(0,1fr) 198px;column-gap:18px}.mt .rechts{padding-top:38px;min-width:0}
+}
+@media (min-width:720px){.mt.mit{grid-template-columns:minmax(0,1fr) 226px}.mt .ta{grid-template-columns:repeat(3,68px)}}
+@media (max-width:619px){.mt.mit{display:flex;flex-direction:column}.mt .rechts{display:contents}.mt .rechts .ta{order:2}}
+.mt .fb.tip.da{animation:hops 1.1s ease-out}
+@keyframes hops{0%{transform:scale(.5);opacity:0}18%{transform:scale(1.06) translateY(-16px);opacity:1}36%{transform:translateY(0)}52%{transform:translateY(-9px)}68%{transform:translateY(0)}82%{transform:translateY(-4px)}100%{transform:none}}
+/* Antworten: groß und blau. Hilfe-Knöpfe: klein, grau, unter einer Linie */
+.mt .ant button{background:#dbe8f8;border-color:#24476b;border-width:2px 2px 4px;color:#16304b;font-weight:700;font-size:1.05em;min-height:48px;padding:6px 18px}
+.mt .ant button.falsch{background:#fdecea}
+.mt .knoepfe{border-top:2px solid #d3d9e0;padding-top:8px;margin-top:10px;gap:8px}
+.mt .knoepfe button{font-size:.8em;min-height:44px;border:1px solid transparent;border-radius:22px;background:#eceff3;color:#46505c;padding:4px 13px;display:inline-flex;align-items:center;gap:6px}
+.mt .knoepfe button[hidden]{display:none}
+.mt .knoepfe #tipp{background:#ffe3b3;color:#7a4200}
+.mt .knoepfe svg{width:18px;height:18px;flex:none}
+.mt.fertig .knoepfe{border-top:0;padding-top:0;margin-top:4px}
+.mt.fertig .knoepfe #neu{background:#dbe8f8;border:2px solid #24476b;border-bottom-width:4px;border-radius:8px;color:#16304b;font-size:1em}
+@media (max-width:619px){.mt .knoepfe svg{display:none}.mt .knoepfe{gap:6px}.mt .knoepfe button{padding:4px 11px}}
+
+.mt .fb{width:fit-content;max-width:100%;margin:12px 0 8px;font-size:17px;padding:9px 14px;transform-origin:36px 0}
+.mt .fb:before{transform:rotate(135deg);left:28px;top:-9px}
+.mt.fertig .links>.fb{order:3}
+
+/* Ruhig (30.12., 23:08): wenige Rahmen. Nur die Aufgabe hat eine Fläche, der Schritt ist blauer Text, Tasten nur wenn nötig */
+.mt .auf,.mt .frage{border:0;border-radius:10px;padding:8px 14px}
+.mt.mitauf:not(.fertig) .links:not(.sprech)>.frage{background:none;padding:2px 14px;color:#1d4f91}
+@keyframes ruhig{0%{background:#bcd5f3;transform:translateY(12px);opacity:.2}35%{background:#bcd5f3;transform:none;opacity:1}100%{background:rgba(188,213,243,0)}}
+.mt.mitauf .links:not(.sprech)>.frage.frisch{animation-name:ruhig}
+.mt .links.sprech>.frage{border:2px solid var(--blau)}
+.mt.fertig .frage{background:#eaf6ee}
+.mt .ta.aus{visibility:hidden}
+.mt .ta button:not(.pr){border:0;background:#eef1f5;border-radius:10px}
+.mt .ta .pr{border:0;border-radius:10px}
+.mt .ant button,.mt.fertig .knoepfe #neu{border:0;border-radius:10px;background:#cfe1f7;box-shadow:0 3px 0 #9dbce0}
+.mt .ant button.falsch{background:#fbd5d1;box-shadow:0 3px 0 #e2a49d}
+.mt .knoepfe{border-top:0;padding-top:0;margin-top:14px}
+.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{background:#eceff3;padding:4px 9px}@media (min-width:620px){.mt .knoepfe #loesung,.mt:not(.fertig) .knoepfe #neu{padding:4px 13px}}
+.mt .alt .war{display:none}
+.mt .fbz{display:flex;align-items:flex-end;gap:4px;margin:8px 0 6px}.mt .fbz:has(.fb:empty){display:none}
+.mt .fbz .fb{margin:0;border:0;min-width:0}
+.mt .fbz .fb:before{display:none}
+.mt .fbz .fb.gut,.mt .fbz .fb.neutral{background:none;padding:2px 14px;color:#25613d}.mt .fbz .fb.neutral{color:#33475c}
+.mt .fbz{margin-top:2px}.mt .fbz.mitf{margin-top:11px}
+.mt .fbz.mitf .fb{background:#ffe3b3;transform-origin:34px 0}
+.mt .fbz.mitf .fb:before{display:block;border:10px solid transparent;border-bottom:12px solid #ffe3b3;border-top:0;background:none;width:0;height:0;transform:none;left:24px;top:-11px}
+.mt.fertig .links>.fbz{order:3}
+.mt:has(.fb.rot) .lob{visibility:hidden}
+.mt .ta.nurpr button:not(.pr){opacity:0}
+@media (max-width:619px){.mt .ta.aus{display:none}}
+
+/* Lösung am Ende: Karte, breit rechts an der Stelle der Tasten */
+.mt .loesbox>div{background:#e9f5ec;border-radius:12px;padding:10px 14px;font-size:1.15em;line-height:1.35}.mt .loesbox>.loes{background:#fdeeee}
+.mt .loesbox .n+.n{margin-top:8px}
+@media (min-width:620px){.mt.mit{position:relative}.mt.mit.fertig .loesbox{position:absolute;right:0;top:34px;width:198px;margin:0}}
+@media (min-width:720px){.mt.mit.fertig .loesbox{width:226px}}
+
+/* Szene über der Aufgabe: flach, damit am iPad quer alles sichtbar bleibt */
+.mt .szene{margin:0 0 6px}.mt .szene:empty{display:none}.mt .szene svg{display:block;width:100%;height:auto;font-family:inherit}
+.mt .links.sprech>.szene{order:1}.mt.fertig .links>.szene{order:0}.mt.fertig .links>.kopf{order:0}
+/* Enter steht dort, wo gearbeitet wird */
+.mt #ant button[data-t=pr]{text-align:center;justify-content:center;background:#24476b;color:#fff;box-shadow:0 3px 0 #16304b;min-width:120px}
+
+/* Kopf (31.12., 0:23): Aufgabe fett, Frage direkt darunter, links ein oranger Strich über beide. Dann Szene, dann Arbeit */
+.mt .links{display:flex;flex-direction:column}
+.mt .links>*{order:5}.mt .links>.kopf{order:0}.mt .links>.auf,.mt.fertig .links>.auf{order:1}.mt .links>.frage,.mt.fertig .links>.frage{order:2}.mt .links>.szene,.mt.fertig .links>.szene,.mt .links.sprech>.szene{order:3}
+.mt .links.sprech>.auf{order:1}.mt .links.sprech>.werk{order:4}.mt .links.sprech>.frage{order:5}
+.mt.fertig .links>.ant{order:6}.mt.fertig .links>.knoepfe,.mt.fertig .links>.sdg,.mt.fertig .links>.fbz{order:7}
+.mt .auf,.mt:not(.fertig) .links:not(.sprech)>.frage{background:none;border:0;border-left:5px solid var(--orange);border-radius:0;padding:2px 0 2px 12px}
+.mt .auf{margin:0 0 8px}.mt.mitauf:not(.fertig) .links:not(.sprech)>.auf{margin:0;padding-bottom:3px}
+.mt.mitauf:not(.fertig) .links:not(.sprech)>.frage{padding:1px 0 3px 12px}
+.mt .szene{margin:2px 0 8px}
+@keyframes ruhig{0%{background:#bcd5f3;opacity:.2}35%{background:#bcd5f3;opacity:1}100%{background:rgba(188,213,243,0)}}
+.mt:not(.mitauf):not(.fertig) .links:not(.sprech)>.frage.frisch{animation-name:ruhig}
+.mt.fertig .links>.werk{order:4}.mt.fertig .links>.loesbox{order:5}.mt .auf b{font-weight:inherit}
+
+/* Haken direkt hinter der eingegebenen Lösung (31.12., 0:27) */
+.mt{position:relative}
+.mt .hk{color:var(--gruen);font-weight:700;font-size:1.05em;line-height:1;display:inline-block}
+.mt .gi i{position:relative}.mt .gi i .hk.ecke{position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;background:var(--gruen);color:#fff;font-size:12px;line-height:17px;text-align:center;font-style:normal}
+.mt .hk.neu{animation:hk .5s ease-out}@keyframes hk{0%{transform:scale(0)}60%{transform:scale(1.5)}100%{transform:none}}
+.mt .ant button.ja{position:relative;background:#d9f0df;color:#1f5c36;box-shadow:0 0 0 2px var(--gruen)}
+.mt .ant button.ja:after{content:"✓";position:absolute;right:-6px;top:-10px;width:25px;height:25px;border-radius:50%;background:var(--gruen);color:#fff;font-size:15px;line-height:25px;text-align:center}
+
+/* Schriftliche Rechnung: Auch am Ende bleibt die Rechnung an ihrem Platz, der Satz steht darunter */
+.mt.fertig .links.gitter>.frage{order:5}.mt.fertig .links.gitter>.loesbox{order:6}
+/* Der Satz am Ende sieht aus wie die Frage vorher, mit grünem Strich. So springt nichts */
+.mt.fertig .links>.auf{margin:0;padding-bottom:3px}.mt.fertig.mitauf .links.gitter>.auf{margin:0 0 8px;padding-bottom:2px}
+.mt.fertig .links>.frage{background:none;border:0;border-left:5px solid var(--gruen);border-radius:0;padding:1px 0 3px 12px;font-size:1.04em}
+.mt.fertig .links:not(.gitter)>.frage{margin-bottom:8px}.mt.fertig .links.gitter>.frage{margin:8px 0}
+.mt.fertig .frage.frisch{animation-name:ruhig}
+
+/* Szene und Bild darunter sind eine Karte, nicht zwei Bilder */
+.mt .links.eins>.szene{margin-bottom:0}.mt .links.eins>.szene svg{border-radius:10px 10px 0 0}.mt .links.eins>.werk>svg:first-child{background:#f1f7fc;border-radius:0 0 10px 10px;max-width:none!important}
+
+/* Satz zur richtigen Antwort: oben neben „Richtig!“ */
+.mt .alt{display:flex;align-items:center;min-width:0;flex:1}.mt .alt .lob{flex:none}
+.mt .alt:has(.satz){background:#dcf1e3;border-radius:17px;padding-right:12px;flex:0 1 auto}.mt .kopf:has(.satz){gap:8px}.mt .alt:has(.satz) .lob{margin-right:8px;font-size:1.12em;padding:3px 11px}
+.mt .satz{color:#1d5a35;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap;min-width:0;overflow:hidden}
+.mt .satz.zwei{font-size:15px;line-height:1.13;white-space:normal;overflow:visible}
+.mt:has(.fb.rot) .alt:has(.satz){visibility:hidden}
+@media(max-width:619px){.mt .kopf:has(.satz) .stand{display:none}.mt .alt .lob{font-size:1.1em;padding:2px 10px;margin-right:8px}}
+.mt .kopf{min-height:36px}
+
+/* Tablet hochkant im Kurs: erst die Tasten, dann Knöpfe und Tipp. So verschiebt der Tipp die Tasten nicht. */
+@media (min-width:450px) and (max-width:619px){.mt.mit .links{display:contents}.mt.mit .links>.knoepfe,.mt.mit .links>.fb,.mt.mit .links>.fbz,.mt.mit .links>.sdg{order:9!important}.mt.mit .rechts .ta{order:8!important}}
+
+/* Lösung unten neben den Zeilen mit dem Haken (Lehrkraft 01.01.2027) */
+.mt .loesbox .n .n{display:inline;margin:0}
+@media (min-width:620px){.mt.mit.fertig .loesbox.unten{right:auto;width:max-content}}
+/* Lösung deutlich hervorheben (Lehrkraft 01.01.2027, 13:36) */
+.mt .loesbox>div{background:#fff;border:3px solid var(--gruen);padding:0 16px 12px;overflow:hidden;color:#14224d;font-size:1.3em;box-shadow:0 3px 0 rgba(20,34,77,.14)}
+.mt .loesbox>div::before{content:"Lösung";display:block;margin:0 -16px 9px;padding:4px 16px;background:var(--gruen);color:#fff;font-size:.86em}
+.mt .loesbox>.gut,.mt .loesbox>.loes{color:#14224d;background:#fff}
+/* Jede richtige Eingabe leuchtet grün, der Lösungssatz am Ende ist groß (Lehrkraft 01.01.2027, 13:37) */
+.mt .lin>div:has(.hk):not(:has(.k)){width:fit-content;background:#cfeed7;border-radius:8px;box-shadow:-4px 0 0 #cfeed7,6px 0 0 #cfeed7}
+.mt .lin>div:has(.hk):has(.k) .erg:has(~.hk){background:#cfeed7;border-radius:6px;box-shadow:0 0 0 4px #cfeed7}
+.mt.fertig .lin>div:has(.hk){box-shadow:0 0 0 3px #cfeed7,0 0 0 5px var(--gruen)}
+.mt .lin>div:has(.hk) .hk{color:var(--gruen);font-size:1.15em}
+.mt.fertig .links:not(.x)>.frage:has(.ok){background:#cfeed7;border-left:7px solid var(--gruen);border-radius:0 10px 10px 0;padding:6px 12px;font-size:1.22em;animation:none;color:#14224d}
+
+@media (min-width:620px){.mt.mit.fertig .loesbox.darunter{position:static;width:fit-content;max-width:100%;margin:6px 0;order:4!important}}
+.mt .tfl>div:has(.hk),.mt .tfl>div:has(.hk) .erg{background:none!important;box-shadow:none!important}.mt .tfl>div:has(.hk) .hk{color:#9be0b0!important}
+@media (max-width:300px){.mt .lin{font-size:.84em}.mt .lin>div:has(.hk) .hk{font-size:1em;margin-left:3px}}
+/* Auch nach „Lösung zeigen“ ist alles grün, nicht rot (Lehrkraft 01.01.2027, 13:57) */
+/* Lösungszahlen schwarz auf hellgrünem Kästchen (Lehrkraft 01.01.2027, 14:11), ebenso die richtige Eingabe */
+.mt .erg.neu,.mt .gi i.neu,.mt .gi .u i.neu,.mt .tfl .erg.neu{color:#111!important;background:#cfeed7;border-radius:6px}
+.mt .erg.neu{box-shadow:0 0 0 3px #cfeed7;margin:0 3px}
+.mt .tfl .erg.neu{box-shadow:0 0 0 5px #cfeed7;margin:0 5px}
+.mt .lin>div:has(.hk) .erg[data-h],.mt .gi i[data-h],.mt .gi .u i[data-h]{color:#111}
+.mt .gi i[data-h]{background:#cfeed7}
+
+/* Probe untereinander in der Lösungskarte, am Ende die ganze Ergebniszeile schwarz auf Hellgrün */
+.mt .pro{display:grid;width:max-content;font-size:.95em;line-height:1.35;text-align:center;margin-top:2px;color:#111}
+.mt .pro .u{font-size:.66em;line-height:1.3;color:#8a5a00;min-height:1.3em}.mt .pro .st{border-top:2px solid #111;padding-top:3px}.mt .pro .li{border-bottom:2px solid #111}
+.mt .pro b{display:block;background:#cfeed7;color:#111}
+.mt.fertig .gi .st i.r{color:#111;background:#cfeed7}
+.mt.fertig .lin .erg{color:#111;background:#cfeed7;border-radius:6px;box-shadow:0 0 0 3px #cfeed7;margin:0 3px}
+
+/* Handy, allein: lange Zeilen des Rechenwegs etwas kleiner */
+@media (max-width:300px){.mt .lin.weg>div{font-size:.84em}}
+@media (max-width:300px){.mt.fertig .lin .erg{margin:0;box-shadow:none}.mt.fertig .lin>div:has(.hk){font-size:.92em}}
+
+/* Satz hinter dem Haken */
+.mt .lin .hs{font-size:17px;font-weight:700;color:#1d5a35;margin-left:12px;white-space:nowrap}.mt .lin .hs.u{flex-basis:100%;display:block;margin:0 0 3px;line-height:1.2;white-space:normal}.mt .lin>div:has(.hs.u){flex-wrap:wrap}
+.mt .alt:has(.satz[style*=none]){background:none;padding:0}
+.mt .hinw{width:fit-content;max-width:100%;font-size:17px;font-weight:700;line-height:1.25;color:#1d5a35;background:#cfeed7;border-radius:8px;padding:5px 12px;margin:6px 0 2px}
+.mt.fertig .erg,.mt.fertig .gi .q i.r{color:#111;background:#cfeed7;border-radius:6px}
+.mt.fertig table .erg,.mt.fertig .erg:not(.lin .erg){padding:1px 5px}
+.mt .ein{background:#ffd48a;color:#14224d;border-radius:7px;padding:1px 8px;box-shadow:inset 0 0 0 2px #e08a00}.mt .ein .k{border:0;background:none;min-height:0;height:1.1em;min-width:1em}.mt.fertig .lin{border:3px solid var(--gruen);border-radius:12px;padding:0 14px 4px;width:fit-content;max-width:100%;box-sizing:border-box;box-shadow:0 3px 0 rgba(20,34,77,.14);overflow:hidden;margin-top:6px}.mt.fertig .lin::before{content:'Lösung';display:block;margin:0 -14px 3px;padding:3px 14px;background:var(--gruen);color:#fff;font-size:.86em}.mt.fertig .lin>div:has(.hk){box-shadow:none}.mt.fertig .lin>div{min-height:31px}@media(max-width:360px){.mt.fertig .lin{padding:0 7px 4px;font-size:.78em}.mt.fertig .lin::before{margin:0 -7px 3px;padding:3px 7px}.mt .ein{padding:1px 5px}}.mt .ut{border-collapse:collapse;margin:8px 0 0}.mt .ut td,.mt .ut th{border:1px solid #9aa3ad;padding:3px 11px;text-align:center}.mt .ut th{background:#eef3f9;color:#24476b;text-align:left}.mt .ut .j{background:#ffe3b3}
+@media (max-width:300px){.mt .lin .hs{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="mt mit">
+<div class="links"><div class="kopf"><div class="stand" id="stand"></div><div class="alt" id="alt"></div></div><div class="szene" id="szene"></div><div class="auf" id="auf"></div><div class="frage" id="frage" aria-live="polite"></div><div class="werk" id="werk"></div><div class="ant" id="ant"></div><div class="loesbox" id="loesbox"></div><div class="knoepfe"><button type="button" id="tipp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.6 1 .6 1.7h6c0-.7 0-1.2.6-1.7A6 6 0 0 0 12 3z"/></svg>Tipp</button><button type="button" id="loesung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Lösung zeigen</button><button type="button" id="neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.8 4.5M20 4v7h-7"/></svg>Neue Zahlen</button></div><div class="fbz" id="fbz"><div class="fb" id="fb" aria-live="polite"></div></div><div class="sdg">🌍 SDG 5: Geschlechtergleichheit</div></div>
+<div class="rechts"><div class="ta" id="ta"><button type="button" data-z="1">1</button><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" data-z="5">5</button><button type="button" data-z="6">6</button><button type="button" data-z="7">7</button><button type="button" data-z="8">8</button><button type="button" data-z="9">9</button><span class="leer"></span><button type="button" data-z="0">0</button><button type="button" data-z="weg" aria-label="löschen">⌫</button><button type="button" class="pr" data-z="pr">Enter</button></div></div>
+</div>
+<script>
+(function(){
+/*{"titel": "Leons Umfrage", "blase": "Zähle die Zettel.", "sdg": "5", "css": ".mt .ein{background:#ffd48a;color:#14224d;border-radius:7px;padding:1px 8px;box-shadow:inset 0 0 0 2px #e08a00}.mt .ein .k{border:0;background:none;min-height:0;height:1.1em;min-width:1em}.mt.fertig .lin{border:3px solid var(--gruen);border-radius:12px;padding:0 14px 4px;width:fit-content;max-width:100%;box-sizing:border-box;box-shadow:0 3px 0 rgba(20,34,77,.14);overflow:hidden;margin-top:6px}.mt.fertig .lin::before{content:'Lösung';display:block;margin:0 -14px 3px;padding:3px 14px;background:var(--gruen);color:#fff;font-size:.86em}.mt.fertig .lin>div:has(.hk){box-shadow:none}.mt.fertig .lin>div{min-height:31px}@media(max-width:360px){.mt.fertig .lin{padding:0 7px 4px;font-size:.78em}.mt.fertig .lin::before{margin:0 -7px 3px;padding:3px 7px}.mt .ein{padding:1px 5px}}.mt .ut{border-collapse:collapse;margin:8px 0 0}.mt .ut td,.mt .ut th{border:1px solid #9aa3ad;padding:3px 11px;text-align:center}.mt .ut th{background:#eef3f9;color:#24476b;text-align:left}.mt .ut .j{background:#ffe3b3}\n@media (max-width:300px){.mt .lin .hs{font-size:13.5px}}\n"}*/
+var TE=(function(){var LOGO="data:image/png;base64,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";// Flache Szene über der Aufgabe (31.12.2026): 460 × 78, der Boden liegt bei y = 66
+var LN='#14224d';
+function R(x,y,b,h,f,r,m){return '<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" rx="'+(r||0)+'" fill="'+f+'"'+(m||'')+'/>'}
+function C(x,y,r,f,m){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(m||'')+'/>'}
+function P(d,f,s,b){return '<path d="'+d+'" fill="'+(f||'none')+'"'+(s?' stroke="'+s+'" stroke-width="'+(b||2)+'" stroke-linecap="round" stroke-linejoin="round"':'')+'/>'}
+function S(x,y,t,g,f,a){return '<text x="'+x+'" y="'+y+'" font-size="'+(g||12)+'" font-weight="700" fill="'+(f||'#24476b')+'" text-anchor="'+(a||'middle')+'">'+t+'</text>'}
+function O(x,y,b,h,f,r,w){return R(x,y,b,h,f,r,' stroke="'+LN+'" stroke-width="'+(w||1.6)+'"')}
+function Q(x,y,r,f,w){return C(x,y,r,f,' stroke="'+LN+'" stroke-width="'+(w||1.6)+'"')}
+function DU(x,y,b,h,r){return R(x,y,b,h,LN,r,' opacity=".16"')}
+function HE(x,y,b,h,r){return R(x,y,b,h,'#fff',r,' opacity=".35"')}
+function reif(x,y,r){return Q(x,y,r,'#39445a',1.4)+Q(x,y,r*.45,'#dfe5ec',1)}
+function schule(x){function f(a,b){return O(x+a,b,13,11,'#a9d3f5',1,1.2)+P('M'+(x+a+3)+' '+(b+8)+' l5 -5',0,'#fff',1.3)}return O(x+5,21,90,45,'#f6dfc4',1)+DU(x+6,60,88,5)+O(x+1,14,98,8,'#2c4a86',2)+HE(x+4,15.5,92,2,1)+O(x+29,24,42,26,'#fff',3,1.2)+'<image href="'+LOGO+'" x="'+(x+32)+'" y="25" width="36" height="24"/>'+f(10,28)+f(77,28)+f(10,46)+f(77,46)+O(x+40,52,20,14,'#a9d3f5',1,1.4)+P('M'+(x+50)+' 52 v14',0,LN,1.4)}
+function baum(x,r){r=r||13;var m=r/13;return P('M'+(x-3)+' 66 l1 -18 h4 l1 18z','#a0683a',LN,1.5)+P('M'+(x-11*m)+' '+(66-14)+' q'+-7*m+' '+-3*m+' '+-4*m+' '+-10*m+' q'+-1*m+' '+-8*m+' '+7*m+' '+-9*m+' q'+3*m+' '+-10*m+' '+12*m+' '+-7*m+' q'+9*m+' '+-1*m+' '+9*m+' '+8*m+' q'+6*m+' '+4*m+' '+2*m+' '+11*m+' q'+-2*m+' '+8*m+' '+-10*m+' '+7*m+'z','#6cb35f',LN,1.6)+P('M'+(x-9*m)+' '+(66-14-9*m)+' q'+1*m+' '+-6*m+' '+6*m+' '+-7*m,0,'#a5d793',2)}
+function kind(b,x,h,li){h=h||62;var w=Math.round(h*b[1]),q='<image href="'+b[0]+'" x="'+(li?-x-w:x)+'" y="'+(70-h)+'" width="'+w+'" height="'+h+'"/>';return li?'<g transform="scale(-1 1)">'+q+'</g>':q} // li: schaut nach links
+function links(x,h){return '<g transform="translate('+x+' 0) scale(-1 1)">'+h+'</g>'}
+// Verteilt [Breite, Zeichenfunktion] gleichmäßig über die ganze Szene
+function rh(){var a=[].slice.call(arguments),w=a.reduce(function(s,q){return s+q[0]},0),l=(452-w)/Math.max(1,a.length-1),x=4;return a.map(function(q){var h=q[1](x);x+=q[0]+Math.min(l,60);return h}).join('')}
+var SCH=[100,schule],BA=[26,function(x){return baum(x+13)}],BG=[34,function(x){return baum(x+16,16)}],KT=[62,function(x){return karton(x,44)+karton(x+32,44)+karton(x+16,22)}],KI=[112,function(x){return kiste(x,50)+kiste(x+38,50)+kiste(x+76,50)+kiste(x+19,24)+kiste(x+57,24)}];
+function TO(b,t,z,f,d,tf){return [b,function(x){return tonne(x,b,f||'#4a5563',d||'#2b333d',t,z,tf)}]}
+function GE(t,b){return TO(b||84,t,0,'#f2c230','#c99a12','#1f2933')}
+function BE(n){return [n*20,function(x){for(var h='',i=0;i<n;i++)h+=becher(x+10+i*20,66,[5,4,6,5,6][i%5]);return h}]}
+function ST(t,b){return [b||118,function(x){return stand(x,t,b||118)}]}
+function KA(t){return [64,function(x){return kasse(x,t)}]}
+function tonne(x,b,f,d,t,z,tf){return O(x,26,b,40,f,3)+DU(x+1,59,b-2,6)+O(x-3,19,b+6,8,d,3)+HE(x+1,20.5,b-2,1.8,1)+S(x+b/2,z?41:50,t,t.length>9?10.5:12,tf||'#fff')+(z?S(x+b/2,57,z,13,tf||'#fff'):'')}
+function lkw(x,t,f){return O(x+86,58,8,5,'#39445a')+O(x,18,88,42,f||'#3e9b5f',3)+DU(x+1,54,86,5)+P('M'+(x+90)+' 60 V31 h18 q4 0 6 6 l4 9 v14z',f?'#2c4a86':'#2e7d4f',LN,1.6)+P('M'+(x+97)+' 45 v-9 h10 l4 9z','#a9d3f5',LN,1.2)+O(x+113,50,5,4,'#f9c833',1,1)+(t?O(x+5,26,78,21,'#fff',3,1.2)+S(x+44,41,t,12.5):'')+[18,66,102].map(function(q){return reif(x+q,61,7)}).join('')}
+function rad(x,f,k,h){function w(a){return C(a,57,9,'none',' stroke="'+LN+'" stroke-width="2.6"')+C(a,57,1.6,LN)+P('M'+(a-6)+' 57 h12 M'+a+' 51 v12',0,'#8b97a8',.8)}
+ var g='M'+x+' 57 l10 -16 h12 l4 16 M'+(x+10)+' 41 l4 16 M'+(x+22)+' 41 l-2 -8 h5';return w(x)+w(x+26)+P(g,0,LN,4.4)+P(g,0,f||'#e0453a',2.2)+(k===0?P('M'+(x+6)+' 39 h7',0,LN,3.4):P('M'+(x+13)+' 22 l-2 17 l4 14 M'+(x+12)+' 26 l10 8',0,LN,6.6)+P('M'+(x+13)+' 22 l-2 17 l4 14',0,k||'#3d6fd1',4)+P('M'+(x+12)+' 26 l10 8',0,h||'#8d5a3b',3.4)+Q(x+15,13,6.8,h||'#8d5a3b',1.5)+P('M'+(x+7)+' 12.5 q8 -14 16 0z','#f39a1e',LN,1.5))}
+function sack(x,t,b){b=b||30;var r=x+b;return P('M'+(x+6)+' 33 q-8 9 -6 24 q1 9 7 9 h'+(b-14)+' q6 0 7 -9 q2 -15 -6 -24z','#dcb27a',LN,1.7)+P('M'+(r-6.5)+' 42 q4 12 -1 20',0,'#b98a50',2.4)+P('M'+(x+5)+' 27 q3 3 2 6 h'+(b-14)+' q-1 -3 2 -6 q-3 1.5 -5 0 q-'+(b-20)/2+' 2.5 -'+(b-20)+' 0 q-3 1.5 -5 0z','#ecca98',LN,1.5)+O(x+5,32,b-10,3.6,'#e0453a',1.5,1.2)+(t!==undefined?S(x+b/2,56,t,13,'#3a2407'):'')}
+function kiste(x,y){var h='',i;for(i=0;i<5;i++)h+=O(x+4+i*6,y-10,2.4,5,'#2c4a86',.6,.7)+O(x+3+i*6,y-6,4.4,10,['#5b9be0','#4fa66a'][i%2],1,.9);return h+O(x,y,34,16,'#f39a1e',2,1.5)+DU(x+1,y+12,32,3)+O(x+9,y+4,16,5,'#fff3dc',2,1)}
+function stand(x,t,b){b=b||104;var h=O(x+5,24,5,42,'#a0683a',0,1.3)+O(x+b-10,24,5,42,'#a0683a',0,1.3)+O(x+1,46,b-2,20,'#ecca98',2)+DU(x+2,46.8,b-4,3),i,n=Math.round(b/13),s=b/n;for(i=0;i<n;i++)h+=P('M'+(x+i*s)+' 11 h'+s+' v14 a'+s/2+' 6 0 0 1 '+-s+' 0z',i%2?'#fff':'#e0453a',LN,1.2);return h+S(x+b/2,61,t,12,'#3a2407')}
+function haus(x,f){return O(x+36,12,6,12,'#c9583f',0,1.3)+O(x+4,31,44,35,f||'#fbd38d',1)+DU(x+5,60,42,5)+P('M'+(x-2)+' 34 L'+(x+26)+' 10 L'+(x+54)+' 34z','#d9634a',LN,1.8)+P('M'+(x+8)+' 29.5 L'+(x+25)+' 15',0,'#f3a08c',2)+O(x+10,40,12,12,'#a9d3f5',1,1.3)+P('M'+(x+16)+' 40 v12 M'+(x+10)+' 46 h12',0,LN,1)+O(x+29,43,12,23,'#a0683a',1,1.4)+C(x+38,55,1.2,'#f9c833')}
+function markt(x,t){return O(x+3,28,82,38,'#edf2f8',1)+O(x,14,88,16,'#3d6fd1',2)+HE(x+3,15.5,82,2,1)+S(x+44,26.5,t||'Supermarkt',12,'#fff')+O(x+9,37,30,15,'#a9d3f5',1,1.3)+P('M'+(x+14)+' 48 l7 -7',0,'#fff',1.6)+O(x+52,37,22,29,'#a9d3f5',1,1.3)+P('M'+(x+63)+' 37 v29',0,LN,1.3)}
+function schild(x,t,b,f,tf){return O(x+b/2-2.5,40,5,26,'#a0683a',0,1.3)+R(x,21,b,22,f||'#fff',4,' stroke="'+LN+'" stroke-width="1.7"')+S(x+b/2,36.5,t,12.5,tf)}
+function zettel(x,b,t,z){return R(x,14,b,44,'#fff',5,' stroke="#c3cfdd" stroke-width="1.5"')+S(x+b/2,z?31:41,t,11.5,'#5b6470')+(z?S(x+b/2,49,z,15):'')}
+function sagt(x,b,t,l){return R(x,12,b,28,'#fff',9,' stroke="#9fb3cc" stroke-width="1.5"')+P(l?'M'+(x+2)+' 22 l-9 7 l10 3z':'M'+(x+b-2)+' 22 l9 7 l-10 3z','#fff','#9fb3cc',1.5)+R(l?x+1:x+b-6,20,5,14,'#fff')+S(x+b/2,31,t,13)}
+function becher(x,y,n){var h='',i;for(i=0;i<(n||1);i++)h+=P('M'+(x-6)+' '+(y-15-i*6)+' h12 l-2 15 h-8z','#8ec5f0',LN,1.3)+P('M'+(x-3.4)+' '+(y-12.5-i*6)+' l.6 '+(i?3:9),0,'#fff',1.3)+P('M'+(x-6.8)+' '+(y-15-i*6)+' h13.6',0,LN,2);return h}
+function bus(x){return P('M'+x+' 60 V26 q0 -7 7 -7 h94 q7 0 9 8 l3 16 v17z','#fbc02d',LN,1.7)+R(x+1,46,111,3,'#e39a10')+[8,31,54].map(function(q){return O(x+q,26,19,14,'#a9d3f5',2,1.3)+P('M'+(x+q+4)+' 36 l6 -6',0,'#fff',1.3)}).join('')+O(x+79,26,12,33,'#a9d3f5',1,1.3)+P('M'+(x+96)+' 41 v-15 h6 q3 0 4 5 l2 10z','#a9d3f5',LN,1.3)+S(x+51,57,'Schulbus',9.5,'#3a2407')+[14,98].map(function(q){return reif(x+q,61,7.5)}).join('')}
+function auto(x,f){return P('M'+x+' 58 v-10 q2 -5 12 -6 l8 -11 q1 -1.5 3 -1.5 h20 q2 0 4 2 l10 10.5 q11 1 12 7 v9z',f||'#4d8be0',LN,1.7)+P('M'+(x+17)+' 42 l6.5 -8.5 h8.5 v8.5z M'+(x+36)+' 42 v-8.5 h8.5 l8 8.5z','#a9d3f5',LN,1.2)+O(x+64,48,5,4,'#f9e07a',1,1)+P('M'+(x+37)+' 47 h5',0,LN,1.5)+[15,53].map(function(q){return reif(x+q,59,7)}).join('')}
+function uhr(x,y,r){var h=Q(x,y,r,'#fff',2.8),i;for(i=0;i<12;i++)h+='<path d="M'+x+' '+(y-r*.84)+' v'+r*.14+'" stroke="'+LN+'" stroke-width="1.3" transform="rotate('+i*30+' '+x+' '+y+')"/>';return h+P('M'+x+' '+(y-r*.6)+' V'+y+' l'+r*.42+' '+r*.24,0,'#e0453a',2.4)+C(x,y,1.8,LN)}
+function tafel(x,b,t){return P('M'+(x+12)+' 50 l-4 16 M'+(x+b-12)+' 50 l4 16',0,LN,4)+O(x,12,b,36,'#a0683a',3)+O(x+3,15,b-6,30,'#2f5d50',1,1)+S(x+b/2,36,t,17,'#fff')}
+function karton(x,y){return O(x,y,30,22,'#d9ab6c',1,1.5)+R(x+12,y+.8,6,20.4,'#f0d6a8')+DU(x+1,y+18,28,3)+P('M'+x+' '+(y+5)+' h30',0,LN,.8)}
+function kasse(x,t){return O(x+6,24,52,9,'#7cc597',2,1.5)+P('M'+(x+24)+' 28.5 h16',0,LN,2.2)+O(x,32,64,34,'#35905a',4)+DU(x+1,60,62,5,3)+S(x+32,54,t,15,'#fff')}
+function preis(x,y,t){return O(x-15,y-11,30,15,'#fff',4,1.3)+S(x,y+1,t,11)}
+function tuete(x,t){return P('M'+(x+2)+' 66 l-1 -28 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3 l-1 25z','#f3dcae',LN,1.5)+P('M'+(x+5)+' 45 v17',0,'#fff',1.5)+S(x+15,58,t,12,'#3a2407')}
+function korb(x,b,t){var h='',i;for(i=0;i<Math.floor((b-10)/13);i++)h+='<ellipse cx="'+(x+12+i*13)+'" cy="'+(39-i%2*4)+'" rx="8" ry="6" fill="#e0a75e" stroke="'+LN+'" stroke-width="1.4"/>'+P('M'+(x+9+i*13)+' '+(37-i%2*4)+' h6',0,'#fbe3b8',1.6);return h+P('M'+x+' 42 h'+b+' l-5 24 h'+(10-b)+'z','#cf9a5a',LN,1.6)+O(x+b/2-19,47,38,15,'#fff3dc',3,1)+S(x+b/2,59,t,13,'#3a2407')}
+function szBild(h){var q=innerWidth>=620&&!document.querySelector('.mt.mit'),l=q?-62:0,b=q?584:460;if(q)h=baum(-32,15)+h+baum(488,15);return '<svg viewBox="'+l+' 0 '+b+' 78" aria-hidden="true"><defs><linearGradient id="szh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf9"/><stop offset="1" stop-color="#f4f9fd"/></linearGradient><clipPath id="szc"><rect x="'+l+'" width="'+b+'" height="78" rx="10"/></clipPath></defs><g clip-path="url(#szc)">'+R(l,0,b,78,'url(#szh)')+R(l,65,b,13,'#d3d9e1')+h+'</g></svg>'}
+// Marktstand als Hintergrund: Dach oben, Theke ab y
+function theke(b,h,y){var q='',i,n=18,s=(b-12)/n;q+=R(0,0,b,h,'#eaf3fb',10)+O(12,18,6,h-18,'#a0683a')+O(b-18,18,6,h-18,'#a0683a')+R(4,y,b-8,h-y,'#e3c394',4,' stroke="'+LN+'" stroke-width="2"');for(i=0;i<n;i++)q+=P('M'+(6+i*s)+' 3 h'+s+' v12 a'+s/2+' 6 0 0 1 '+-s+' 0z',i%2?'#fff':'#e0453a',LN,1.3);return q}
+
+function schoko(x,y,m){var h='',i;for(i=0;i<6;i++)h+=O(28+(i%3)*11.5,-26+Math.floor(i/3)*12.5,11.5,12.5,'#7b4a2d',1,1.4)+P('M'+(31+(i%3)*11.5)+' '+(-16.5+Math.floor(i/3)*12.5)+' h5.5',0,'#a06a45',1.6);
+ return '<g transform="translate('+x+' '+y+') scale('+(m||1)+')">'+h+P('M27 -27 l6 0 l-5 7 l3 5 l-5 6 l2 6 l-5 4 l-3 -13z','#fff',LN,1.3)+P('M1 -27 l1.5 2 q12 0 25 -2.5 l-4 8 l3 5 l-5 6 l2 7 l-2 2 H2 l-1.5 -2 l1.5 -2.5 l-1.5 -2.5 l1.5 -2.5 l-1.5 -2.5 l1.5 -2.5 l-1.5 -2.5 l1.5 -2.5z','#d5a878',LN,1.5)+P('M6 -24 v22',0,LN,1)+'</g>'}
+function ding(i){var L=LN;return [
+ // Federmappe
+ P('M14 -1 Q4 -1 2 -12 L1 -27 Q2 -43 16 -46 L98 -46 Q110 -44 111 -30 L111 -11 Q110 -1 99 -1z','#2f4ea0',L,3)+P('M14 -3 L99 -3 Q107 -4 109 -12 L109 -17 Q104 -9 95 -9 L22 -9z','#223a7d')+P('M4 -28 Q15 -32 18 -20 Q20 -8 14 -1',0,L,2.4)+P('M12 -38 H96',0,L,7.5)+P('M12 -38 H96',0,'#f1f3f6',4)+P('M16 -38 H93',0,'#a9b3c4',1).replace('/>',' stroke-dasharray="1.5 2.5"/>')+P('M95 -42 q6 -1 8 4 l3 14 q0 7 -6 7 q-6 0 -6 -6 l-2 -14 q0 -4 3 -5z','#dfe5ec',L,2)+C(100,-22,2.4,'#2f4ea0',' stroke="'+L+'" stroke-width="1.5"'),
+ // Mathebuch
+ P('M6 -4 L20 -68 Q21 -72 25 -72 L100 -72 Q105 -72 104 -67 L91 -4z','#e0453a',L,3)+P('M6 -4 Q2 -10 8 -13 L92 -13 L90 -2 L10 -2 Q6 -2 6 -4z','#fff',L,2.2)+P('M11 -9.5 H90 M11 -6 H90',0,'#aeb8c6',1)+P('M27 -66 L15 -18',0,'#b52f26',4)+P('M36 -61 h55 l-4 19 h-55z','#fff3dc',L,1.8)+S(61,-46,'Mathe',15)+P('M39 -21 l5 -13 l14 13z','#f9c833',L,1.6)+Q(76,-27,6.5,'#7cc597',1.6),
+ // Apfel
+ P('M55 -58 Q28 -72 18 -48 Q12 -24 30 -6 Q42 4 55 -2 Q68 4 80 -6 Q98 -24 92 -48 Q82 -72 55 -58z','#e0453a',L,3)+P('M80 -10 Q92 -24 89 -44',0,'#b52f26',5)+P('M27 -44 Q29 -54 38 -56',0,'#ffb3a8',4.5)+P('M55 -56 Q54 -68 60 -76',0,L,6)+P('M55 -57 Q54 -68 60 -76',0,'#a0683a',2.6)+P('M61 -66 Q70 -82 90 -76 Q82 -60 61 -66z','#6cb35f',L,2.4)+P('M64 -67 Q74 -73 84 -73',0,L,1.3)+P('M44 -57 Q55 -50 66 -57',0,L,2),
+ // Trinkflasche
+ P('M36 -60 Q36 -68 44 -70 H66 Q74 -68 74 -60 V-6 Q74 -1 68 -1 H42 Q36 -1 36 -6z','#4d9fe0',L,3)+R(65,-62,6,58,'#2f78b8',2)+R(41,-62,4,56,'#bfe0fa',2)+O(42,-82,26,13,'#2f4ea0',3,2.4)+P('M48 -82 v12 M55 -82 v12 M62 -82 v12',0,L,1.3)+P('M44 -82 Q44 -92 55 -92 Q66 -92 66 -82',0,L,5.5)+P('M44 -82 Q44 -92 55 -92 Q66 -92 66 -82',0,'#dfe5ec',2.2)+O(37,-44,36,20,'#fff',0,1.8)+S(55,-29,'0,5 l',13),
+ // Brotdose
+ P('M6 -34 L12 -4 Q13 -1 17 -1 H93 Q97 -1 98 -4 L104 -34z','#35905a',L,3)+P('M14 -7 L15 -3 H95 L97 -9z','#25693f')+P('M2 -44 Q2 -50 9 -50 H101 Q108 -50 108 -44 V-37 Q108 -33 103 -33 H7 Q2 -33 2 -37z','#7cc597',L,3)+P('M10 -45 H96',0,'#c7ecd4',3)+O(43,-41,24,17,'#f9c833',3,2)+P('M49 -30 H61',0,L,1.8),
+ // Turnschuh
+ P('M7 -14 Q2 -34 9 -52 Q12 -57 18 -52 Q26 -44 39 -53 Q43 -56 47 -51 Q56 -36 76 -31 Q103 -27 105 -13z','#f7f9fc',L,3)+P('M9 -40 Q20 -34 27 -18 L28 -13 H7 Q5 -28 9 -40z','#3d6fd1',L,1.8)+P('M80 -30 Q102 -26 104 -13 H84 Q86 -24 80 -30z','#e0453a',L,1.8)+P('M4 -14 H107 Q110 -2 100 -1 H12 Q3 -2 4 -14z','#fff',L,3)+P('M8 -7 H103',0,'#e0453a',2.5)+P('M42 -42 l10 -5 M48 -35 l11 -6 M55 -29 l11 -7',0,L,2.5)+P('M32 -20 Q50 -14 72 -22',0,'#3d6fd1',4)][i]}
+return {O:O,Q:Q,DU:DU,HE:HE,reif:reif,schoko:schoko,ding:ding,LN:LN,R:R,C:C,P:P,S:S,schule:schule,baum:baum,links:links,tonne:tonne,lkw:lkw,rad:rad,sack:sack,kiste:kiste,stand:stand,haus:haus,markt:markt,schild:schild,zettel:zettel,sagt:sagt,becher:becher,bus:bus,auto:auto,uhr:uhr,karton:karton,kasse:kasse,preis:preis,tuete:tuete,korb:korb,kind:kind,theke:theke,himmel:function(b,h,y){return '<defs><linearGradient id="szh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf9"/><stop offset="1" stop-color="#f4f9fd"/></linearGradient></defs>'+R(0,0,b,h,"url(#szh)",10)+(y?R(0,y,b,h-y,"#d3d9e1",10)+R(0,y,b,Math.min(12,h-y),"#d3d9e1"):"")}}})();
+var LN='#14224d';
+// 8.2 (2) K2: Zettel → Häufigkeitstabelle → Mittelwert. ENTWURF 31.12.2026, Umfrage ausgedacht
+function gen(p){var L=p[0],q=p[1],N=[0,0,0,0,0],A={p:p,N:N};L.forEach(function(x){N[x]++});var s=L.reduce(function(a,b){return a+b},0),m=s/8,ein=[1,2,3,4].filter(function(i){return N[i]});
+ A.auf='Leon fragt 8 Kinder: An wie vielen Tagen hast du letzte Woche gekocht?';
+ A.s=[{a:'Wie viele Kinder schreiben die Zahl '+q+'?',soll:N[q],t:'Jeder Zettel ist von einem Kind. Zähle die Zettel mit der '+q+'.',w:['Gehe die Zettel Reihe für Reihe durch.'],f:[[q,'Das steht auf dem Zettel. Gesucht ist, wie viele Zettel es sind.'],[N[q]+1,'Zähle noch einmal genau.'],[N[q]-1,'Zähle noch einmal genau.'],[8,'Das sind alle Kinder.']],ok:'Setze '+N[q]+' ein.'},
+  {a:'An wie vielen Tagen haben alle zusammen gekocht?',soll:s,t:'Rechne für jede Spalte: Kinder mal Tage. Addiere dann.',w:[ein.map(function(i){return N[i]+' · '+i}).join(' + ')+' = ?'],f:[[8,'Das sind die Kinder. Gesucht sind die Tage.'],[ein.reduce(function(a,b){return a+b},0),'Du hast jede Zahl nur einmal addiert. Schaue, wie viele Kinder sie schreiben.'],[s+1,'Rechne noch einmal genau.'],[s-1,'Rechne noch einmal genau.']],ok:'Setze '+s+' ein.'},
+  {a:'Wie viele Tage sind es im Durchschnitt für ein Kind?',soll:m,t:'Verteile alle Tage gerecht auf die Kinder.',w:[s+' : 8 = ?'],f:[[s,'Das sind alle Tage. Dividiere noch durch die Anzahl der Kinder.'],[s/5,'Dividiere durch die 8 Kinder, nicht durch die Anzahl der Spalten.'],[8,'Das ist die Anzahl der Kinder.']],ok:'Das ist der <b>Mittelwert</b>.'}];
+ A.lin=['{0} Kinder schreiben die Zahl '+q+'.',ein.map(function(i){return (i===q?'<span class="ein">[0]</span>':N[i])+' · '+i}).join(' + ')+' = {1} Tage','Mittelwert = Summe : Anzahl','Mittelwert: <span class="ein">[1]</span> : 8 = {2} Tage pro Kind'];
+ A.ende='Durchschnitt: '+m+(m===1?' Tag':' Tage')+' pro Kind';A.loes=[];return A}
+var FA=['#ffe58a','#e3bd45']; // alle Zettel gleich: Vier Farben sahen aus wie vier Kinder (Lehrkraft 01.01.2027)
+function wand(){var h=TE.O(3,3,444,170,'#a0683a',9,3)+TE.R(6,5.5,438,2.6,'#d39a63',1.3)+TE.O(14,14,422,148,'#e3bd86',4,2.2)+TE.R(15,15,420,6,LN,2,' opacity=".18"'),i;for(i=0;i<46;i++)h+=TE.C(24+(i*89)%404,27+(i*53)%128,1.5+i%2*.6,i%3?'#c99a5f':'#f1d6ab');return h}
+var TOOL={gen:gen,neu:function(){if(!TOOL.war){TOOL.war=1;return gen([[2,0,3,2,1,2,4,2],2])}for(;;){var L=[],i;for(i=0;i<8;i++)L.push(zuf(0,4));var s=L.reduce(function(a,b){return a+b},0),N=[0,0,0,0,0];L.forEach(function(x){N[x]++});if(s%8||!s||s>24||N.filter(Boolean).length<4)continue;var q=[1,2,3,4].filter(function(i){return N[i]>1&&N[i]!==i});if(!q.length)continue;return gen([L,aus(q)])}},
+ werk:function(A,I){var L=A.p[0],q=A.p[1],h='<svg viewBox="0 0 450 176" role="img" aria-label="Pinnwand mit 8 Zetteln: '+L.join(', ')+'">'+wand(),i;
+  for(i=0;i<8;i++){var x=62+(i%4)*109,y=48+Math.floor(i/4)*80,on=I===0?0:L[i]===q&&I===1;h+='<g transform="translate('+x+' '+y+') rotate('+[-3,2,-1,3,2,-2,3,-3][i]+')"><path d="M-31 -23 h68 v56 h-68z" fill="#14224d" opacity=".22"/>'+TE.P('M-34 -28 H34 V17 L22 29 H-34z',FA[0],LN,2.4)+TE.P('M34 17 H22 V29z',FA[1],LN,1.8)+TE.P('M-29 -23 h18',0,'#fff',2.4)+TE.P('M1 -20 l4 7',0,LN,2)+TE.Q(0,-24,6,'#e0453a',2)+TE.C(-2,-26,1.7,'#fff')+'<text y="18" text-anchor="middle" font-size="30" font-weight="700" fill="#14224d">'+L[i]+'</text></g>'}
+  return h+'</svg><table class="ut"><tr><th>Tage</th>'+A.N.map(function(x,i){return '<td'+(i===q?' class="j"':'')+'>'+i+'</td>'}).join('')+'</tr><tr><th>Kinder</th>'+A.N.map(function(x,i){return '<td'+(i===q?' class="j"':'')+'><b>'+(i===q&&!I?'?':x)+'</b></td>'}).join('')+'</tr></table>'}};
+
+// Kern der neuen Mini-Tools (30.12.2026). Aufbau: links Aufgabe, Rechnung, Knöpfe, Lösung; rechts die Tasten.
+// TOOL = {neu(stufe) -> Aufgabe, werk(A,Z) -> HTML, tasten:true/false, allein:true/false}  (allein: Das Kind wählt nach jeder Aufgabe „mit Hilfe“ oder „allein“)
+// Aufgabe = {s:[Schritte], lin:[Zeilen mit {n}], loes:[Zeilen]}
+// lin: {n} = Kästchen von Schritt n, [n] = Wert aus Schritt n noch einmal
+// Schritt = {a:Anweisung, soll:Zahl/Text, f:[[falscher Wert, Satz]], art:'zahl'|'zelle'|'wahl'|'tat'|'frei', o:[Antworten], ok, t:Tipp, pruef:Funktion}
+var $=function(i){return document.getElementById(i)},M=document.querySelector('.mt');
+var A,I=0,TIPP=0,EIN='',ROT=0,SPERRE=0,LV=0,ZEIGT=0,ALT='',WERT=[],ANGEFASST=0,FRISCH=-1,SZ=0,HAK=0;
+function zz(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function zuf(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function aus(l){return l[Math.floor(Math.random()*l.length)]}
+function misch(l){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}return l}
+function br(z,n){return '<span class="br"><span>'+z+'</span><span>'+n+'</span></span>'}
+function n(t){return '<span class="n">'+t+'</span>'}
+// Fehler „immer die kleinere Ziffer von der größeren“: stellenweise |a − b|
+function stellen(a,b){a=String(a);b=String(b);while(b.length<a.length)b='0'+b;while(a.length<b.length)a='0'+a;return +a.split('').map(function(c,i){return Math.abs(c-b[i])}).join('')}
+// Typische Fehler beim Addieren, Subtrahieren, Multiplizieren (für f)
+function ohneU(a,b){var r=0,k=1;while(a||b){r+=(a%10+b%10)%10*k;k*=10;a=Math.floor(a/10);b=Math.floor(b/10)}return r}
+function fAdd(a,b){return [[Math.abs(a-b),'Du hast subtrahiert. Hier wird addiert.'],[ohneU(a,b),'Du hast einen Übertrag vergessen.'],[a+b+10,'Prüfe die Zehner noch einmal.'],[a+b-10,'Prüfe die Zehner noch einmal.'],[a+b+100,'Prüfe die Hunderter noch einmal.'],[a+b-100,'Prüfe die Hunderter noch einmal.'],[a,'Das ist nur die erste Zahl. Addiere noch die zweite.'],[b,'Das ist nur die zweite Zahl. Addiere beide.']]}
+function fSub(a,b){var d=a-b;return [[a+b,'Du hast addiert. Gesucht ist der Unterschied.'],[stellen(a,b),'Du hast an einer Stelle falsch herum gerechnet.'+(d===b?'':' Ergänze von '+zz(b)+' bis '+zz(a)+'.')],[d+10,'Prüfe die Zehner noch einmal.'],[d-10,'Prüfe die Zehner noch einmal.'],[d+100,'Prüfe die Hunderter noch einmal.'],[d-100,'Prüfe die Hunderter noch einmal.']]}
+function fNull(x,t){return [[x*10,t||'Prüfe die Anzahl der Nullen.'],[x/10,t||'Prüfe die Anzahl der Nullen.'],[x*100,t||'Prüfe die Anzahl der Nullen.'],[x/100,t||'Prüfe die Anzahl der Nullen.']]}
+function kasten(i){var s=A.s[i];
+  if(i<I)return '<span'+(i===I-1?' data-h="1"':'')+' class="erg'+(ZEIGT&&i>=ZEIGT-1?' neu':'')+'">'+(typeof WERT[i]==='number'||/^\d+$/.test(WERT[i])?zz(WERT[i]):WERT[i])+'</span>';
+  var k=String(s.soll).length<3?' kurz':'';
+  return '<span class="k'+k+(i===I?' an'+(ROT?' falsch':'')+(!ANGEFASST&&!i?' puls':''):'')+'">'+(i===I&&EIN?zz(EIN):'')+'</span>'}
+// „Allein“ zeigt den ganzen Rechenweg wie im Heft mit leeren Kästchen (Lehrkraft 01.01.2027, 14:21). A.weg = Zeilen oder Funktion(Schritt), A.imm = jeder Schritt behält seine Frage, A.ws = eigene Schritte. LEER = Zahl, die das Kind noch finden muss.
+var LEER='<span class="k kurz"></span>';
+function linien(){var Ln=TOOL.allein&&LV&&A.weg?(typeof A.weg==='function'?A.weg(I):A.weg):A.lin;return (Ln||[]).length?'<div class="lin'+(Ln!==A.lin&&Ln.join('').replace(/<[^>]*>/g,'').length>58?' weg':'')+'">'+Ln.map(function(l){var num=(l.match(/\{(\d+)\}/g)||[]).map(function(x){return +x.slice(1,-1)}),zu=!(TOOL.allein&&LV)&&num.length&&Math.min.apply(0,num)>I;
+  return '<div'+(zu?' class="zu"':'')+'>'+l.replace(/\{(\d+)\}/g,function(m,i){return kasten(+i)}).replace(/\[(\d+)\]/g,function(m,i){return +i<I?zz(WERT[i]):'<span class="k'+(String(A.s[i].soll).length<3?' kurz':'')+'"></span>'})+'</div>'}).join('')+'</div>':''}
+// Raster für schriftliche Verfahren: zeilen = [{k:'h'|'u'|'st'|'', z:[Inhalt oder {n:Schritt,i:Stelle}]}]
+function raster(sp,zeilen,breit){if(A.voll&&!I)return '<div class="heft">'+A.term+' = '+kasten(0)+'</div>';var J=A.voll||I,W=A.voll?A.alt.map(function(s){return s.soll}):WERT;var on=TOOL.allein&&LV?undefined:A.s[I]&&A.s[I].sp;
+  return '<div class="gi" style="grid-template-columns:'+sp+'">'+zeilen.filter(function(q){if(TOOL.allein&&LV)return 1;var N=q.z.filter(function(c){return c&&typeof c==='object'&&!c.leer}).map(function(c){return c.n});return !N.length||Math.min.apply(0,N)<=J}).map(function(q){return q.z.map(function(c,j){
+    var kl=(q.k||'')+(on!==undefined&&(on===j||(on.indexOf&&on.indexOf(j)>=0))&&!(q.ohne)?' on':'')+(q.li&&j>=q.li[0]&&j<=q.li[1]&&(q.ab===undefined||J>q.ab)?' li':'');
+    var h=c;if(c&&c.leer)h=TOOL.allein&&LV?'<i class="dn"></i>':'';else if(c&&typeof c==='object'){var i=c.n,p=c.i||0,da=i<J,t=da?String(W[i])[p]:(i===I?(EIN[p]||''):'');
+      if(da&&c.weg)t='';h='<i'+(i===I-1&&!A.voll?' data-h="1"':'')+' class="'+(da?'r'+(ZEIGT&&i>=ZEIGT-1?' neu':''):(i===J?(p===EIN.length||(ROT)?'d':'dn')+(p===0&&!ANGEFASST&&!I?' puls':''):(TOOL.allein&&LV?'dn':'')))+'">'+t+'</i>'}
+    return '<div class="'+kl+'">'+(h===undefined?'':h)+'</div>'}).join('')}).join('')+'</div>'}
+// Die Aufgabe steht immer orange ganz oben: A.auf, TOOL.auf (erste Zeile von Schritt 1, Zahl = bis zu diesem Schritt) oder der Geschichten-Kasten aus werk(). Darunter blau der Schritt.
+function aufgabe(){return A.auf!==undefined?A.auf:TOOL.auf?A.erste:''}
+function ohneAuf(q){var a=aufgabe();return a&&q.indexOf(a+'<br>')===0?q.slice(a.length+4):q}
+// Text oben im Schritt i: {g:Aufgabe, b:Bild ohne den Geschichten-Kasten}
+function kopf(i,B){var s=A.s[i],allein=TOOL.allein&&LV,g=B.match(/^<div (?:class="(?:ge|ben)"|style="margin:0 0 2px")>((?:(?!<\/?div)[\s\S])*)<\/div>/),G=aufgabe();
+  if(G){var Q=s?(allein&&!s.immer?A.allein:s.a):'';if(typeof TOOL.auf==='number'&&TOOL.auf>1&&i>=TOOL.auf||A.voll&&s&&Q.indexOf(G+'<br>')!==0||Q===G)G=''}
+  else if(g&&!/Beispiel:|Wegzeiten/.test(g[1])){G=g[1];B=B.slice(g[0].length)}
+  return {g:G,b:B}}
+// Oben ist von Anfang an Platz für die längste Frage. So bleiben Szene und Bild bei jedem Schritt an ihrer Stelle (wie bei den alten Tools).
+var PLATZ=0;
+function hoch(){var f=$('frage');return $('auf').offsetHeight+f.offsetHeight}
+function platz(){if(document.querySelector('.links').classList.contains('sprech'))return;var f=$('frage'),a=$('auf'),fh=f.innerHTML,ah=a.innerHTML,mi=M.classList.contains('mitauf'),al=TOOL.allein&&LV;PLATZ=0;f.style.minHeight='';
+  A.s.forEach(function(s,i){var g='';try{g=kopf(i,TOOL.werk?TOOL.werk(A,A.voll&&i?A.voll:i):'').g}catch(e){}a.innerHTML=g;M.classList.toggle('mitauf',!!g);f.innerHTML=ohneAuf(al&&!s.immer?A.allein:s.a);PLATZ=Math.max(PLATZ,hoch())});
+  var e='';try{e=kopf(A.s.length,TOOL.werk?TOOL.werk(A,A.voll||A.s.length):'').g}catch(x){}a.innerHTML=e;PLATZ=Math.max(PLATZ,a.offsetHeight);
+  f.innerHTML=fh;a.innerHTML=ah;M.classList.toggle('mitauf',mi);halten()}
+function halten(){var f=$('frage'),L=document.querySelector('.links');f.style.minHeight='';f.style.marginBottom='';$('auf').style.marginBottom='';var k=document.querySelector('.kopf');k.style.marginBottom='';if(PLATZ&&L.classList.contains('sprech')&&A.s[I]&&$('auf').offsetHeight)$('auf').style.marginBottom=Math.max(0,PLATZ-$('auf').offsetHeight)+8+'px';if(!PLATZ||L.classList.contains('sprech'))return;var d=PLATZ-hoch();if(!A.s[I]&&d<-1)L.classList.add('gitter');if(!A.s[I]&&L.classList.contains('gitter')){d=PLATZ-$('auf').offsetHeight;if(d>0){if($('auf').offsetHeight)$('auf').style.marginBottom=(d+8)+'px';else k.style.marginBottom=(d+12)+'px'}return}if(d>0){if(A.s[I])f.style.minHeight=(f.offsetHeight+d)+'px';else f.style.marginBottom=(parseFloat(getComputedStyle(f).marginBottom)+d)+'px'}}
+function mal(){var N=A.s.length,s=A.s[I];if(TOOL.szene&&SZ!==A){SZ=A;$('szene').innerHTML=TOOL.szene(A.p)}if(TOOL.szBis)$('szene').style.display=s&&I>=TOOL.szBis?'none':'';M.classList.toggle('fertig',!s);
+  var allein=TOOL.allein&&LV;$('stand').textContent=(TOOL.allein?(LV?'Allein':'Mit Hilfe')+(LV&&s?'':' · '):'')+(ZEIGT?'Lösung':s?(TOOL.allein&&LV?'':'Schritt '+(I+1)+' von '+N):'Geschafft!');
+  $('frage').innerHTML=s?ohneAuf(allein&&!s.immer?A.allein:s.a):(ZEIGT?'Vergleiche mit deiner Rechnung.':'<span class="ok">✓</span> '+(A.ende||(A.voll?'Richtig gerechnet!':'Alle Schritte sind richtig.')));
+  // Die letzte Frage bleibt abgehakt stehen, die neue kommt darunter dazu und leuchtet kurz auf
+  var v=!ZEIGT&&s&&I?A.s[I-1]:0;$('alt').innerHTML=v||!s&&!ZEIGT?'<span class="lob'+(FRISCH!==I?' neu':'')+'">✓ '+(!s?'Alles richtig!':v.art==='frei'||v.frei?'Gemerkt':'Richtig!')+'</span>'+(HAK&&HAK.i===I-1&&HAK.t?'<span class="satz'+(FRISCH!==I?' neu':'')+'" role="status">'+HAK.t+'</span>':'')+(v&&!allein?'<span class="war">'+ohneAuf(v.a).replace(/<span class="kl">.*$/,'').replace(/<br>/g,' ')+'</span>':''):'';
+  if(FRISCH!==I){if(I&&!ZEIGT&&!(allein&&s)){var F=$('frage');F.classList.remove('frisch');void F.offsetWidth;F.classList.add('frisch')}else $('frage').classList.remove('frisch');FRISCH=I}
+  var B=TOOL.werk?TOOL.werk(A,A.voll&&I?A.voll:I):'',K=kopf(I,B),G=K.g;B=K.b;
+  $('auf').innerHTML=G;M.classList.toggle('mitauf',!!G);$('werk').innerHTML=B+linien();
+  if(innerWidth>=620)document.querySelectorAll('#werk svg').forEach(function(v){var b=v.viewBox.baseVal;if(b.height>40)v.style.maxWidth=Math.round(260*b.width/b.height)+'px'});
+  var h='';if(s&&s.o)h=s.o.map(function(o,i){return '<button type="button" data-o="'+i+'"'+(!ANGEFASST&&!I&&s.puls?' class="puls"':'')+'>'+o+'</button>'}).join('');
+  else if(s&&s.art==='tat'&&!s.auto)h='<button type="button" data-t="pr">'+(s.knopf||'Enter')+'</button>';
+  if(!s&&TOOL.allein)h='<button type="button" data-lv="0">Noch einmal mit Hilfe</button><button type="button" data-lv="1">'+(LV?'Noch einmal allein':'Ich probiere es allein')+'</button>';
+  satzPasst();$('ant').innerHTML=h;$('ant').classList.toggle('platz',!!TOOL.allein||A.s.some(function(x){return x.o||x.art==='tat'&&!x.auto}));
+  var ta=$('ta');if(ta){ta.classList.toggle('aus',!s||!!s.o||s.art==='tat');ta.querySelector('.pr').style.visibility=s&&s.art==='zelle'?'hidden':''}
+  // Schriftliche Rechnung: Der Schritt steht als Sprechblase unter der Rechnung. Die Spitze zeigt auf das Kästchen.
+  var L=document.querySelector('.links'),R=document.querySelector('#werk .gi'),K=document.querySelector('#werk .gi i.d');L.classList.toggle('sprech',!!(R&&K&&s&&!allein));
+  if(R&&K&&s&&!allein){var kr=K.getBoundingClientRect(),fr=$('frage').getBoundingClientRect();$('frage').style.setProperty('--sx',Math.round(kr.left+kr.width/2-fr.left)+'px')}
+  L.classList.toggle('gitter',!!R);L.classList.toggle('eins',!!(TOOL.szene&&$('werk').firstElementChild&&$('werk').firstElementChild.tagName.toLowerCase()==='svg'));halten();haken();
+  var l=$('loesung');l.disabled=!s;l.hidden=!s;$('tipp').hidden=!s;$('neu').hidden=!s&&!!TOOL.allein}
+// Der Satz zur richtigen Antwort steht immer oben neben „Richtig!“ (31.12., 12:52). Lange Sätze: zwei kleinere Zeilen, damit nichts verrutscht.
+function satzPasst(){var q=document.querySelector('.satz'),kurz=$('stand');if(!q)return;kurz.textContent=kurz.textContent.replace(/^(Mit Hilfe|Allein) · /,'');q.classList.remove('zwei');if(q.scrollWidth>q.clientWidth+1)q.classList.add('zwei')}
+// Der Haken steht direkt hinter der Lösung, die das Kind gerade eingegeben hat (31.12., 0:27). 
+function haken(){if(!HAK||HAK.frei||HAK.i!==I-1||ZEIGT){if(HAK&&HAK.frei&&HAK.i===I-1&&!ZEIGT)hinweis(document.querySelector('.satz'));return}var l=document.querySelectorAll('#werk [data-h]'),e=l[l.length-1];if(!e)return hinweis(document.querySelector('.satz'));var z=e.closest('.lin>div'),h=document.createElement('span');h.className='hk'+(HAK.neu?' neu':'');h.textContent='✓';
+  if(e.tagName==='I'){h.className+=' ecke';e.appendChild(h)}
+  else if(z&&!z.querySelector('.k'))z.appendChild(h)
+  else e.insertAdjacentElement('afterend',h);HAK.neu=0;
+  // Der wichtige Satz steht direkt hinter dem Haken, nicht oben (Lehrkraft 01.01.2027, 19:56: „wird da keiner lesen“). Passt er nicht, bleibt er oben.
+  var o=document.querySelector('.satz');if(z&&HAK.t&&!z.querySelector('.k')){var q=document.createElement('span');q.className='hs';q.innerHTML=HAK.t;z.appendChild(q);var R=$('werk').getBoundingClientRect().right,r=q.getBoundingClientRect();if(r.right>R-4||r.height>34)q.classList.add('u');r=q.getBoundingClientRect();if(r.right>R+4)q.remove();else if(o){o.style.display='none';o=0}}hinweis(o)}
+// Gibt es keine Zeile mit Haken, steht der Satz unter dem Bild, direkt über den Antworten
+function hinweis(o){if(!o||!HAK||!HAK.t||!A.s[I])return;var q=document.createElement('div');q.className='hs hinw';q.innerHTML=HAK.t;$('werk').appendChild(q);o.style.display='none'}
+// Sprechblase rechts: orange = Tipp, rot = noch nicht, grün = richtig
+function sag(h){var f=$('fb');h=h||'';h=h.replace(/([\d)]) ([·:+−=]) (?=[\d(?])/g,'$1\u00a0$2\u00a0');f.innerHTML=h;f.className='fb'+(!h?'':/^<b>Tipp/.test(h)?' tip':/class="no"/.test(h)?' rot':/^<span class="ok"/.test(h)?' gut':' neutral');$('fbz').classList.toggle('mitf',/ tip/.test(f.className));if(!h)return;void f.offsetWidth;f.className+=' da';f.style.fontSize='';
+  for(var g=16;g>11&&f.scrollWidth>f.clientWidth+1;g--)f.style.fontSize=g+'px'}
+// Am Ende steht nichts doppelt: Es erscheinen nur die Lösungszeilen, die nicht schon in der Rechnung stehen.
+function glatt(t){return t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/[\s\u202f\u00a0]/g,'').replace(/\u2212/g,'-').toLowerCase()}
+// Probe klein als schriftliche Rechnung untereinander, mit Übertrag (Lehrkraft 01.01.2027, 14:11)
+function probe(z){var m=z.replace(/&nbsp;|&#8239;|\s/g,' ').match(/^([\d ]+) ([+·]) ([\d ]+) = ([\d ]+)$/);if(!m)return 0;var g=function(q){return q.replace(/\s/g,'').split('')},a=g(m[1]),b=g(m[3]),e=g(m[4]),L=Math.max(a.length,e.length),u=[],c=0,i,mal=m[2]==='·';
+  function v(r){r=r.slice();while(r.length<L)r.unshift('');return r}var x=v(a),y=mal?[]:v(b),w=v(e),q=function(r,k){return r.map(function(d){return '<div'+(k?' class="'+k+'"':'')+'>'+d+'</div>'}).join('')};
+  for(i=L-1;i>=0;i--){var s=mal?+x[i]*b[0]+c:+x[i]+ +y[i]+c;c=Math.floor(s/10);u[i-1]=i&&c&&(x[i-1]!==''||!mal)?c:''}
+  for(i=0;i<L;i++)u[i]=u[i]||'';
+  return '<div class="pro" style="grid-template-columns:'+(mal?'repeat('+L+',1.15em) .9em 1.1em':'1.15em repeat('+L+',1.15em)')+'">'+(mal?q(x.concat(['·',b[0]]),'li')+q(u.concat(['','']),'u')+q(w.map(function(d){return d===''?'':'<b>'+d+'</b>'}).concat(['','']),'er'):q([''].concat(x))+q(['+'].concat(y))+q([''].concat(u),'u')+q([''].concat(w.map(function(d){return d===''?'':'<b>'+d+'</b>'})),'st er'))+'</div>'}
+function schluss(rot){if(!rot&&A.ohne&&!A.voll)return;var d=document.createElement('div'),w=glatt(($('werk').innerText||'')+' '+$('frage').innerText),pb=A.loes.indexOf('Probe:'),g=document.querySelector('#werk .gi');
+  var r=A.loes.filter(function(l,i){d.innerHTML=l;var t=glatt(d.innerText||d.textContent);if(d.querySelector('.br'))return 1;if(w.indexOf(t)>=0)return 0;var e=t.match(/^[\d+\-·:]+=(\d+)$/);return !(g&&(pb<0||i<pb)&&e&&w.indexOf(e[1])>=0)});
+  if(A.voll&&r.length)r=A.eloes||A.loes;else if(r.length&&A.loes.join('').indexOf('border-left')>0)r=A.loes; // Umformung immer vollständig zeigen
+  r=r.map(function(z){return z.replace(/\w*\(\d+ \| \d+\)/g,'<span style="white-space:nowrap">$&</span>')});$('loesbox').innerHTML=r.length?'<div class="'+(rot?'loes':'gut')+'">'+r.map(function(z,i){return i&&r[i-1]==='Probe:'&&probe(z)||n(z)}).join('')+'</div>':'';passt()}
+// Die Lösung steht am Ende rechts, wo vorher die Tasten waren (schmal: unter dem Bild). Sätze dürfen umbrechen, Rechnungen werden notfalls kleiner.
+// Lösungskarte unten neben die Zeilen mit dem Haken stellen (sonst neben Rechnung, Tabelle oder Gleichung), nicht oben in die Ecke. Passt sie nicht daneben oder ist es die Tafel, steht sie darunter.
+function neben(L){var W=$('werk'),l=W.querySelector('.lin')||W.querySelector('.gi')||W.querySelector('table')||W.querySelector('.gl')||W.querySelector(':scope>div:last-child')||W.querySelector(':scope>svg:last-child'),lin=l&&l.classList.contains('lin');L.classList.remove('unten');L.classList.remove('darunter');L.style.left=L.style.top=L.style.maxWidth='';if(!l||getComputedStyle(L).position!=='absolute')return;if(l.closest('.tfl')){L.classList.add('darunter');return}
+  var m=M.getBoundingClientRect(),b=l.getBoundingClientRect(),r=0;if(l.tagName==='TABLE'||l.tagName==='svg')r=b.right;else [].forEach.call(l.children,function(e){var g=document.createRange();g.selectNodeContents(e);r=Math.max(r,g.getBoundingClientRect().right,lin&&!e.querySelector('.hk')?0:e.getBoundingClientRect().width<m.width*.6?e.getBoundingClientRect().right:0)});if(!r)return;
+  L.classList.add('unten');r=r-m.left+30;var H=L.offsetHeight,t=b.top-m.top+4,B=r,eng=r+L.offsetWidth>m.width+1;document.querySelectorAll('#werk svg,#szene svg').forEach(function(v){B=Math.max(B,v.getBoundingClientRect().right-m.left+12)});
+  // Ist die Karte viel höher als die Rechnung oder passt sie nicht daneben, steht sie rechts neben dem Bild und endet unten auf gleicher Höhe. So wird nichts nach unten geschoben.
+  if(!lin&&H>b.height+24||l.tagName==='svg'||eng){var N=[].slice.call(L.querySelectorAll('.gut>.n,.loes>.n')),F=N.map(function(z){return z.style.fontSize}),zu=function(){return N.some(function(z){return z.scrollWidth>z.clientWidth+1})};L.style.maxWidth=(m.width-B)+'px';for(var g=20;g>16&&zu();g--)N.forEach(function(z){z.style.fontSize=g+'px'});H=L.offsetHeight;if(m.width-B>=190&&!zu()&&b.bottom-m.top-H>=30){L.style.left=B+'px';L.style.top=(b.bottom-m.top-H)+'px';l.style.minHeight=l.style.marginBottom='';return}L.style.maxWidth='';N.forEach(function(z,i){z.style.fontSize=F[i]});H=L.offsetHeight}
+  if(eng){L.classList.remove('unten');L.classList.add('darunter');l.style.minHeight=l.style.marginBottom='';return}
+  if(l.classList.contains('gi'))t=Math.max(t,b.bottom-m.top-H);L.style.left=r+'px';L.style.top=t+'px';if(lin)l.style.minHeight=(H+12)+'px';else l.style.marginBottom=Math.max(8,t+H+12-(b.bottom-m.top))+'px'}
+function passt(){M.style.minHeight='';var L=$('loesbox'),k=L.firstChild;L.classList.remove('unten');L.classList.remove('darunter');L.style.left=L.style.top=L.style.maxWidth='';if(!k)return;neben(L);k.querySelectorAll('.n').forEach(function(z){z.style.fontSize='';z.style.whiteSpace=/[a-zäöüß]{3}/i.test(z.textContent)&&z.textContent.indexOf('=')<0?'normal':'nowrap';if(z.scrollWidth>z.clientWidth+1&&!z.querySelector('br'))z.innerHTML=z.innerHTML.replace(/^([^<=:]*[a-zäöüß]{3}[^<=:]*:) /i,'$1<br>');for(var g=18;g>11&&z.scrollWidth>z.clientWidth+1;g--)z.style.fontSize=g+'px'});var kl=99;k.querySelectorAll('.n').forEach(function(z){kl=Math.min(kl,parseFloat(getComputedStyle(z).fontSize))});if(kl<20)k.querySelectorAll(':scope>.n').forEach(function(z){z.style.fontSize=kl+'px'});neben(L); // noch einmal, weil die Karte jetzt ihre endgültige Breite hat
+  if(getComputedStyle(L).position==='absolute')M.style.minHeight=(L.offsetTop+L.offsetHeight+6)+'px'}
+function richtig(v){var s=A.s[I];WERT[I]=v;var ok=typeof s.ok==='function'?s.ok(v):s.ok;if(ok)ok=ok.replace(/^Gemerkt\.\s*/,'');I++;TIPP=0;EIN='';ROT=0;SPERRE=Date.now()+(s.art==='zelle'?200:350);
+  var frei=s.art==='frei'||s.frei;HAK={i:I-1,t:ok||'',frei:frei,neu:1};sag('');mal();
+  var weg=0;if(I>=A.s.length){schluss(0);weg=!ok||A.ende&&glatt($('frage').innerText).indexOf(glatt(ok).replace(/<[^>]*>/g,''))>=0;if(weg){var x=document.querySelector('.satz');if(x)x.remove();if(HAK)HAK.t=''}}}
+// Rückmeldung passend zum Fehler: f = [[falscher Wert, Satz], …] oder Funktion. Passen zwei verschiedene Fehler zur selben Zahl, wird nicht geraten.
+function falsch(v){var s=A.s[I],h='';ROT=1;if(typeof s.f==='function')h=s.f(v);else if(s.f){var t=s.f.filter(function(x){return String(x[0])===String(v)&&String(x[0])!==String(s.soll)}).map(function(x){return x[1]}).filter(function(x,i,l){return l.indexOf(x)===i});var gen=t.filter(function(x){return !/noch einmal|^Prüfe|^Zähle|^Lies noch/.test(x)});h=gen[0]||t[0]||''}
+  sag(h&&h[0]==='~'?'<b>Das geht auch.</b> '+h.slice(1):'<span class="no">Noch nicht.</span> '+(h||'Versuche es noch einmal.'))}
+function pruefe(){var s=A.s[I];if(!s)return;
+  if(s.art==='tat'){var r=s.pruef();if(r===true)richtig(s.soll);else if(r&&r.leer)sag(r.leer);else falsch(r);return}
+  if(EIN===''){sag('Tippe zuerst eine Zahl ein.');return}if(ROT)return;
+  if(s.art==='frei'){if(s.pruef&&s.pruef(+EIN)!==true){sag(s.pruef(+EIN));ROT=1;mal();return}richtig(EIN);return}
+  if(EIN===String(s.soll)||s.auch!==undefined&&EIN===String(s.auch))richtig(EIN);else{falsch(EIN);mal()}}
+function taste(t){var s=A.s[I];if(!s||(s.art&&s.art!=='zahl'&&s.art!=='zelle'&&s.art!=='frei')||s.o){if(s&&s.art==='tat'&&!s.knopf&&t==='pr')pruefe();return}ANGEFASST=1;
+  if(t==='pr')return pruefe();if(ROT){EIN='';ROT=0;sag('')}
+  if(t==='weg')EIN=EIN.slice(0,-1);else if(EIN.length<(s.art==='zelle'?String(s.soll).length:6))EIN=(EIN==='0'&&s.art!=='zelle'?'':EIN)+t;
+  if(s.art==='zelle'&&EIN.length===String(s.soll).length)return pruefe();mal()}
+function start(){var v,k=0;do{A=TOOL.neu(LV);v=JSON.stringify(A.p)}while(v===ALT&&k++<50);ALT=v;A.erste=A.s[0].a.split('<br>')[0];if(LV&&A.eins&&!A.term){if(A.ws)A.s=A.ws;A.allein=A.eins.a;A.s.forEach(function(q){if(A.imm||q.o||q.art==='tat'||q.art==='frei')q.immer=1})}I=0;TIPP=0;EIN='';ROT=0;ZEIGT=0;WERT=[];HAK=0;ANGEFASST=0;sag('');$('loesbox').innerHTML='';M.style.minHeight='';PLATZ=0;mal();platz()}
+document.addEventListener('click',function(e){if(Date.now()<SPERRE)return;
+  var b=e.target.closest('button'),s=A.s[I];
+  if(b&&b.dataset.z)return taste(b.dataset.z);
+  if(b&&b.dataset.o){ANGEFASST=1;var w=s.o[+b.dataset.o];if(s.art==='frei'||w===s.soll){if(location.hash==='#test')return richtig(w);b.classList.add('ja');SPERRE=Date.now()+700;setTimeout(function(){richtig(w)},600);return}mal();$('ant').children[+b.dataset.o].classList.add('falsch');falsch(w);return}
+  if(b&&b.dataset.t==='pr')return pruefe();
+  if(b&&b.id==='tipp'){if(s){TIPP++;sag('<b>Tipp:</b> '+(TIPP>1&&s.w?s.w.map(function(x){return /[=+·:<−]|&[lg]t;/.test(x)&&x.length<34?n(x):x}).join('<br>'):(TOOL.allein&&LV&&!s.immer?s.a+' ':'')+s.t))}return}
+  if(b&&b.id==='loesung'){if(!s)return;ANGEFASST=1;ZEIGT=I+1;while(I<A.s.length){var q=A.s[I];WERT[I]=q.art==='frei'?(q.soll===undefined?'':q.soll):q.soll;if(q.zeig)q.zeig();I++}EIN='';ROT=0;sag('');mal();schluss(1);return}
+  if(b&&b.id==='neu'){start();return}
+  if(b&&b.dataset.lv){LV=+b.dataset.lv;start();return}
+  var t=e.target.closest('[data-tat]');if(t&&s&&TOOL.tat){ANGEFASST=1;if(ROT)EIN='';TOOL.tat(t.dataset.tat,s);ROT=0;if(s.art==='tat'&&!s.auto)sag('');mal()}});
+// Tippen und Ziehen im Bild: TOOL.tipp(x,y) bei svg.tippen, TOOL.zieh(x,y,anfang) bei svg.zieh (Koordinaten des Bildes)
+function bildort(e,v){var r=v.getBoundingClientRect(),b=v.viewBox.baseVal;return [(e.clientX-r.left)/r.width*b.width+b.x,(e.clientY-r.top)/r.height*b.height+b.y]}
+document.addEventListener('click',function(e){var v=e.target.closest('svg.tippen'),s=A.s[I];if(!v||!s||Date.now()<SPERRE)return;ANGEFASST=1;var o=bildort(e,v);if(ROT)EIN='';ROT=0;TOOL.tipp(o[0],o[1],s);mal()});
+var ZUG=0;document.addEventListener('pointerdown',function(e){var v=e.target.closest('svg.zieh');if(!v||!A.s[I]||e.target.closest('[data-tat]')||Date.now()<SPERRE)return;var o=bildort(e,v);if(TOOL.zieh(o[0],o[1],1)===false)return;ZUG=1;ANGEFASST=1;if(ROT)EIN='';ROT=0;try{$('werk').setPointerCapture(e.pointerId)}catch(x){}sag('');mal()});
+document.addEventListener('pointermove',function(e){if(!ZUG)return;var v=document.querySelector('svg.zieh');if(!v)return;var o=bildort(e,v);TOOL.zieh(o[0],o[1],0);mal()});
+['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){ZUG=0})});
+document.addEventListener('keydown',function(e){if(/^\d$/.test(e.key))taste(e.key);else if(e.key==='Backspace')taste('weg');else if(e.key==='Enter'){var b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('.ta')&&!MAUS)return;e.preventDefault();var s=A.s[I];if(e.repeat||!s||s.auto&&!s.enter||s.o||Date.now()<SPERRE)return;if(s.art==='tat')pruefe();else taste('pr')}});
+// Enter bestätigt immer die Eingabe, auch wenn vorher mit der Maus auf einen Knopf geklickt wurde
+var MAUS=0;document.addEventListener('pointerdown',function(){MAUS=1},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')MAUS=0},true);
+start();
+
+// Breite ändert sich (iPad gedreht, Zugang im Kurs erst später aufgeklappt: Breite 0 beim Laden): Bild neu setzen. Schritt und Eingabe bleiben.
+var BREIT=innerWidth;addEventListener('resize',function(){if(!innerWidth)return;if(innerWidth!==BREIT&&A){BREIT=innerWidth;SZ=0;mal()}satzPasst();platz();if($('loesbox').firstChild)passt()});
+
+if(location.hash==='#test')window.TEST={A:function(){return A},I:function(){return I},TOOL:TOOL,taste:taste,lv:function(x){LV=x;start()}};
+})();
+</script>
+</body>
+</html>
