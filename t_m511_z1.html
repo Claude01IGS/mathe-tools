@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mittelsenkrechte konstruieren</title><style>
+html,body{margin:0;padding:0;overflow-x:hidden;-webkit-text-size-adjust:100%;color-scheme:light;background:#fff}body{padding:6px;box-sizing:border-box}
+.zk{font:500 13pt/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#111;max-width:720px;-webkit-user-select:none;user-select:none}.zk *{box-sizing:border-box}
+.kopf{display:flex;align-items:center;gap:12px;font-size:15px;color:#5b6470;min-height:24px;margin-bottom:4px}#pu{display:flex;gap:5px}#pu i{width:16px;height:8px;border-radius:4px;background:#d3d9e1}#pu .da{background:#2e7d4f}#pu .jetzt{background:#e08a00}.heft{margin-left:auto;font-weight:700;color:#14224d}
+.tx{border-left:5px solid #e08a00;padding:0 0 0 12px;margin-bottom:8px}#auf{font-weight:700}#frage{color:#1557b0;font-weight:700;font-size:1.12em;line-height:1.3}#hin{font-size:16px;line-height:1.35;min-height:22px}
+#werk svg{display:block;width:100%;height:auto;font-family:inherit}
+#fb{min-height:28px;margin:6px 0 4px;font-size:16px;line-height:1.3}#fb.gut{color:#1f6b3d;font-weight:700;font-size:19px}#fb.nein{color:#1d5a35}#fb.nein b{color:#c62828}
+.kn{display:flex;gap:10px;min-height:48px}button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.25;min-height:48px;padding:6px 16px;border:1px solid #6b7280;border-bottom-width:3px;border-radius:8px;background:#fff;color:#24476b;cursor:pointer;touch-action:manipulation;flex:1}button:disabled{opacity:.45;cursor:default}button.pr{background:#1557b0;border-color:#0e3c7c;color:#fff}button.wa{font-size:18px;color:#1557b0;border-width:2px 2px 4px;border-color:#1557b0}
+@media(max-width:619px){.heft{display:none}.zk{font-size:12.5pt}.tx{min-height:128px}.kn{flex-wrap:wrap;min-height:106px;align-content:flex-start}.kn.wahl button{flex-basis:100%}button{padding:6px 10px;font-size:16px}#fb{min-height:44px}}
+@media(max-width:419px){.tx{min-height:172px}#fb{min-height:64px}}</style></head><body><div class="zk"><div class="kopf"><span id="pu" aria-hidden="true"></span><span id="stand"></span><span class="heft">Mache jeden Schritt in deinem Heft mit.</span></div><div class="tx"><div id="auf"></div><div id="frage" aria-live="polite"></div><div id="hin"></div></div><div id="werk"></div><div id="fb" aria-live="polite"></div><div class="kn" id="kn"></div></div>
+<script>
+var DB='#14224d',BL='#1557b0',OR='#e08a00',RO='#c62828',GR='#2e7d4f',K=Math.PI/180;
+function p(c,r,w){return[c[0]+r*Math.cos(w*K),c[1]-r*Math.sin(w*K)]}
+function mi(a,b,t){t=t===undefined?.5:t;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function di(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function T(t,a,b){t=(t-a)/(b-a);t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+function f(x){return x.toFixed(1)}
+function li(a,b,c,w,x){return'<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+(x||'')+'/>'}
+function kr(c,r,fu,st,w){return'<circle cx="'+f(c[0])+'" cy="'+f(c[1])+'" r="'+r+'" fill="'+fu+'"'+(st?' stroke="'+st+'" stroke-width="'+w+'"':'')+'/>'}
+function te(x,y,s,g,c){return'<text x="'+f(x)+'" y="'+f(y)+'" font-size="'+(g||18)+'" font-weight="700" fill="'+(c||DB)+'" text-anchor="middle" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">'+s+'</text>'}
+/* Punkt mit Namen */
+function kz(a,c){return li([a[0]-4.5,a[1]-4.5],[a[0]+4.5,a[1]+4.5],c||RO,2.4)+li([a[0]-4.5,a[1]+4.5],[a[0]+4.5,a[1]-4.5],c||RO,2.4)}
+function pk(a,n,dx,dy,c){return kz(a,c)+te(a[0]+dx,a[1]+dy,n,20)}
+/* Kreisbogen von Winkel a nach b, gezeichnet bis t */
+function bo(c,r,a,b,t,w,o){if(t<=0)return'';var e=a+(b-a)*t,d='M',n=Math.max(2,Math.ceil(Math.abs(e-a)/3)),i;for(i=0;i<=n;i++){var q=p(c,r,a+(e-a)*i/n);d+=(i?'L':'')+f(q[0])+' '+f(q[1])}return'<path d="'+d+'" fill="none" stroke="'+BL+'" stroke-width="'+(w||3.6)+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+(o||1)+'"/>'}
+/* Zirkel: Nadel in n, Mine in m */
+function zk(n,m,L){var r=di(n,m);L=L||104;var h=[(n[0]+m[0])/2,(n[1]+m[1])/2-Math.sqrt(Math.max(900,L*L-r*r/4))];h[1]=Math.max(24,h[1]);var a=mi(n,h,.13),b=mi(m,h,.3),s=mi(m,h,.1);
+ return'<g opacity=".16" transform="translate(5 5)">'+li(a,h,'#000',9)+li(b,h,'#000',9)+'</g>'
+ +li(n,a,DB,3)+li(a,h,DB,10)+li(a,h,'#c9d2dd',5.6)+li(mi(a,h,.1),mi(a,h,.85),'#fff',1.6)
+ +li(mi(m,h,.34),h,DB,10)+li(mi(m,h,.34),h,'#c9d2dd',5.6)
+ +li(s,mi(m,h,.44),DB,11)+li(s,mi(m,h,.44),'#f9c833',7)+li(mi(m,h,.03),s,'#f0d2a8',5)+li(m,mi(m,h,.05),DB,3.4)
+ +li(h,[h[0],h[1]-15],DB,10)+li(h,[h[0],h[1]-15],'#8b97a8',5.4)+kr(h,9,'#8b97a8',DB,2.6)+kr([h[0]-2.5,h[1]-2.5],2.4,'#fff')
+ +kr(n,3.4,RO)}
+/* Lineal an der Linie a-b, Stift zieht bis t; seite: +1/-1 */
+function lin(a,b,t,s,c,akt){var h='',L=di(a,b),w=Math.atan2(b[1]-a[1],b[0]-a[0])/K,i,q=mi(a,b,T(t,.35,1));
+ if(akt&&t<1){var al=Math.min(1,T(t,0,.25));h+='<g opacity="'+f(al)+'" transform="translate('+f(a[0])+' '+f(a[1])+') rotate('+f(w)+')"><rect x="-12" y="'+(s>0?3:-31)+'" width="'+f(L+24)+'" height="28" rx="3" fill="#ffe9a8" fill-opacity=".82" stroke="'+DB+'" stroke-width="2"/>';
+  for(i=0;i<L;i+=10)h+='<path d="M'+i+' '+(s>0?3:-3)+'v'+(s>0?1:-1)*(i%50?6:11)+'" stroke="'+DB+'" stroke-width="1.3"/>';h+='</g>'}
+ if(t>.35)h+=li(a,q,c,4.6);
+ if(akt&&t>.3&&t<1){var z=[q[0]+22,q[1]-44];h+=li(mi(q,z,.16),z,DB,11)+li(mi(q,z,.2),z,'#f9c833',7)+li(mi(q,z,.06),mi(q,z,.18),'#f0d2a8',5)+li(q,mi(q,z,.07),DB,3.4)}
+ return h}
+function ring(a,t){return t<=0?'':'<circle cx="'+f(a[0])+'" cy="'+f(a[1])+'" r="'+f(10+14*(1-t))+'" fill="none" stroke="'+RO+'" stroke-width="2.2" opacity="'+f(t)+'"/>'+kz(a)}
+/* Winkelbogen als Fläche */
+function wi(c,r,a,b,fu){var q=p(c,r,a),z=p(c,r,b);return'<path d="M'+f(c[0])+' '+f(c[1])+'L'+f(q[0])+' '+f(q[1])+'A'+r+' '+r+' 0 0 0 '+f(z[0])+' '+f(z[1])+'z" fill="'+fu+'" fill-opacity=".35" stroke="'+DB+'" stroke-width="2.2" stroke-linejoin="round"/>'}
+/* Zirkel fährt von a nach b, dann zieht er den Bogen */
+function zieh(t,von,c,r,a,b,akt,o){var v=von?.3:.12,u=T(t,v,.96),n=von?mi(von,c,T(t,0,v)):c;return bo(c,r,a,b,u,0,akt?1:o)+(akt?zk(n,p(n,r,a+(b-a)*u)):'')}
+var A=[135,137],B=[315,137],R=120,O=[225,137-79.37],U=[225,137+79.37],M=[225,137];
+var Z={titel:'Mittelsenkrechte konstruieren',auf:'So konstruierst du die Mittelsenkrechte von AB.',allein:'Konstruiere die Mittelsenkrechte von AB.',alt:'Strecke AB mit Zirkel und Mittelsenkrechter',
+S:[
+{s:'Zeichne die Strecke AB. Sie ist 6 cm lang.',ms:1800,pt:1,d:function(t,k){var h=k&&t<1?lin(A,B,t,1,DB,k):li(A,B,DB,3.2);return h+(k&&t>=1?te(225,125,'6 cm',18,BL):'')},o:function(){return pk(A,'A',-16,7)+pk(B,'B',17,7)}},
+{s:'Stich in A ein. Stelle den Zirkel auf 4 cm ein.',h:'Die Öffnung muss größer sein als die Hälfte von AB. Die Hälfte sind 3 cm.',ms:2400,pt:1,
+ d:function(t,k){if(!k)return'';var r=30+90*T(t,.15,.9),q=[A[0]+r,A[1]];return li(M,[225,158],'#5b6470',2.4,'stroke-dasharray="4 4"')+te(222,178,'Hälfte: 3 cm',16,'#5b6470')+li([135,196],[135+r,196],BL,3)+li([135,190],[135,202],BL,3)+li([135+r,190],[135+r,202],BL,3)+te(135+r/2,222,(r/30).toFixed(1).replace('.',',').replace(',0','')+' cm',18,BL)+zk(A,q)},
+ r:'Den Zirkel weiter öffnen als die Hälfte von AB',f:'Den Zirkel kleiner öffnen als die Hälfte von AB',w:'Dann treffen sich die beiden Bögen nicht.'},
+{s:'Lasse den Zirkel in A. Zeichne einen Kreisbogen über und unter AB.',ms:3000,pt:.8,d:function(t,k){return zieh(t,0,A,R,58,-58,k,.55)},
+ r:'In A einstechen und einen Bogen zeichnen',f:'In der Mitte von AB einstechen',w:'Die genaue Mitte kennst du noch nicht. Du suchst sie gerade.'},
+{s:'Stich in B ein. Zeichne den zweiten Kreisbogen.',h:'Verstelle den Zirkel nicht. Die Öffnung bleibt 4 cm.',ms:3800,pt:1,d:function(t,k){return zieh(t,A,B,R,122,238,k,.55)+(k?ring(O,T(t,.9,1))+ring(U,T(t,.9,1)):'')},
+ r:'In B einstechen, die Öffnung bleibt gleich',f:'In B einstechen, die Öffnung kleiner stellen',w:'Dann sind die Schnittpunkte nicht gleich weit von A und B entfernt.'},
+{s:'Lege das Lineal an die beiden Schnittpunkte. Zeichne die Gerade.',ms:3000,pt:.8,d:function(t,k){return lin([225,10],[225,256],t,-1,OR,k)+ring(O,1)+ring(U,1)},
+ r:'Die beiden Schnittpunkte verbinden',f:'A mit einem Schnittpunkt verbinden',w:'Diese Gerade geht nicht durch die Mitte von AB.'},
+{s:'Fertig! Die orange Gerade ist die Mittelsenkrechte.',h:'Prüfe mit dem Geodreieck: links und rechts 3 cm, dazu ein rechter Winkel.',ms:1200,pt:1,d:function(t){return'<g opacity="'+f(T(t,0,.8))+'">'+wi(M,30,0,90,'#8fd3a5')+kr([236,126],3,DB)+te(178,127,'3 cm',18,GR)+te(283,127,'3 cm',18,GR)+kr(M,5,GR,DB,1.6)+'</g>'}}]};
+function bild(i,t){var h='<svg viewBox="0 0 450 265" role="img" aria-label="'+Z.alt+'"><rect width="450" height="265" rx="12" fill="#fff"/><g clip-path="url(#r)">',j,x='<defs><clipPath id="r"><rect width="450" height="265" rx="12"/></clipPath><pattern id="k" x="'+(Z.karo?Z.karo[1]:0)+'" y="'+(Z.karo?Z.karo[2]:0)+'" width="'+(Z.karo?Z.karo[0]:15)+'" height="'+(Z.karo?Z.karo[0]:15)+'" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#d5e3f0" stroke-width="1"/></pattern></defs><rect width="450" height="265" fill="url(#k)"/>';
+ h+=x;for(j=0;j<i;j++)h+=Z.S[j].d(1,false);
+ for(j=0;j<=i;j++)if(Z.S[j].o&&j<i)h+=Z.S[j].o(1);
+ h+=Z.S[i].d(t,true);if(Z.S[i].o)h+=Z.S[i].o(t);
+ return h+'</g><rect x="1" y="1" width="448" height="263" rx="12" fill="none" stroke="#14224d" stroke-width="2"/></svg>'}
+if(typeof document!=='undefined'&&document.getElementById('werk'))(function(){
+ var $=function(x){return document.getElementById(x)},I=0,N=Z.S.length,allein=false,lauf=0,warte=false,ruhe=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function zeige(t){$('werk').innerHTML=bild(I,t)}
+ function spiel(immer,fertig){var n=++lauf,a=0,d=Z.S[I].ms;if(ruhe&&!immer){zeige(1);if(fertig)fertig();return}
+  zeige(0);requestAnimationFrame(function g(z){if(n!==lauf)return;a=a||z;var t=Math.min(1,(z-a)/d);zeige(t);if(t<1)requestAnimationFrame(g);else if(fertig)fertig()})}
+ function text(s,h){$('frage').innerHTML=s;$('hin').innerHTML=h||''}
+ function kn(k){var b=document.createElement('button');b.type='button';b.textContent=k.n;if(k.c)b.className=k.c;b.disabled=!!k.aus;b.addEventListener('click',function(){k.f(b)});return b}
+ function leiste(l){var w=$('kn');w.innerHTML='';w.className='kn';l.forEach(function(k){w.appendChild(kn(k))})}
+ function auf(){$('auf').textContent=allein?Z.allein:Z.auf;var h='',i;for(i=0;i<N;i++)h+='<i class="'+(i<I?'da':i===I?'jetzt':'')+'"></i>';$('pu').innerHTML=h;$('stand').textContent='Schritt '+(I+1)+' von '+N;$('fb').className='';$('fb').innerHTML=''}
+ function geh(i){I=i;auf();text(Z.S[I].s,Z.S[I].h);spiel(false);
+  var e=I===N-1;leiste([{n:'Zurück',f:function(){geh(I-1)},aus:I===0},{n:'Noch einmal zeigen',f:function(){spiel(true)}},e?{n:'Ich probiere es allein',c:'pr',f:function(){allein=true;I=0;auf();text('Was machst du zuerst?');zeige(1);setz()}}:{n:'Weiter',c:'pr',f:function(){geh(I+1)}}])}
+ function setz(){var k=Z.S[I+1];$('stand').textContent='Schritt '+(I+2)+' von '+N;
+  if(!k.r){I++;auf();text(Z.S[I].s,Z.S[I].h);spiel(false);leiste([{n:'Anleitung noch einmal ansehen',f:function(){allein=false;geh(0)}},{n:'Noch einmal allein',c:'pr',f:function(){I=0;auf();text('Was machst du zuerst?');zeige(1);setz()}}]);return}
+  var l=[{n:k.r,c:'wa',f:function(b){I++;auf();leiste([]);$('fb').className='gut';$('fb').textContent='Richtig!';text(Z.S[I].s,Z.S[I].h);spiel(false,function(){var w=Z.S[I+1].r;leiste([{n:'Weiter',c:'pr',f:function(){if(w){auf();text('Was machst du als Nächstes?')}setz()}}])})}},
+   {n:k.f,c:'wa',f:function(b){b.disabled=true;$('fb').className='nein';$('fb').innerHTML='<b>Noch nicht.</b> '+k.w}}];
+  if(Math.random()<.5)l.reverse();leiste(l);$('kn').className='kn wahl'}
+ geh(0);if(location.hash==='#test')window.TEST={I:function(){return I},k:function(){return Z.S[I+1]}};
+})();
+</script></body></html>
